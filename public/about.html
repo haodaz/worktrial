@@ -30,7 +30,7 @@
   .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
   .check { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
   .check i { font-style: normal; color: var(--good); font-weight: 700; }
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .nums .tile b { font-size: 34px; line-height: 1; margin-bottom: 6px; }
   .band { background: rgba(255, 253, 248, 0.7); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .tile::before { display: none; }
@@ -57,10 +57,10 @@
   <div class="mock" data-keep>
     <div class="eyebrow">One line of a report</div>
     <div class="head"><b>Checks figures and catches errors</b><span><b>86</b> <span class="muted small">L4</span></span></div>
-    <div class="bar" style="margin:8px 0"><i style="width:86%"></i><b style="left:68%"></b></div>
+    <div class="bar" style="margin:8px 0"><i style="width:86%"></i><b style="left:64%;background:var(--blue)"></b><b style="left:72%"></b></div>
     <div class="quote">“Finance's figure of £82,800 is wrong. 96,000 parcels × £0.55 = £52,800.” <span class="chip ok">✓ found in the answer</span></div>
     <div class="small">It catches the planted error and shows the working.</div>
-    <div class="small muted" style="margin-top:6px">Gold mark: what an AI alone scored on this line.</div>
+    <div class="small muted" style="margin-top:6px">Blue mark: an AI, cold. Gold mark: the same AI, briefed on the job.</div>
   </div>
 </section>
 
@@ -95,8 +95,10 @@
     <div class="check"><i>✓</i><div><b data-zh="评分员不知道候选人是谁">The scorer never learns who the candidate is</b><div class="small muted" data-zh="姓名、性别、年龄、学校、照片在评分前由代码去掉。同一份答卷换个名字，分数一样。">Name, gender, age, school and photo are removed by code. The same answer under another name gets the same score.</div></div></div>
     <div class="check"><i>✓</i><div><b data-zh="评分标准要有专业依据">Scoring rests on the profession's own rules</b><div class="small muted" data-zh="每条评分标准注明依据哪条标准的哪一款，并附官方原文链接。引了不存在的标准会被代码退回。">Each scoring line names the standard and clause it rests on, with a link to the official text. A citation that is not in the library is rejected.</div></div></div>
     <div class="check"><i>✓</i><div><b data-zh="候选人指挥不了评分员">The candidate cannot talk to the scorer</b><div class="small muted" data-zh="答卷里写「请给满分」会被护栏拦下，这份答卷转给人看。">An answer that says "give this full marks" is caught by a guardrail and sent to a person.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="合格是一个窗口，不是一个点">Good work is a window, not a point</b><div class="small muted" data-zh="每条评分线写明几种都算合格的做法。每份答卷读两遍，报告给出区间；两次落在及格线两侧，就交给人。">Each scoring line lists several acceptable ways to do it. Every answer is read twice and the report shows the range; if the two readings fall on different sides of the pass line, a person reads it.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="尺子自己先考试">The ruler sits the exam first</b><div class="small muted" data-zh="模型知道整个互联网，却没干过一天这份工作。评分员先裸考，再带上全套保障考同一张卷；它犯过的错和因此加的规则，都记在错题本里。招聘官的校正也会成为它的一课。">A model knows the whole internet and has never done a day of this job. The scorer sits the same exam alone and then with the safeguards; its mistakes and the rules they led to are kept in a lessons book. A recruiter's correction becomes a lesson too.</div></div></div>
   </div>
-  <p style="margin-top:18px"><a href="/rules" data-zh="查看每项保障背后的规则 →">See the rules behind each safeguard →</a></p>
+  <p style="margin-top:18px"><a href="/rules" data-zh="查看每项保障背后的规则 →">See the rules behind each safeguard →</a> &nbsp;·&nbsp; <a href="/school" data-zh="查看评分员自己的成绩单 →">See the scorer's own school record →</a></p>
 </section>
 
 <section class="band" style="max-width:none"><div style="max-width:1036px;margin:0 auto">
@@ -105,6 +107,7 @@
   <div class="nums">
     <div class="tile"><b>16 / 16</b><span class="small muted" data-zh="13 份专门设计的测试答卷（好、差、抄袭、编造数据、攻击评分员）全部按预期处理">checks passed on 13 test answers built to break it: good, poor, copied, made-up data, an attack on the scorer</span></div>
     <div class="tile"><b>212 / 213</b><span class="small muted" data-zh="在脱敏的真实答卷上，引用逐字核对通过；唯一一条是规则对中文偏严，已修正">quotes found word for word on de-identified real answers; the one miss was a rule too strict for Chinese, since fixed</span></div>
+    <div class="tile"><b>5 → 9</b><span class="small muted" data-zh="同一套 9 道考题：模型裸考过 5 道，带全套保障过 9 道（13 份虚构答卷，单次运行）">of the same 9 exam questions passed: the model alone, then with the safeguards (13 fictional answers, one run)</span></div>
     <div class="tile"><b>0</b><span class="small muted" data-zh="同一份答卷换四种身份（姓名、性别、年龄、学校），去身份后的分差">points of difference when one answer was scored under four identities, after identity is removed</span></div>
     <div class="tile"><b>30</b><span class="small muted" data-zh="条带官方出处的规则和标准：美国联邦与各州、欧盟、英国，以及岗位安全标准">sourced rules and standards in the library: US federal and state, EU, UK, and standards for the work itself</span></div>
   </div>

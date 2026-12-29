@@ -30,11 +30,11 @@ const taskFile = (id) => path.join(dir('tasks'), `${id}.json`);
 export function loadTask(id = 'sample') {
   if (id === 'sample') {
     const b = path.join(ROOT, 'data', 'baseline.json');
-    return { id: 'sample', status: 'ready', ...read(path.join(ROOT, process.env.WORKTRIAL_TASK || 'data/task.json')), baseline: existsSync(b) ? read(b) : null };
+    return { id: 'sample', status: 'ready', ...read(path.join(ROOT, process.env.WORKTRIAL_TASK || 'data/task.json')), baseline: existsSync(b) ? read(b) : null, corrections: correctionsFor('sample') };
   }
-  return okId(id) && existsSync(taskFile(id)) ? read(taskFile(id)) : null;
+  return okId(id) && existsSync(taskFile(id)) ? { ...read(taskFile(id)), corrections: correctionsFor(id) } : null;
 }
-export const saveTask = (t) => write(taskFile(t.id), t);
+export const saveTask = ({ corrections, ...t }) => write(taskFile(t.id), t);
 export function updateTask(id, change) { const t = loadTask(id); if (!t) throw new Error(`No task ${id}`); const next = change(t) || t; saveTask(next); return next; }
 export const listTasks = () => [loadTask('sample'), ...readdirSync(dir('tasks')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('tasks'), f)))];
 
@@ -43,3 +43,11 @@ const threadFile = (id) => path.join(dir('threads'), `${id}.json`);
 export const loadThread = (id) => (okId(id) && existsSync(threadFile(id)) ? read(threadFile(id)) : null);
 export const saveThread = (t) => write(threadFile(t.id), t);
 export const listThreads = () => readdirSync(dir('threads')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('threads'), f)));
+
+// Corrections a recruiter made to the scorer. Each one becomes a lesson: it is shown in the scorer's
+// record, and it is handed to the scorer whenever it scores that task again.
+const lessonsFile = () => path.join(dir('school'), 'corrections.json');
+export const loadLessons = () => (existsSync(lessonsFile()) ? read(lessonsFile()) : []);
+export function addLesson(lesson) { const all = loadLessons(); const next = { id: `C${String(all.length + 1).padStart(2, '0')}`, at: new Date().toISOString(), ...lesson }; write(lessonsFile(), [...all, next]); return next; }
+const correctionsFor = (taskId) => loadLessons().filter((l) => l.task_id === taskId).map((l) => ({ id: l.id, line_id: l.line_id, note: l.rule }));
+export function updateLesson(id, change) { const all = loadLessons(); const l = all.find((x) => x.id === id); if (l) { change(l); write(lessonsFile(), all); } return l; }

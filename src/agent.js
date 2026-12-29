@@ -18,7 +18,7 @@ import { reviewProcess } from './process.js';
 import { scoreAiUse } from './aiuse.js';
 import { makeTask } from './task.js';
 import { pickStandards, entry } from './knowhow.js';
-import { baselineAnswer } from './baseline.js';
+import { baselineAnswer, canBrief } from './baseline.js';
 import { loadSession, updateSession, listSessions, loadTask, updateTask, listTasks, loadCheckpoint, saveCheckpoint, clearCheckpoint } from './store.js';
 
 export const STEPS = [
@@ -112,6 +112,8 @@ export const TASK_STEPS = [
   ['draft', 'Write the task, check the planted wrong number and every cited standard'],
   ['baseline_answer', 'An AI does the task'],
   ['baseline_score', 'Score the AI\'s answer, check every quote'],
+  ['briefed_answer', 'The AI does it again, briefed on how the job is done'],
+  ['briefed_score', 'Score the briefed answer with the same guide'],
   ['publish', 'Open the task to candidates'],
 ];
 function taskTool(key, work) {
@@ -142,8 +144,10 @@ const taskTools = {
   }),
   baseline_answer: taskTool('baseline_answer', (t) => baselineAnswer(t, options)),
   baseline_score: taskTool('baseline_score', (t) => scoreAnswer(t, t.build.baseline_answer, { ...options, label: 'AI baseline' })),
+  briefed_answer: taskTool('briefed_answer', (t) => (canBrief(t) ? baselineAnswer(t, { ...options, briefed: true }) : null)),
+  briefed_score: taskTool('briefed_score', (t) => (t.build.briefed_answer ? scoreAnswer(t, t.build.briefed_answer, { ...options, label: 'AI briefed' }) : null)),
   publish: taskTool('publish', (t) => {
-    updateTask(t.id, (cur) => { cur.baseline = { answer: cur.build.baseline_answer, result: cur.build.baseline_score }; cur.status = 'ready'; });
+    updateTask(t.id, (cur) => { cur.baseline = { answer: cur.build.baseline_answer, result: cur.build.baseline_score, ...(cur.build.briefed_score ? { briefed: { answer: cur.build.briefed_answer, result: cur.build.briefed_score } } : {}) }; cur.status = 'ready'; });
     return true;
   }),
 };

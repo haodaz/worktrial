@@ -28,7 +28,7 @@ test('checkQuote: a reworded quote or a changed number is missing', () => {
 
 test('all quotes real: one model call, total added up in code', async () => {
   const ask = fakeAsk({ score: [{ lines: honest(), summary: 's' }] });
-  const r = await scoreAnswer(task, answer, { ask });
+  const r = await scoreAnswer(task, answer, { ask, readings: 1 });
   assert.equal(ask.calls.length, 1);
   assert.deepEqual(r.quotes, { given: 4, found: 4 });
   assert.equal(r.total, Math.round(70 * 0.2 + 90 * 0.3 + 75 * 0.3 + 65 * 0.2));
@@ -38,7 +38,7 @@ test('all quotes real: one model call, total added up in code', async () => {
 test('invented quote: the line is sent back once, and a real quote the second time is accepted', async () => {
   const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
   const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], score_recheck: [{ lines: [line('r3', 'L3', 70)] }] });
-  const r = await scoreAnswer(task, answer, { ask });
+  const r = await scoreAnswer(task, answer, { ask, readings: 1 });
   assert.deepEqual(ask.calls.map((c) => c.step), ['score', 'score_recheck']);
   assert.match(ask.calls[1].user, /Churn will cost roughly/);   // the model is told which quote failed
   assert.doesNotMatch(ask.calls[1].user, /- r1 Frames/);        // only the failed line goes back
@@ -49,7 +49,7 @@ test('invented quote: the line is sent back once, and a real quote the second ti
 test('invented quote twice: no points, needs human review, and the lines after it are not punished', async () => {
   const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
   const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], score_recheck: [{ lines: [line('r3', 'L4', 92, 'Cancellations would cost about £48,000 each month')] }] });
-  const r = await scoreAnswer(task, answer, { ask });
+  const r = await scoreAnswer(task, answer, { ask, readings: 1 });
   const r3 = r.lines.find((l) => l.id === 'r3');
   assert.equal(r3.status, 'needs_review'); assert.equal(r3.points, null);
   assert.equal(r.weight_awaiting_review, 30);
@@ -85,4 +85,45 @@ test('a rubric line the model skipped is not silently scored', () => {
   const r = settle(task.rubric, [{ ...line('r1', 'L3', 70), check: 'found', attempts: 1 }]);
   assert.equal(r.lines.filter((l) => l.status === 'needs_review').length, 3);
   assert.equal(r.weight_awaiting_review, 80);
+});
+
+// ---- The acceptable window: two readings, a range, and an edge that goes to a person.
+import { combine, PASS_LINE } from '../src/score.js';
+import { overall } from '../src/evaluate.js';
+const reading = (pts) => settle(task.rubric, task.rubric.map((r, i) => ({ id: r.id, level: pts[i] >= 80 ? 'L4' : pts[i] >= 60 ? 'L3' : pts[i] >= 40 ? 'L2' : 'L1', points: pts[i], quote: 'q', reason: 'because', check: 'found', attempts: 1 })));
+
+test('two readings that agree: the mean, a range, and a verdict inside the window', () => {
+  const r = combine({ label: 'c', summary: 's', ...reading([70, 80, 70, 70]) }, { label: 'c', summary: 's', ...reading([74, 84, 66, 70]) });
+  assert.deepEqual(r.range, [73, 74]);
+  assert.equal(r.window.verdict, 'inside');
+  assert.equal(r.lines[0].points, 72);
+  assert.deepEqual(r.lines[0].range, [70, 74]);
+  assert.ok(r.lines.every((l) => l.window === 'inside'));
+  assert.equal(overall(r, { used: false }, { flags: [] }).needs_human_review, false);
+});
+
+test('two readings on different sides of the pass line: on the edge, and a person is asked', () => {
+  const r = combine({ label: 'c', summary: 's', ...reading([62, 62, 62, 62]) }, { label: 'c', summary: 's', ...reading([62, 50, 62, 62]) });
+  assert.ok(r.range[0] < PASS_LINE && r.range[1] >= PASS_LINE);
+  assert.equal(r.window.verdict, 'edge');
+  assert.equal(r.lines[1].window, 'edge');
+  const o = overall(r, { used: false }, { flags: [] });
+  assert.equal(o.needs_human_review, true);
+  assert.match(o.review_reasons[0], /pass line/);
+});
+
+test('a line one reading could not back with a quote stays "needs human review" after combining', () => {
+  const bad = settle(task.rubric, task.rubric.map((r, i) => ({ id: r.id, level: 'L3', points: 70, quote: 'q', reason: 'x', check: i === 1 ? 'missing' : 'found', attempts: 2 })));
+  const r = combine({ label: 'c', summary: 's', ...reading([70, 70, 70, 70]) }, { label: 'c', summary: 's', ...bad });
+  assert.equal(r.lines[1].status, 'needs_review');
+  assert.equal(r.weight_awaiting_review, 30);
+  assert.equal(r.window.verdict, 'edge');
+});
+
+test('a recruiter\'s correction on a task is handed to the scorer the next time that task is scored', async () => {
+  const ask = fakeAsk({ score: [{ lines: honest(), summary: 's' }] });
+  await scoreAnswer({ ...task, corrections: [{ id: 'C01', line_id: 'r4', note: 'A time-boxed trial with a trigger counts as a clear recommendation.' }] }, answer, { ask, readings: 1 });
+  assert.match(ask.calls[0].user, /Corrections from recruiters/);
+  assert.match(ask.calls[0].user, /r4: A time-boxed trial/);
+  assert.match(ask.calls[0].user, /every line still needs a quote/);
 });

@@ -54,8 +54,14 @@ try {
     save('runs/baseline.json', base);
     console.log('\nTrace of every step: runs/trace.jsonl');
   });
+  else if (cmd === 'baseline') await span('run.baseline', { kind: 'run' }, async () => {
+    // The AI sits the sample task cold and briefed; both are scored by the same guide and checks.
+    const base = await runBaseline(readJson(a || 'data/task.json'));
+    console.log(`cold ${base.result.total} (readings ${base.result.window.readings.join(', ')})${base.briefed ? `, briefed ${base.briefed.result.total} (readings ${base.briefed.result.window.readings.join(', ')})` : ''}`);
+    save(b || 'data/baseline.json', base);
+  });
   else {
-    console.log('Commands: task [brief.json] | score <task.json> <answer.md> | demo [brief.json]');
+    console.log('Commands: task [brief.json] | score <task.json> <answer.md> | demo [brief.json] | baseline [task.json] [out.json]');
   }
 } catch (e) {
   console.error(`\nStopped: ${explain(e)}`);

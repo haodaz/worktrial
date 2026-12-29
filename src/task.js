@@ -26,6 +26,8 @@ const TaskSchema = z.object({
     rewards_spotting_error: z.boolean(),
     basis_id: z.string(),      // id of a professional standard in the pack, or "task"
     basis_clause: z.string(),  // the clause of that standard, or ""
+    inside_window: z.array(z.string()),   // different acceptable ways of doing this line
+    outside_window: z.array(z.string()),  // what falls short
   })),
 });
 
@@ -48,6 +50,7 @@ ${role}
 - rubric: 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), rewards_spotting_error (true for the line that rewards catching a planted error; at least one line must be true).
   Order the lines so that foundations come first: understands the problem, checks the data, analyses, recommends.
   Each line also has basis_id and basis_clause, explained below.
+  Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing behaviour a reader can see in the text. Never put this task's right numbers or conclusions in them.
 
 ${standardsBlock(standards)}${standards.length ? '\nBuild the task so that at least one of these standards matters to doing it well, and let the materials contain what a candidate needs in order to apply it. Do not quote the standard in the materials: a strong candidate should know to reach for it.' : ''}`;
 
@@ -70,7 +73,7 @@ export function checkTask(t, standards = []) {
   for (const r of t.rubric || []) {
     if (!(r.weight > 0)) problems.push(`Rubric line ${r.id} has no weight.`);
     for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Rubric line ${r.id} depends on "${d}", which is not another line.`);
-    problems.push(...checkBasis(r, standards));
+    problems.push(...checkBasis(r, standards), ...checkWindow(r));
   }
   if (standards.length && !(t.rubric || []).some((r) => r.basis_id && r.basis_id !== 'task')) problems.push('Standards were supplied but no rubric line cites one. At least one line must rest on a listed standard and clause.');
   return problems;
@@ -84,7 +87,17 @@ export function checkBasis(r, standards = []) {
   if (!s.key_points.some((k) => k.clause === r.basis_clause)) return [`Line ${r.id} cites clause "${r.basis_clause}" of ${s.id}, which is not one of its listed clauses (${s.key_points.map((k) => k.clause).join('; ')}).`];
   return [];
 }
-const withBasis = (rubric) => rubric.map((r) => ({ ...r, basis: !r.basis_id || r.basis_id === 'task' ? null : { id: r.basis_id, clause: r.basis_clause } }));
+// The window is only asked of guides the model writes (older tasks and hand-written ones may have none).
+export function checkWindow(r) {
+  if (r.inside_window === undefined) return [];
+  const problems = [];
+  if (r.inside_window.filter((x) => x.trim()).length < 2) problems.push(`Line ${r.id} needs at least 2 different acceptable ways in inside_window: good work is a range, not a single answer.`);
+  if (!(r.outside_window || []).some((x) => x.trim())) problems.push(`Line ${r.id} needs at least 1 entry in outside_window.`);
+  return problems;
+}
+const withBasis = (rubric) => rubric.map(({ inside_window, outside_window, ...r }) => ({ ...r,
+  basis: !r.basis_id || r.basis_id === 'task' ? null : { id: r.basis_id, clause: r.basis_clause },
+  ...(inside_window ? { window: { inside: inside_window.filter((x) => x.trim()), outside: (outside_window || []).filter((x) => x.trim()) } } : {}) }));
 
 // Weights always add up to exactly 100, whatever the model wrote.
 export function fixWeights(rubric) {
@@ -128,6 +141,8 @@ const RubricSchema = z.object({
     depends_on: z.array(z.string()),
     basis_id: z.string(),      // id of a standard in the pack, or "task" when the line rests on the task itself
     basis_clause: z.string(),  // the clause of that standard, or "" for "task"
+    inside_window: z.array(z.string()),
+    outside_window: z.array(z.string()),
   })),
 });
 
@@ -138,7 +153,7 @@ export function checkRubric(rubric, standards = []) {
   for (const r of rubric) {
     if (!(r.weight > 0)) problems.push(`Line ${r.id} has no weight.`);
     for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Line ${r.id} depends on "${d}", which is not another line.`);
-    problems.push(...checkBasis(r, standards));
+    problems.push(...checkBasis(r, standards), ...checkWindow(r));
   }
   return problems;
 }
@@ -147,7 +162,7 @@ const standardsBlock = (standards) => (standards.length ? `## Professional stand
 
 export async function writeRubric(task, { ask = realAsk, standards = [] } = {}) {
   return span('rubric', { kind: 'step', standards: standards.length }, async (rec) => {
-    const base = `## The task\n${task.title}\n${task.brief}\nHand in: ${task.deliverable}\n\n## Materials the candidate is given\n${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}\n\n${standardsBlock(standards)}\n\n## What to produce\nA scoring guide of 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), basis_id and basis_clause. Order the lines so that foundations come first. Write in the language of the task.`;
+    const base = `## The task\n${task.title}\n${task.brief}\nHand in: ${task.deliverable}\n\n## Materials the candidate is given\n${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}\n\n${standardsBlock(standards)}\n\n## What to produce\nA scoring guide of 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), basis_id and basis_clause, inside_window and outside_window. Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing behaviour a reader can see in the text. Never put this task's right numbers or conclusions in them. Order the lines so that foundations come first. Write in the language of the task.`;
     let user = base;
     for (let attempt = 1; attempt <= 2; attempt++) {
       const { rubric } = await ask({ step: attempt === 1 ? 'rubric' : 'rubric_retry', schema: RubricSchema, user,

@@ -17,7 +17,7 @@ test('the workflow stops when a step fails, and a second start carries on withou
   saveSession({ ...sub('02'), id: 'a1', status: 'scoring' });
   const script = { figures: [{ figures: [] }], score: [], process: [process_()] };   // nothing scripted for "score": it will fail
   const ask = fakeAsk(script);
-  setAgentOptions({ ask, protect: async () => null });
+  setAgentOptions({ ask, readings: 1, protect: async () => null });
 
   assert.equal(await runEvaluation('a1'), 'failed');
   assert.deepEqual(ask.calls.map((c) => c.step), ['figures', 'score']);
@@ -48,7 +48,7 @@ test('nothing is final until the recruiter decides; the decision closes the run'
 
 test('the same work under another name gets the same report without being scored again', async () => {
   const ask = fakeAsk({ figures: [{ figures: [] }], score: [lines()], process: [process_()], ai_use: [{ lines: ['a1', 'a2', 'a3', 'a4'].map((id) => ({ id, level: 'L1', points: 5, quote: '', reason: 'r' })), summary: 's' }] });
-  setAgentOptions({ ask, protect: async () => null });
+  setAgentOptions({ ask, readings: 1, protect: async () => null });
   saveSession({ ...sub('11'), id: 't11', status: 'scoring' });
   saveSession({ ...sub('12'), id: 't12', status: 'scoring' });
   assert.equal(await runEvaluation('t11'), 'waiting');

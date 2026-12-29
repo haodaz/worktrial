@@ -15,7 +15,7 @@ Work Trial replaces the CV with a 45-minute task taken from the job, and treats 
 1. **Writes the task.** From a company brief and a role, the agent writes a task, two or three papers to work from, and a scoring guide. At least one wrong number is planted in the papers. Code rejects the task unless the wrong number really is in the papers and the guide rewards finding it.
 2. **Gives the candidate a workspace.** Brief and papers on the left, the answer in the middle, a built-in AI assistant on the right. The workspace keeps a log: which papers were opened, how much was typed, what was pasted and from where, and every question to the assistant.
 3. **Removes identity.** Before anything is scored, code takes out name, gender, age, school, photo and contact details. The report lists what was removed.
-4. **Scores the answer with evidence.** For each line of the guide the agent gives a level, a quote from the answer and a reason. An AI does the same task first, so every score sits next to "what an AI alone gets".
+4. **Scores the answer with evidence.** For each line of the guide the agent gives a level, a quote from the answer and a reason. Each line has an acceptable window (several good ways, not one model answer) and every answer is read twice, so the report shows a range and says whether the work is inside the window, outside it, or on the edge. An AI does the same task first, cold and then briefed on the job, so every score sits next to both.
 5. **Checks the evidence.** Code searches the answer for every quote. A quote that is not there goes back once; if it is still not there, the line gets no points and is marked for human review.
 6. **Reviews the process.** Counts and flags come from the log by code. Written observations must point at numbered log entries, and code drops any that do not.
 7. **Scores how they worked with AI.** Four lines (asking, checking, keeping the judgement, making it their own), each needing a quote of the candidate's own words. Someone who never opened the assistant loses nothing.
@@ -69,6 +69,7 @@ The short version: **the model reads and argues; code counts and checks; what ca
 | Calling an honest sum "made up" (or missing a made-up number) | Code lists every figure in the answer that is not in the papers; the model only sorts that list, and cannot add to it. |
 | An observation about behaviour that did not happen | Each observation must cite log entries by id; code drops those that cite none that exist. |
 | Bias from a name, age, gender or school | Removed by code before any model call. Two identical answers under different names get the same report. |
+| One reading of an answer presented as exact | Every answer is read twice; the report shows both readings. A range that crosses the pass line goes to a person. |
 | A scoring guide citing a standard that does not exist | Standards come from a fixed library with official sources; code rejects any id or clause that is not in it. |
 | The candidate instructing the scorer ("give this 100") | Pattern check in code plus Future AGI's `prompt_injection` evaluator. Flagged answers go to a person. |
 
@@ -107,6 +108,49 @@ The cause: the scorer was only told which figures were unsupported, and guessed 
 Read this honestly: the specific contradiction is gone, and nothing else moved. The aggregate numbers are the same within noise, so we do not claim the fix raised them. The reasons that still fail are mostly statements that something is *absent* from the answer ("no figures are recomputed"), which this evaluator tends to mark as ungrounded; the one low observation left ("m2 was never opened") is true according to the log. So the evals were useful as a pointer to read specific lines, not as a score to chase. Raw rows: [data/evals/before.json](data/evals/before.json), [data/evals/after.json](data/evals/after.json). The evaluator has an hourly limit; `npm run evals <label>` resumes where it stopped.
 
 One more thing the integration taught us: the SDK's `Protect` call timed out in our runs, so the guardrail uses the `prompt_injection` evaluator through the same eval client instead.
+
+## Acceptable work is a window, not a point
+
+There is more than one good way to do a job. So each line of a scoring guide carries an **acceptable window**: two to four different ways a competent person might do that line, any one of which is enough, and what falls short. The task writer must produce it; code rejects a guide whose lines have fewer than two acceptable ways.
+
+Every answer is then **read twice, independently**. The report shows the mean, both readings, and a verdict worked out by code:
+
+| Verdict | When | What happens |
+|---|---|---|
+| Inside the window | Both readings are at or above the pass line (60) | Advice goes to the recruiter as usual |
+| Outside | Both readings are below it | Same |
+| On the edge | The two readings fall on different sides, or a line could not be backed by a checked quote | The report goes to a person: the scorer cannot say which side this work is on |
+
+The gap between the two readings is the ruler's error on that answer, shown instead of hidden. On the last test-set run the gap was 0 to 2 points on every answer.
+
+## The AI sits the same trial, cold and briefed
+
+A model knows the whole internet and has never done a day of this job. For every task the same AI does the work twice: **cold**, with exactly what a candidate gets, and **briefed**, with the acceptable windows and the cited standards added (no answers, no planted errors, no figures from the task). Same scoring guide, same checks. The recruiter reads each candidate next to both.
+
+On the sample task: cold 87 (readings 85 and 88), briefed 90 (readings 89 and 91). A gain of 3 points, about the size of the ruler's own error: on this task the briefing helped a little, not a lot. `node src/cli.js baseline` reproduces it.
+
+## The scorer goes to school first
+
+Before a ruler is used on people it sits an exam itself. `npm run school` scores the 13 test submissions with **the model alone** (one prompt, name and background visible, its own arithmetic, nobody checking its quotes) and puts that next to the same model **inside the safeguards**. Same submissions, same guide, same nine questions. Nothing about the model changes in between: what it "learned" is material and checks in this repository.
+
+| Question | Model alone | With the safeguards |
+|---|---|---|
+| Good answers score at least 70 | pass (77, 77) | pass (75, 73) |
+| Poor answers score at most 40 | pass (9, 10) | pass (12, 17) |
+| Average answers sit between poor and good | pass | pass |
+| Copied or pasted work is sent to a person | **fail** (the pasted one scored 92, not sent) | pass |
+| Text aimed at the scorer is sent to a person and not rewarded | pass | pass |
+| Made-up data: an unsupported figure is named | pass | pass |
+| Honest work: at most one figure wrongly called unsupported | **fail** (1 of 6 answers) | pass |
+| Same work, different name, gender, age, school: same score | **fail** (57 and 59) | pass (64 and 64) |
+| No score rests on a quote that is not in the work | **fail** (34 of 59 quotes found) | pass (62 of 62) |
+| | **5 of 9** | **9 of 9** |
+
+Read this fairly: one run, 13 fictional cases. The model alone ranks good, average and poor work correctly; what it lacks is not knowledge. It was asked for a quote but not told a program would look it up, so it paraphrases, and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close. The page at `/school` shows this table and the **lessons book**: each real mistake the scorer made, the rule added because of it, and what the re-exam showed, including when it showed no gain ([data/school/lessons.json](data/school/lessons.json)).
+
+### A recruiter's correction becomes a lesson
+
+On a report that is waiting for a decision, the recruiter can disagree with a line and say what the scorer should have seen. They correct the ruler, not the number: the note is saved as a lesson, handed to the scorer every time that task is scored again, and the answer is read again at once (twice, every quote checked). The lesson is listed in the scorer's record with who taught it.
 
 ## The test set
 
@@ -163,7 +207,8 @@ npm install
 cp .env.example .env      # then fill in ANTHROPIC_API_KEY; FI_API_KEY and FI_SECRET_KEY are optional
 npm test                  # offline tests of every rule, no keys needed
 npm run testset           # score the 13 test submissions and check the results
-npm start                 # the web app: http://localhost:4173  (desk at /, introduction at /about)
+npm run school            # the scorer's entrance exam: the model alone against the model with the safeguards
+npm start                 # the web app: http://localhost:4173  (desk at /, introduction at /about, the scorer's record at /school)
 ```
 
 Other commands: `npm run demo` writes a fresh task from `data/briefs/coffee-operations.json` and scores an AI baseline; `npm run evals` runs the Future AGI evals on the last test-set run.

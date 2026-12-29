@@ -100,6 +100,7 @@
   <button class="nav" data-open="submissions" title="Submissions"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="label">Submissions</span></button>
   <button class="nav" data-open="tasks" title="Tasks"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M10 5v14"/></svg><span class="label">Tasks</span></button>
   <button class="nav" data-open="rules" title="Rules behind the safeguards"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span class="label">Rules</span></button>
+  <button class="nav" data-open="school" title="The scorer's own school record"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5Z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 9v5"/></svg><span class="label">Scorer's record</span></button>
   <div class="recent"><div class="eyebrow">Recent</div><div id="threads"></div></div>
   <div class="bottom"><a class="nav" href="/about" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="label">About</span></a><button class="nav" id="langBtn" title="中文 / English" data-keep><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg><span class="label" id="langLabel"></span></button><a class="nav" href="/work" target="_blank" title="Open the candidate's workspace"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="label">Candidate's view</span></a></div>
 </aside>
@@ -129,11 +130,11 @@ const rail = $('#rail'), stage = $('#stage'), col = $('#col');
 const DECISION = { advance: 'Advance to interview', second_look: 'Ask a colleague for a second look', decline: 'Do not advance' };
 
 // ---- the panel beside the conversation
-const SRC = { report: (id) => `/report?id=${encodeURIComponent(id)}&embed=1`, task: (id) => `/task?id=${encodeURIComponent(id)}&embed=1`, submissions: () => '/overview?embed=1#submissions', tasks: () => '/overview?embed=1#tasks', rules: (id) => `/rules?embed=1${id ? `#${encodeURIComponent(id)}` : ''}` };
+const SRC = { report: (id) => `/report?id=${encodeURIComponent(id)}&embed=1`, task: (id) => `/task?id=${encodeURIComponent(id)}&embed=1`, submissions: () => '/overview?embed=1#submissions', tasks: () => '/overview?embed=1#tasks', school: () => '/school?embed=1', rules: (id) => `/rules?embed=1${id ? `#${encodeURIComponent(id)}` : ''}` };
 function openPanel(kind, id = null, label = null) {
   const key = `${kind}:${id || ''}`;
   let tab = state.tabs.find((t) => t.key === key);
-  if (!tab) { tab = { key, kind, id, label: label || { submissions: 'Submissions', tasks: 'Tasks', rules: 'Rules' }[kind] || `${kind} ${id}` }; state.tabs.push(tab); }
+  if (!tab) { tab = { key, kind, id, label: label || { submissions: 'Submissions', tasks: 'Tasks', rules: 'Rules', school: 'Scorer\'s record' }[kind] || `${kind} ${id}` }; state.tabs.push(tab); }
   state.active = key;
   rail.classList.remove('open');   // the menu steps aside when there is work on the table
   drawTabs();

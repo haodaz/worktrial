@@ -19,6 +19,9 @@ const MIN_QUOTE = 15;       // characters after tidying; shorter than this prove
 const MIN_QUOTE_CJK = 8;    // Chinese, Japanese and Korean say as much in about half the characters
 const CAP_BELOW = 40;   // a foundation in the lowest level (missing or wrong) ...
 const CAP_AT = 59;      // ... holds the lines that build on it at this
+// Acceptable work in a job is a window, not a point: there are several good ways to do a line, and
+// anything from this mark up is inside the window.
+export const PASS_LINE = 60;
 
 const LineSchema = z.object({
   id: z.string(),
@@ -47,7 +50,8 @@ ${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')
 export const errorsBlock = (task) => `## Wrong numbers planted in the materials (the candidate was not told)
 ${task.planted_errors.map((e) => `- ${e.material_id}: "${e.wrong_text}" should be "${e.right_text}". ${e.how_to_spot}`).join('\n') || '(none listed for this task)'}`;
 
-const rubricLines = (lines) => lines.map((r) => `- ${r.id} ${r.title} (weight ${r.weight}): ${r.good_looks_like}`).join('\n');
+const windowOf = (r) => (r.window?.inside?.length ? `\n    Inside the acceptable window, any one of these is enough for L3 or above: ${r.window.inside.join(' | ')}\n    Outside the window (L2 or below): ${(r.window.outside || []).join(' | ') || 'none of the above shown'}` : '');
+const rubricLines = (lines) => lines.map((r) => `- ${r.id} ${r.title} (weight ${r.weight}): ${r.good_looks_like}${windowOf(r)}`).join('\n');
 
 // Is this quote really in the evidence? Returns 'found', 'none' (no quote given), 'too_short' or 'missing'.
 export function checkQuote(quote, evidence) {
@@ -153,7 +157,7 @@ export async function scoreLines({ step, role, context, rubric, evidence, eviden
 
 // The written answer against the task's own scoring guide.
 // figures: numbers in the answer that a separate check found no support for in the materials.
-export function scoreAnswer(task, answer, { ask, label = 'candidate', figures = [] } = {}) {
+export function scoreAnswer(task, answer, { ask, label = 'candidate', figures = [], readings = 2 } = {}) {
   // The scorer is handed the verdict on every figure, so it never has to guess where a number came from
   // (it used to call a correctly worked-out figure "unsourced" while the figure check had cleared it).
   const list = (verdict) => figures.filter((f) => f.verdict === verdict).map((f) => `${f.figure} (${f.note})`).join('; ') || 'none';
@@ -165,10 +169,48 @@ export function scoreAnswer(task, answer, { ask, label = 'candidate', figures = 
 - not checked: ${list('unchecked')}
 Do not reward reasoning that rests on an unsupported figure. Do not describe any other figure as unsourced, invented or made up.`
     : 'Every figure in the answer appears in the materials.';
-  return scoreLines({
+  const once = () => scoreLines({
     step: 'score', label, ask, rubric: task.rubric, evidence: answer, evidenceName: 'the answer',
-    role: 'You score one written answer to a hiring work task against a fixed scoring guide, one line at a time.',
-    context: `${taskBlock(task)}\n\n${errorsBlock(task)}\n\n## Figures\n${figureBlock}`,
+    role: 'You score one written answer to a hiring work task against a fixed scoring guide, one line at a time. Good work is a window, not one model answer: where the guide lists several acceptable ways to do a line, any one of them is enough.',
+    context: `${taskBlock(task)}\n\n${errorsBlock(task)}\n\n## Figures\n${figureBlock}${correctionsBlock(task)}`,
     summaryAsk: 'what the work shows, without a verdict on the person.',
   });
+  if (readings < 2) return once();
+  // The same work is read twice, independently. The gap between the readings is this ruler's error.
+  return Promise.all([once(), once()]).then(([a, b]) => combine(a, b));
+}
+
+// A recruiter who disagreed with an earlier score on this task wrote down why. The scorer reads that
+// every time it scores this task again. It changes how a line is read; it cannot stand in for a quote.
+const correctionsBlock = (task) => (task.corrections?.length ? `\n\n## Corrections from recruiters who reviewed earlier scores on this task\nApply these when you read the line they name. They do not replace evidence: every line still needs a quote from the answer.\n${task.corrections.map((c) => `- ${c.line_id}: ${c.note}`).join('\n')}` : '');
+
+const side = (lo, hi) => (lo >= PASS_LINE ? 'inside' : hi < PASS_LINE ? 'outside' : 'edge');
+const levelOf = (points) => Object.keys(BANDS).find((k) => points <= BANDS[k][1]);
+
+// Two readings of the same work -> one result with a range. All of it is arithmetic.
+//   a line both readings put at 60 or more is inside the window; both below, outside; if they disagree
+//   it is on the edge, and so is a total whose range crosses the pass line. Edges go to a person.
+export function combine(a, b) {
+  const other = new Map(b.lines.map((l) => [l.id, l]));
+  const lines = a.lines.map((x) => {
+    const y = other.get(x.id);
+    if (x.status !== 'scored') return x;
+    if (!y || y.status !== 'scored') return y || x;
+    const lo = Math.min(x.points, y.points), hi = Math.max(x.points, y.points);
+    const points = Math.round((x.points + y.points) / 2);
+    const keep = x.quote || !y.quote ? x : y;   // show a reading that has a checked quote
+    return { ...keep, points, level: levelOf(points), range: [lo, hi], window: side(lo, hi), notes: [...new Set([...x.notes, ...y.notes])] };
+  });
+  const earned = lines.reduce((s, l) => s + (l.status === 'scored' ? (l.points * l.weight) / 100 : 0), 0);
+  const review = lines.filter((l) => l.status === 'needs_review');
+  const lo = Math.min(a.total, b.total), hi = Math.max(a.total, b.total);
+  return {
+    label: a.label,
+    total: Math.round(earned), out_of: 100,
+    range: [lo, hi],
+    window: { verdict: review.length ? 'edge' : side(lo, hi), pass_line: PASS_LINE, readings: [a.total, b.total], gap: hi - lo },
+    weight_awaiting_review: review.reduce((s, l) => s + l.weight, 0),
+    quotes: { given: a.quotes.given + b.quotes.given, found: a.quotes.found + b.quotes.found },
+    lines, summary: a.summary,
+  };
 }

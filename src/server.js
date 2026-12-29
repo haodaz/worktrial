@@ -10,8 +10,10 @@ import { setTraceFile, span } from './trace.js';
 
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { ask, explain } = await import('./llm.js');
+const { scoreAnswer } = await import('./score.js');
+const { assemble } = await import('./evaluate.js');
 const { candidateView } = await import('./task.js');
-const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, ROOT: root } = await import('./store.js');
+const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, loadLessons, addLesson, updateLesson, ROOT: root } = await import('./store.js');
 const { runEvaluation, runTaskBuild, unfinished, unfinishedTasks, STEPS, TASK_STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
 const { library, safeguards, entry: standard } = await import('./knowhow.js');
@@ -79,13 +81,13 @@ const routes = {
     if (!t) return [404, { error: 'No such task.' }];
     const cite = (r) => { const e = r.basis ? standard(r.basis.id) : null; return e ? { ...r, basis: { ...r.basis, code: e.code, title: e.title, url: e.reader_url || e.official_url, point: e.key_points.find((k) => k.clause === r.basis.clause)?.point || '' } } : r; };
     return { id: t.id, status: t.status, title: t.title, role: t.role || t.source?.role, brief: t.brief, deliverable: t.deliverable, materials: t.materials || [], planted_errors: t.planted_errors || [], rubric: (t.rubric || []).map(cite),
-      standards: (t.standards || []).map((e) => ({ id: e.id, code: e.code, title: e.title })), baseline: t.baseline ? { total: t.baseline.result.total, answer: t.baseline.answer, quotes: t.baseline.result.quotes } : null, source: t.source || null,
+      standards: (t.standards || []).map((e) => ({ id: e.id, code: e.code, title: e.title })), baseline: t.baseline ? { total: t.baseline.result.total, range: t.baseline.result.range || null, answer: t.baseline.answer, quotes: t.baseline.result.quotes, briefed: t.baseline.briefed ? { total: t.baseline.briefed.result.total, range: t.baseline.briefed.result.range || null, answer: t.baseline.briefed.answer, quotes: t.baseline.briefed.result.quotes } : null } : null, source: t.source || null,
       submissions: listSessions().filter((s) => (s.taskId || 'sample') === t.id).map(summary) };
   },
 
   'GET /api/tasks': () => listTasks().map((t) => ({ id: t.id, status: t.status, title: t.title || null, role: t.role || t.source?.role || '', error: t.error || null,
     standards: (t.standards || []).map((e) => e.code),
-    baseline: t.baseline?.result?.total ?? null, planted_errors: t.planted_errors?.length ?? null,
+    baseline: t.baseline?.result?.total ?? null, briefed: t.baseline?.briefed?.result?.total ?? null, planted_errors: t.planted_errors?.length ?? null,
     progress: TASK_STEPS.map(([key, label]) => ({ key, label, done: t.status === 'ready' || t.build?.[key] !== undefined })) })),
 
   // A new task, written live from a company brief and a role.
@@ -140,6 +142,12 @@ const routes = {
     };
   },
 
+  // The scorer's own exam record and its lessons book.
+  'GET /api/school': () => {
+    const read = (f, d) => { try { return JSON.parse(readFileSync(path.join(root, 'data', 'school', f), 'utf8')); } catch { return d; } };
+    return { record: read('record.json', null), lessons: [...read('lessons.json', []), ...loadLessons()] };
+  },
+
   // The know-how library and the map from each safeguard to the rules behind it.
   'GET /api/rules': () => ({ ...safeguards(), entries: library().map(({ id, code, title, jurisdiction, kind, status, status_note, scope, key_points, official_url, reader_url, verified_on, pack }) => ({ id, code, title, jurisdiction, kind, status, status_note, scope, key_points, url: reader_url || official_url, verified_on, pack })) }),
 
@@ -164,7 +172,7 @@ const routes = {
     const { eval: saved, ...rest } = s;   // the working state stays on the server; the page gets the report and the progress
     const progress = STEPS.map(([key, label]) => ({ key, label, done: key === 'report' ? Boolean(s.report) : saved?.[key] !== undefined || Boolean(saved?.same_work_as && saved?.prepare) }));
     const task = taskOf(s), base = task.baseline?.result;
-    return { ...rest, progress, decisions: DECISIONS, task: { id: task.id, title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric.map((r) => { const e = r.basis ? standard(r.basis.id) : null; return e ? { ...r, basis: { ...r.basis, code: e.code, title: e.title, url: e.reader_url || e.official_url, point: e.key_points.find((k) => k.clause === r.basis.clause)?.point || '' } } : r; }), planted_errors: task.planted_errors }, baseline: base ? { total: base.total, lines: base.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
+    return { ...rest, progress, decisions: DECISIONS, task: { id: task.id, title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric.map((r) => { const e = r.basis ? standard(r.basis.id) : null; return e ? { ...r, basis: { ...r.basis, code: e.code, title: e.title, url: e.reader_url || e.official_url, point: e.key_points.find((k) => k.clause === r.basis.clause)?.point || '' } } : r; }), planted_errors: task.planted_errors }, baseline: base ? { total: base.total, lines: base.lines.map((l) => ({ id: l.id, points: l.points })), briefed: task.baseline.briefed ? { total: task.baseline.briefed.result.total, lines: task.baseline.briefed.result.lines.map((l) => ({ id: l.id, points: l.points })) } : null } : null };
   },
 
   'POST /api/sessions/:id/events': async (req, id) => {
@@ -235,6 +243,31 @@ const routes = {
     return { ok: status === 'succeeded', status: load(id).status };
   },
 
+  // The recruiter disagrees with one line. The note becomes a lesson for the scorer; the answer's
+  // score is then read again with it. The recruiter corrects the ruler, never the number.
+  'POST /api/sessions/:id/corrections': async (req, id) => {
+    const s = load(id);
+    if (!s?.report) return [404, { error: 'No report for this submission.' }];
+    if (s.status !== 'awaiting_decision') return [409, { error: 'Corrections are taken while the report is waiting for a decision.' }];
+    if (s.report.same_work_as) return [409, { error: `This report is shared with ${s.report.same_work_as}. Correct it there.` }];
+    if (!s.eval?.prepare) return [409, { error: 'This report was not produced by the agent workflow, so it cannot be read again here.' }];
+    const b = await readBody(req), line = s.report.result.lines.find((l) => l.id === b.line_id);
+    const note = clip(b.note, 400).trim();
+    if (!line) return [400, { error: 'No such line.' }];
+    if (note.length < 12) return [400, { error: 'Say in a sentence what the scorer should have seen.' }];
+    const task = taskOf(s), was = { points: line.points, level: line.level, total: s.report.result.total };
+    const lesson = addLesson({ task_id: task.id, session_id: id, line_id: line.id, from: clip(b.by, 60).trim() || 'the recruiter', found_by: 'A recruiter\'s correction on a report',
+      went_wrong: `On "${line.title}" the scorer gave ${line.points ?? 'no points'}${line.level ? ` (${line.level})` : ''}. The recruiter disagreed.`, rule: note, where: `loaded whenever "${task.title}" is scored`, re_exam: 'Not read again yet.' });
+    try {
+      const result = await scoreAnswer(taskOf(s), s.eval.prepare.work.answer, { figures: s.eval.figures });
+      const now = result.lines.find((l) => l.id === line.id);
+      const report = assemble({ id, ...s.eval.prepare, guard: s.eval.guard, figures: s.eval.figures, result, process: s.eval.process, ai_use: s.eval.ai_use });
+      const next = load(id); next.eval.result = result; next.report = report; save(next);
+      updateLesson(lesson.id, (l) => { l.re_exam = `Read again with this correction: the line went from ${was.points ?? 'no points'} to ${now.points ?? 'no points'}, the answer from ${was.total} to ${result.total}. Every quote was checked again.`; });
+      return { ok: true, lesson: lesson.id, line: { was: was.points, now: now.points }, total: { was: was.total, now: result.total } };
+    } catch (e) { return [502, { error: `The correction is saved as ${lesson.id}, but reading the answer again failed: ${explain(e)}` }]; }
+  },
+
   'POST /api/sessions/:id/retry': (req, id) => {
     const s = load(id);
     if (!s || s.status !== 'failed') return [409, { error: 'Nothing to retry.' }];
@@ -264,7 +297,7 @@ http.createServer(async (req, res) => {
       return Array.isArray(out) && out.length === 2 && typeof out[0] === 'number' ? send(res, out[0], out[1]) : send(res, 200, out);
     }
     if (req.method !== 'GET') return send(res, 404, { error: 'Not found.' });
-    const page = { '/': 'desk.html', '/overview': 'index.html', '/work': 'work.html', '/report': 'report.html', '/rules': 'rules.html', '/task': 'task.html', '/about': 'about.html' }[url.pathname] || url.pathname.slice(1);
+    const page = { '/': 'desk.html', '/overview': 'index.html', '/work': 'work.html', '/report': 'report.html', '/rules': 'rules.html', '/school': 'school.html', '/task': 'task.html', '/about': 'about.html' }[url.pathname] || url.pathname.slice(1);
     const target = path.join(PUBLIC, path.normalize(page));
     if (!target.startsWith(PUBLIC) || !existsSync(target)) return send(res, 404, 'Not found', 'text/plain');
     return send(res, 200, readFileSync(target, 'utf8'), TYPES[path.extname(target)] || 'text/plain');

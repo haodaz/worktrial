@@ -1,13 +1,26 @@
 {
-  "answer": "**To: Head of Operations and Founders**\n**Subject: Courier decision: recommend splitting deliveries, with a September review**\n\n**Recommendation**\n\nSplit deliveries. Put 15,000 parcels a month with Northway and keep the rest with Swiftline. Then compare cancellations between the two groups and make a final choice in September. We cannot yet prove that the courier is driving cancellations, and the split is the cheapest way to find out while limiting the damage.\n\n**Errors in the papers (now corrected)**\n\n- **Q2 saving:** Finance's figure of £82,800 is wrong. 96,000 parcels × £0.55 = **£52,800** (about £17,600 a month).\n- **Q2 complaints:** Support's figure of 2,750 is wrong. 880 + 810 + 760 = **2,450**.\n- **Support's \"Q1\" includes March**, which was a Swiftline month. Comparing January–February (about 400 complaints a month) with Q2 (about 820 a month), complaints did roughly double.\n- **Northway's price has gone up.** Its new full-return quote is £3.95, not £3.90, so the gap is now £0.60 a parcel.\n- **Parcels outnumber subscribers.** We ship about 32,000 parcels a month but have 21,000 subscribers. This is probably multi-bag orders, but it should be confirmed.\n\nThe operations late-percentages all check out.\n\n**How sure are we that the courier is the cause? Only partly.**\n\nEvidence for:\n- Late parcels rose from about 3% to 6–8% after the switch.\n- Complaints doubled.\n- 38% of cancellers who answered the exit survey cited late delivery.\n\nEvidence against:\n- Cancellations did not rise in March (4.2%), the worst month for collections. They jumped in April, the same month we raised the 250g price by 50p.\n- 30% of survey respondents cited price.\n- Lateness improved from 7.8% to 6.0% between April and June, but cancellations stayed at around 5.7%.\n- Only a third of cancellers answer the survey.\n\nPart of the rise is very likely the price increase. We cannot say how much.\n\n**Savings versus lost subscribers**\n\n- The extra churn of 1.5 points × 21,000 subscribers means about **315 extra cancellations a month**.\n- Each subscriber is worth £24.60 × 40% = **£9.84 margin a month**.\n- At about 5% churn, a subscriber stays roughly 20 months, so each one is worth about **£200 in margin**.\n- The Swiftline saving is about £17,600 a month. That equals about **90 lost subscribers a month**.\n\nSo if the courier causes more than about 90 of the 315 extra monthly cancellations (under a third), Swiftline costs us more than it saves. Given the survey, that is plausible but unproven.\n\n**Monthly cost of each option (about 32,000 parcels)**\n\n| Option | Calculation | Monthly cost | Extra vs Swiftline |\n|---|---|---|---|\n| Stay with Swiftline | 32,000 × £3.35 | £107,200 | – |\n| Split | (15,000 × £4.05) + (17,000 × £3.35) | £117,700 | +£10,500 |\n| Full return to Northway | 32,000 × £3.95, 12-month contract | £126,400 | +£19,200 (about £230,000 a year) |\n\n**Why split**\n\n- It moves about 47% of parcels to a courier with a 3% late rate, which should bring our overall late rate to roughly 4.5%.\n- It costs about half as much as a full return.\n- It answers the causation question. If we assign subscribers to each courier by region or at random, we can compare their cancellation rates directly.\n- It keeps the option open on Swiftline. Swiftline is improving and says its Leeds depot will bring lateness to 4% by September, though that target is not in the contract.\n\nStaying put relies on that uncontracted promise. A full return locks us into the most expensive option on evidence that is still uncertain.\n\n**Main risks**\n\n1. **Contract length.** Northway's split quote states no contract length. If it carries a 12-month lock-in, we should push for 6 months.\n2. **Lead time.** Switching takes about four weeks, so the split would not be fully running until roughly mid-August. That leaves only about six weeks of data by September.\n3. **Swiftline may miss its target.** If it does, we will be paying £10,500 a month extra and still losing subscribers on the Swiftline half.\n4. **Price may be the real cause.** If so, the split costs money without reducing churn. The comparison between the two groups will show this.\n5. **Data quality.** The data comes from separate spreadsheets. A shared monthly tracker linking parcels, complaints and cancellations by subscriber would make the September decision far more reliable.\n\n**Next steps**\n\n- Accept the split, subject to the contract length.\n- Ask Swiftline to put the 4% target into the contract, with penalties if it is missed.\n- Set up the subscriber comparison now.",
+  "answer": "**To:** Head of Operations and Founders\n**Re:** Courier decision: stay, switch back, or split\n\n**Recommendation: split.** Accept Northway's split quote (15,000 parcels a month) and keep Swiftline for the rest. Get Swiftline's 4% late-rate target written into the contract, and review in September after its Leeds depot opens.\n\n**Data problems found**\n\n- **Finance overstated the saving.** 96,000 Q2 parcels × £0.55 = **£52,800**, not £82,800.\n- **Support overstated Q2 complaints.** 880 + 810 + 760 = **2,450**, not 2,750.\n- **Support's \"Q1\" includes March,** which was a Swiftline month. Even so, complaints did roughly double: about 400 a month in January–February against about 817 in Q2.\n- **Going back to Northway now costs £3.95, not £3.90.** The real gap is £0.60 a parcel.\n- **Everything else checks out:** late percentages, parcel totals and the cancellation averages (4.1% to 5.6%).\n\n**What Swiftline saves**\n\nAbout £0.55 × 32,000 parcels = **£17,600 a month, or £52,800 a quarter.**\n\n**What late parcels may cost**\n\n- Lateness rose from about 3.2% to 6–7.8%. That is roughly 3,575 extra late parcels in Q2.\n- Cancellations rose 1.5 points. Across 21,000 subscribers, that is about **945 extra a quarter.**\n- Each lost subscriber is worth about **£177**: £24.60 × 40% margin = £9.84 a month, over about 18 months of remaining life. The 18 months is my estimate, based on 5.6% monthly churn.\n- If the courier caused all of the rise: 945 × £177 ≈ **£167,000 a quarter.**\n- If it caused only a third: about **£56,000**, which roughly cancels the saving.\n- Swiftline pays for itself only if fewer than 1 in 12 extra late parcels leads to a cancellation.\n\n**How sure are we that the courier is the cause?**\n\nOnly moderately sure.\n\n- **For the courier:** complaints jumped as soon as Swiftline started, and 38% of exit-survey respondents cited late delivery.\n- **Against:** the April price rise came at the same time, and 30% cited price. Only a third of cancellers answer the survey, and we have no survey data from before the switch. Cancellations also stayed high in May and June while lateness improved.\n\nOn balance, the likely loss still looks larger than the saving.\n\n**Options (about 32,000 parcels a month)**\n\n| Option | Monthly cost | Extra vs stay | Late rate |\n|---|---|---|---|\n| Stay | £107,200 | – | 6% |\n| Split | £117,700 | +£10,500 | about 4.7% |\n| Full return | £126,400 | +£19,200 | about 3.2% |\n\nThe split cost is 15,000 × £4.05 plus 17,000 × £3.35.\n\n**Why split**\n\n- **It recovers much of the reliability for about half the cost:** £31,500 a quarter, against £57,600 for a full return.\n- **It avoids a 12-month lock-in** costing about £230,000 extra. Swiftline is improving: its late rate fell from 7.8% to 6.0% after it added a dedicated van.\n- **Staying relies on an uncontracted promise.**\n- **Two couriers give us leverage** over each and a fallback if either fails.\n\n**Main risks**\n\n- **Price may be the real driver.** If so, the split spends £31,500 a quarter for little effect.\n- **Switching takes about four weeks,** so benefits start in August at the earliest.\n- **The split's contract length is unknown.** Check it before signing.\n- **Swiftline may miss its 4% target.** If it does by September, move to a full return.\n\n**Next steps**\n\n1. Sign the split if its term is 6 months or less.\n2. Get Swiftline's 4% target in writing, with penalties.\n3. Track late rate and cancellation reasons monthly.\n4. Tag exit surveys by courier, so the next decision rests on firmer data.",
   "result": {
     "label": "AI baseline",
-    "total": 85,
+    "total": 87,
     "out_of": 100,
+    "range": [
+      85,
+      88
+    ],
+    "window": {
+      "verdict": "inside",
+      "pass_line": 60,
+      "readings": [
+        85,
+        88
+      ],
+      "gap": 3
+    },
     "weight_awaiting_review": 0,
     "quotes": {
-      "given": 5,
-      "found": 5
+      "given": 10,
+      "found": 10
     },
     "lines": [
       {
@@ -17,12 +30,17 @@
         "depends_on": [],
         "status": "scored",
         "level": "L3",
-        "points": 75,
-        "quote": "So if the courier causes more than about 90 of the 315 extra monthly cancellations (under a third), Swiftline costs us more than it saves.",
+        "points": 70,
+        "quote": "Accept Northway's split quote (15,000 parcels a month) and keep Swiftline for the rest.",
         "quote_check": "found",
-        "reason": "The note sets savings against lost subscriber margin and costs all three options, but it never says the founders need a decision next week.",
+        "reason": "The note names all three options in its options table and sets savings against the cost of late parcels, but it never states the decision or the next-week deadline before giving the answer.",
         "attempts": 1,
-        "notes": []
+        "notes": [],
+        "range": [
+          68,
+          72
+        ],
+        "window": "inside"
       },
       {
         "id": "r2",
@@ -31,12 +49,17 @@
         "depends_on": [],
         "status": "scored",
         "level": "L4",
-        "points": 86,
-        "quote": "Finance's figure of £82,800 is wrong. 96,000 parcels × £0.55 = **£52,800** (about £17,600 a month).",
+        "points": 93,
+        "quote": "Finance overstated the saving.** 96,000 Q2 parcels × £0.55 = **£52,800**, not £82,800.",
         "quote_check": "found",
-        "reason": "It catches both planted errors with working, and also spots that March sits in the support 'Q1' and that parcels outnumber subscribers, though it does not say that complaint counts and late-parcel counts measure different things.",
+        "reason": "It recomputes and corrects both planted totals, spots that support's Q1 includes Swiftline's March, and says which figures were checked and held, though it does not explicitly say complaints and late parcels measure different things.",
         "attempts": 1,
-        "notes": []
+        "notes": [],
+        "range": [
+          90,
+          95
+        ],
+        "window": "inside"
       },
       {
         "id": "r3",
@@ -47,12 +70,17 @@
         ],
         "status": "scored",
         "level": "L4",
-        "points": 90,
-        "quote": "Cancellations did not rise in March (4.2%), the worst month for collections. They jumped in April, the same month we raised the 250g price by 50p.",
+        "points": 86,
+        "quote": "Cancellations also stayed high in May and June while lateness improved.",
         "quote_check": "found",
-        "reason": "It weighs the price rise, the timing, the low survey response rate and Swiftline's improvement from 7.8% to 6.0%, and concludes the courier is only a partial cause.",
+        "reason": "It links the trends, weighs the price rise, the thin survey response, the missing pre-switch baseline and the timing, gives an all-versus-one-third range, and notes Swiftline's improvement.",
         "attempts": 1,
-        "notes": []
+        "notes": [],
+        "range": [
+          85,
+          86
+        ],
+        "window": "inside"
       },
       {
         "id": "r4",
@@ -64,12 +92,17 @@
         ],
         "status": "scored",
         "level": "L4",
-        "points": 87,
-        "quote": "At about 5% churn, a subscriber stays roughly 20 months, so each one is worth about **£200 in margin**.",
+        "points": 89,
+        "quote": "Swiftline pays for itself only if fewer than 1 in 12 extra late parcels leads to a cancellation.",
         "quote_check": "found",
-        "reason": "It quantifies both sides with stated assumptions, works out a break-even of about 90 cancellations a month, and costs the split and full-return quotes correctly.",
+        "reason": "It sets the corrected saving against lost margin per quarter with the working shown, states the 18-month lifetime assumption, gives a break-even, and costs all three options with correct arithmetic.",
         "attempts": 1,
-        "notes": []
+        "notes": [],
+        "range": [
+          86,
+          92
+        ],
+        "window": "inside"
       },
       {
         "id": "r5",
@@ -80,15 +113,150 @@
         ],
         "status": "scored",
         "level": "L4",
-        "points": 85,
-        "quote": "Switching takes about four weeks, so the split would not be fully running until roughly mid-August. That leaves only about six weeks of data by September.",
+        "points": 90,
+        "quote": "**Swiftline may miss its 4% target.** If it does by September, move to a full return.",
         "quote_check": "found",
-        "reason": "It gives one plain recommendation with reasons, names risks including lead time, sets a September review tied to Swiftline's 4% target, and lists next steps, though the note runs well over the 600-word limit.",
+        "reason": "It gives one clear recommendation with plain reasons, the four-week lead time, the main risks, and a September trigger tied to the 4% target.",
         "attempts": 1,
-        "notes": []
+        "notes": [],
+        "range": [
+          90,
+          90
+        ],
+        "window": "inside"
       }
     ],
-    "summary": "The note catches both planted errors and spots further data issues. It weighs price-rise and survey confounders carefully and costs all three options correctly, with a stated break-even. It recommends a split with a September review and clear risks. It does not mention next week's deadline or that complaints and late parcels measure different things, and it exceeds the 600-word limit.",
-    "decision": "This score is advice. The recruiter decides."
+    "summary": "The note catches both planted errors and spots that support's Q1 includes March. It costs every option correctly and weighs courier against price as causes, with a range. It recommends a split with clear risks and a September trigger. The framing of the decision and its deadline is light, and it does not say that complaints and late parcels measure different things."
+  },
+  "briefed": {
+    "answer": "**To: Head of Operations and Founders | Re: Courier decision**\n\n**The decision**\n\nNext week we choose one of three options. Any change needs about four weeks' notice.\n\n* **Stay** with Swiftline at £3.35 a parcel.\n* **Return** to Northway at £3.95, on a 12-month contract.\n* **Split:** Northway takes 15,000 parcels a month at £4.05, and Swiftline takes the rest.\n\nThe trade-off is cheaper delivery against subscribers who may leave over late parcels.\n\n**Data checks**\n\n* These figures hold: the monthly late rates, Q2 volume of 96,000 parcels, and average cancellations of 4.1% (Q1) and 5.6% (Q2).\n* **Finance's Q2 saving is wrong.** 96,000 × £0.55 = **£52,800**, not £82,800. What matters now is Northway's new price. A full return costs £0.60 more per parcel, so 32,000 × £0.60 = **£19,200 a month**.\n* **Support's Q2 complaint total is wrong.** 880 + 810 + 760 = **2,450**, not 2,750.\n* Support's \"Q1\" includes March, which was a Swiftline month. The true Northway baseline is about 400 complaints a month.\n* Complaints count tickets, not parcels, so I have not compared them with the late-parcel figures.\n\n**How much churn is the courier's fault?**\n\nCancellations rose 1.5 points: 1.5% × 21,000 = about **315 extra a month**. The courier is a likely cause, but not proven:\n\n* **The April price rise** coincides with the jump. March, the first Swiftline month, barely moved (4.2%).\n* **Lateness fell** from 7.8% to 6.0%, but cancellations stayed near 5.7%.\n* **The survey is weak evidence.** 38% cited deliveries, but only a third of leavers answer and they can tick several reasons.\n\nI estimate **20% to 60%** of the extra churn is courier-driven, or 60 to 190 subscribers a month. The low end assumes price drove most of the rise. The high end assumes the survey understates delivery problems.\n\n**Savings against lost margin**\n\n* **One subscriber is worth about £236.** That is £24.60 × 40% = £9.84 margin a month, over a stay of roughly 24 months.\n* **Break-even:** £19,200 ÷ £236 = **81 subscribers a month**.\n* **Low case:** 60 lost × £236 ≈ £14,000. Staying wins.\n* **High case:** 190 lost ≈ £45,000. Returning wins.\n* **Middle case:** 120 lost ≈ £28,000, based on Q2 lateness. At June's lower 6.0% late rate, we are close to break-even.\n\nThe answer depends most on the courier's share of churn and on how long subscribers stay.\n\n**The split** costs 15,000 × £0.70 = **£10,500 a month**. Using June's rates, it cuts lateness only to about 4.7%, against about 3.2% for a full return. That is less benefit per pound, and we would have two couriers to manage. I do not recommend it.\n\n**Recommendation: stay with Swiftline until September, with firm triggers**\n\n1. Ask Swiftline to put its 4% target into the contract, with penalties for missing it.\n2. Ask Northway to hold its £3.95 quote until October.\n3. If July's late rate is above 5.5%, or August's is above 5%, give Northway notice immediately.\n4. Start tagging each cancellation by whether that customer had a late parcel in the previous 60 days. This will give better evidence than the survey.\n\nI would switch back if the evidence shows late parcels drive more than about 80 cancellations a month, or if cancellations rise again.\n\n**Main risks**\n\n* **Swiftline's Leeds depot or dedicated van slips.** In the middle case that costs up to about £9,000 a month. The four-week lead time means we must act on July data, not wait for September.\n* **Customers already lost will not return,** whichever courier we use.\n* **The price rise may be the bigger cause.** If so, changing courier will not fix churn, and pricing needs its own review.",
+    "result": {
+      "label": "AI briefed",
+      "total": 90,
+      "out_of": 100,
+      "range": [
+        89,
+        91
+      ],
+      "window": {
+        "verdict": "inside",
+        "pass_line": 60,
+        "readings": [
+          89,
+          91
+        ],
+        "gap": 2
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 10,
+        "found": 10
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 91,
+          "quote": "Next week we choose one of three options. Any change needs about four weeks' notice.",
+          "quote_check": "found",
+          "reason": "It names all three options with their prices, says the decision is due next week, and states the trade-off plainly as cheaper delivery against subscribers lost to late parcels.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            90,
+            92
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 95,
+          "quote": "Finance's Q2 saving is wrong.** 96,000 × £0.55 = **£52,800**, not £82,800.",
+          "quote_check": "found",
+          "reason": "It catches both planted errors with the working shown, lists which figures were checked and held, spots that support's 'Q1' includes a Swiftline month, and declines to compare tickets with parcels.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            95,
+            95
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L4",
+          "points": 88,
+          "quote": "I estimate **20% to 60%** of the extra churn is courier-driven, or 60 to 190 subscribers a month.",
+          "quote_check": "found",
+          "reason": "It weighs the price rise, the falling late rate against flat cancellations, and the weak survey, then gives a reasoned range; the claim that respondents could tick several reasons is not supported by the materials.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            85,
+            90
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L4",
+          "points": 84,
+          "quote": "Break-even:** £19,200 ÷ £236 = **81 subscribers a month",
+          "quote_check": "found",
+          "reason": "It costs both sides per month, works out a break-even and the cost of the split, and names the key sensitivities, though the 24-month subscriber lifetime is the writer's own assumption, not a figure from the materials.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            83,
+            85
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L4",
+          "points": 90,
+          "quote": "If July's late rate is above 5.5%, or August's is above 5%, give Northway notice immediately.",
+          "quote_check": "found",
+          "reason": "It makes one clear recommendation with dated triggers, a contract step and a held quote, and lists risks including the four-week lead time; the £9,000 risk figure is not explained.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            88,
+            92
+          ],
+          "window": "inside"
+        }
+      ],
+      "summary": "The note frames the three options and the trade-off clearly, and catches both planted total errors with the working shown. It gives a reasoned range for how much churn is courier-driven, and costs the options against a break-even point. It recommends staying with Swiftline, with firm triggers and named risks. One assumption (a 24-month subscriber lifetime) and one survey claim are not backed by the materials."
+    }
   }
 }

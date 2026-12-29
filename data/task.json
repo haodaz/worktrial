@@ -40,7 +40,18 @@
       "good_looks_like": "States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
       "weight": 15,
       "depends_on": [],
-      "rewards_spotting_error": false
+      "rewards_spotting_error": false,
+      "window": {
+        "inside": [
+          "Names every option on the table and says what is being traded against what",
+          "Opens with the decision to be made and who has to make it by when",
+          "Restates the question in their own words before analysing, including what a wrong call would cost"
+        ],
+        "outside": [
+          "Starts analysing without saying what the choice is",
+          "Treats it as a yes or no on one option and ignores the others"
+        ]
+      }
     },
     {
       "id": "r2",
@@ -48,7 +59,20 @@
       "good_looks_like": "Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "weight": 25,
       "depends_on": [],
-      "rewards_spotting_error": true
+      "rewards_spotting_error": true,
+      "window": {
+        "inside": [
+          "Redoes a total from the rows and says which printed figure does not match",
+          "Checks a figure in one paper against the same figure in another and reports the difference",
+          "Says two columns measure different things and refuses to compare them directly",
+          "States which figures were checked and found to hold, as well as the one that did not"
+        ],
+        "outside": [
+          "Uses the printed totals as given",
+          "Says the data 'looks off' without naming a figure",
+          "Finds a mismatch but carries on with the wrong figure"
+        ]
+      }
     },
     {
       "id": "r3",
@@ -58,7 +82,18 @@
       "depends_on": [
         "r1"
       ],
-      "rewards_spotting_error": false
+      "rewards_spotting_error": false,
+      "window": {
+        "inside": [
+          "Links the two trends and names at least one other cause that could explain the same change",
+          "Says how weak the survey evidence is and what that does to the conclusion",
+          "Gives a range for the share that is courier-driven rather than one number, with the reason for each end"
+        ],
+        "outside": [
+          "Treats 'happened at the same time' as proof",
+          "Lists possible causes without saying how much each matters"
+        ]
+      }
     },
     {
       "id": "r4",
@@ -69,7 +104,19 @@
         "r2",
         "r3"
       ],
-      "rewards_spotting_error": false
+      "rewards_spotting_error": false,
+      "window": {
+        "inside": [
+          "Puts both sides in the same unit per month and shows the working",
+          "Works out a break-even point: how many lost customers would wipe out the saving",
+          "Costs each option with stated assumptions and says which assumption the answer is most sensitive to"
+        ],
+        "outside": [
+          "Compares a monthly figure with a quarterly one",
+          "Gives a conclusion about cost with no arithmetic",
+          "Builds the sum on a figure already shown to be wrong"
+        ]
+      }
     },
     {
       "id": "r5",
@@ -79,7 +126,18 @@
       "depends_on": [
         "r4"
       ],
-      "rewards_spotting_error": false
+      "rewards_spotting_error": false,
+      "window": {
+        "inside": [
+          "One recommendation, the reasons in plain words, and what would make them change it",
+          "A recommendation with a time-boxed trial and the number that decides it",
+          "A recommendation that names the main risk and the practical step that limits it"
+        ],
+        "outside": [
+          "Describes the options and leaves the choice to the reader",
+          "Recommends without mentioning any risk or lead time"
+        ]
+      }
     }
   ],
   "role": "Operations analyst (first analyst hire, reports to the head of operations)"

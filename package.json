@@ -15,7 +15,8 @@
     "testset": "node src/testset.js",
     "start": "node src/server.js",
     "evals": "node src/fi-evals.js",
-    "swaptest": "node src/swaptest.js"
+    "swaptest": "node src/swaptest.js",
+    "school": "node src/school.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

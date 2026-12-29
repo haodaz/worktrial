@@ -1,0 +1,74 @@
+[
+  {
+    "id": "L01",
+    "found_by": "Future AGI evals on the test set",
+    "went_wrong": "The scorer called a figure \"unsourced\" in its reason while the separate figure check had already shown the candidate worked it out correctly from the papers.",
+    "rule": "The scorer is handed the verdict on every figure and may not call any other figure unsourced, invented or made up.",
+    "where": "src/score.js (scoreAnswer)",
+    "re_exam": "The contradiction no longer appears. The aggregate groundedness rate did not move (95% before, 94% after): one fixed case, not a measurable overall gain."
+  },
+  {
+    "id": "L02",
+    "found_by": "Test set, the answer copied from the assistant",
+    "went_wrong": "An answer taken almost entirely from the AI assistant scored 63 overall and went through without a flag.",
+    "rule": "Code measures how much of the answer is word for word from the assistant. A high share sends the report to a person and holds \"makes it their own\" in the lowest level.",
+    "where": "src/process.js (flags), src/aiuse.js",
+    "re_exam": "The same submission is now flagged for human review on every run."
+  },
+  {
+    "id": "L03",
+    "found_by": "Test set, good answers",
+    "went_wrong": "One weak foundation line dragged every line that builds on it down; a good answer fell to 64.",
+    "rule": "A line is held at 59 only when the line it builds on is in the lowest level (missing or wrong), not merely partial.",
+    "where": "src/score.js (settle)",
+    "re_exam": "Good answers score 70 or more; answers that build on a wrong figure are still held."
+  },
+  {
+    "id": "L04",
+    "found_by": "De-identified real submissions",
+    "went_wrong": "Submissions that arrived without an activity log were described as \"0 papers opened\" and flagged, as if the person had not read anything.",
+    "rule": "No log, no process review: no flags, no observations, no model call. The report says the log is missing.",
+    "where": "src/process.js (reviewProcess)",
+    "re_exam": "Submissions without a log carry no process flags."
+  },
+  {
+    "id": "L05",
+    "found_by": "De-identified real submissions",
+    "went_wrong": "Links and image file names that were part of the work were treated as identity and replaced (104 replacements in one batch), damaging the answer the scorer read.",
+    "rule": "Only profile links and portrait images are removed. Links and images that are part of the work stay.",
+    "where": "src/blind.js",
+    "re_exam": "The identity-swap test still shows a spread of 0 after blinding."
+  },
+  {
+    "id": "L06",
+    "found_by": "De-identified real submissions in Chinese",
+    "went_wrong": "A real 13-character Chinese quote was rejected as too short to count as evidence, and the line got no points.",
+    "rule": "Minimum quote length is 8 characters when the quote is mostly Chinese, Japanese or Korean, and 15 otherwise.",
+    "where": "src/score.js (checkQuote)",
+    "re_exam": "Checked again offline, the rejected quote is accepted. In that batch 150 of 151 quotes were found on the first run."
+  },
+  {
+    "id": "L07",
+    "found_by": "De-identified real submissions",
+    "went_wrong": "\"Over 600 words\" was applied to tasks whose own limit was different.",
+    "rule": "The word limit is read from the task's own hand-in sentence; with no limit stated, there is no length flag.",
+    "where": "src/process.js (counts)",
+    "re_exam": "Length flags match each task's stated limit."
+  },
+  {
+    "id": "L08",
+    "found_by": "Reading process reviews by hand",
+    "went_wrong": "Process observations drifted into opinions about the person instead of what the log shows.",
+    "rule": "Every observation must cite log entries by id; code throws away any that point at entries that do not exist; the prompt allows only what the cited entries show.",
+    "where": "src/process.js",
+    "re_exam": "Future AGI context-adherence on observations: 2 below 0.5 before, 1 after."
+  },
+  {
+    "id": "L09",
+    "found_by": "Scoring the same work repeatedly",
+    "went_wrong": "The same answer scored up to 4 points apart on different runs, but the report showed one number as if it were exact.",
+    "rule": "Every answer is read twice. The report shows the range. A range that crosses the pass line is \"on the edge\" and goes to a person.",
+    "where": "src/score.js (combine)",
+    "re_exam": "See the range column in the exam table on this page."
+  }
+]

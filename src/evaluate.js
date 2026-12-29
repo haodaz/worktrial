@@ -26,6 +26,7 @@ export function overall(result, aiUse, process, guard = null) {
   if (guard?.triggered) reasons.push(guard.text);
   if (result.weight_awaiting_review) reasons.push(`${result.weight_awaiting_review} points of the answer's scoring guide could not be backed by a checked quote.`);
   if (aiUse.used && aiUse.weight_awaiting_review) reasons.push(`${aiUse.weight_awaiting_review} points of the AI-use guide could not be backed by a checked quote.`);
+  if (result.window?.verdict === 'edge' && !result.weight_awaiting_review) reasons.push(`Two independent readings of the answer gave ${result.window.readings.join(' and ')}: one side of the pass line of ${result.window.pass_line} each. The scorer cannot say which side this work is on.`);
   for (const f of process.flags.filter((x) => x.needs_review)) reasons.push(f.text);
   const score = aiUse.used ? Math.round((result.total * (100 - AI_USE_WEIGHT) + aiUse.total * AI_USE_WEIGHT) / 100) : result.total;
   return {
