@@ -15,6 +15,8 @@ const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, 
 const { runEvaluation, runTaskBuild, unfinished, unfinishedTasks, STEPS, TASK_STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
 const { library, safeguards, entry: standard } = await import('./knowhow.js');
+const { chat, settleCard } = await import('./desk.js');
+const { loadThread, listThreads } = await import('./store.js');
 
 const PUBLIC = path.join(root, 'public');
 const PORT = Number(process.env.PORT) || 4173;
@@ -71,6 +73,16 @@ const routes = {
     return t?.status === 'ready' ? { id: t.id, ...candidateView(t) } : [404, { error: 'This task is not open.' }];
   },
 
+  // The recruiter's view of one task: everything, including what candidates never see.
+  'GET /api/tasks/:id': (req, id) => {
+    const t = loadTask(id);
+    if (!t) return [404, { error: 'No such task.' }];
+    const cite = (r) => { const e = r.basis ? standard(r.basis.id) : null; return e ? { ...r, basis: { ...r.basis, code: e.code, title: e.title, url: e.reader_url || e.official_url, point: e.key_points.find((k) => k.clause === r.basis.clause)?.point || '' } } : r; };
+    return { id: t.id, status: t.status, title: t.title, role: t.role || t.source?.role, brief: t.brief, deliverable: t.deliverable, materials: t.materials || [], planted_errors: t.planted_errors || [], rubric: (t.rubric || []).map(cite),
+      standards: (t.standards || []).map((e) => ({ id: e.id, code: e.code, title: e.title })), baseline: t.baseline ? { total: t.baseline.result.total, answer: t.baseline.answer, quotes: t.baseline.result.quotes } : null, source: t.source || null,
+      submissions: listSessions().filter((s) => (s.taskId || 'sample') === t.id).map(summary) };
+  },
+
   'GET /api/tasks': () => listTasks().map((t) => ({ id: t.id, status: t.status, title: t.title || null, role: t.role || t.source?.role || '', error: t.error || null,
     standards: (t.standards || []).map((e) => e.code),
     baseline: t.baseline?.result?.total ?? null, planted_errors: t.planted_errors?.length ?? null,
@@ -93,6 +105,39 @@ const routes = {
     saveTask({ ...t, status: 'writing', error: undefined });
     buildInBackground(id);
     return { ok: true };
+  },
+
+  // ---- The recruiter's desk: a conversation with the agent.
+  'POST /api/desk/chat': async (req) => {
+    const b = await readBody(req);
+    const message = clip(b.message, 8000).trim();
+    if (!message) return [400, { error: 'Type a message first.' }];
+    return chat(clip(b.thread, 60) || null, message, { lang: b.lang === 'zh' ? 'zh' : 'en' });
+  },
+  'GET /api/desk/threads': () => listThreads().map((t) => ({ id: t.id, title: t.title, updatedAt: t.updatedAt })).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0, 30),
+  'GET /api/desk/threads/:id': (req, id) => { const t = loadThread(id); return t ? { id: t.id, title: t.title, turns: t.turns } : [404, { error: 'No such conversation.' }]; },
+  // A card is only a proposal. This is where the recruiter's click turns it into an action.
+  'POST /api/desk/confirm': async (req) => {
+    const b = await readBody(req);
+    const card = settleCard(clip(b.thread, 60), clip(b.card, 60), b.accept === true);
+    if (card.status !== 'confirmed') return { card };
+    if (card.action === 'new_task') {
+      const t = { id: `t-${randomUUID().slice(0, 8)}`, status: 'writing', createdAt: new Date().toISOString(), source: { brief: card.brief, role: card.role } };
+      saveTask(t);
+      buildInBackground(t.id);
+      return { card, task: t.id };
+    }
+    const status = await runEvaluation(card.submission_id, { decision: { choice: card.choice, note: card.note } });
+    return { card, submission: card.submission_id, recorded: status === 'succeeded' };
+  },
+  'GET /api/desk/home': () => {
+    const ss = listSessions(), ts = listTasks();
+    return {
+      waiting: ss.filter((s) => s.status === 'awaiting_decision').map(summary),
+      working: ss.filter((s) => s.status === 'scoring').length + ts.filter((t) => t.status === 'writing').length,
+      review: ss.filter((s) => s.report?.overall.needs_human_review && !s.decision).length,
+      submissions: ss.length, tasks: ts.filter((t) => t.status === 'ready').length,
+    };
   },
 
   // The know-how library and the map from each safeguard to the rules behind it.
@@ -219,7 +264,7 @@ http.createServer(async (req, res) => {
       return Array.isArray(out) && out.length === 2 && typeof out[0] === 'number' ? send(res, out[0], out[1]) : send(res, 200, out);
     }
     if (req.method !== 'GET') return send(res, 404, { error: 'Not found.' });
-    const page = { '/': 'index.html', '/work': 'work.html', '/report': 'report.html', '/rules': 'rules.html' }[url.pathname] || url.pathname.slice(1);
+    const page = { '/': 'desk.html', '/overview': 'index.html', '/work': 'work.html', '/report': 'report.html', '/rules': 'rules.html', '/task': 'task.html', '/about': 'about.html' }[url.pathname] || url.pathname.slice(1);
     const target = path.join(PUBLIC, path.normalize(page));
     if (!target.startsWith(PUBLIC) || !existsSync(target)) return send(res, 404, 'Not found', 'text/plain');
     return send(res, 200, readFileSync(target, 'utf8'), TYPES[path.extname(target)] || 'text/plain');

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Desk</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { height: 100vh; overflow: hidden; display: grid; grid-template-columns: auto 1fr; }
+
+  /* The rail: icons only until opened. */
+  .rail { width: 62px; background: #fbf8f0; border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 12px 9px; gap: 4px; transition: width 0.16s; overflow: hidden; }
+  .rail.open { width: 236px; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 2px 2px 12px; white-space: nowrap; cursor: pointer; border: 0; background: transparent; text-align: left; }
+  .seal { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #f3dfae; display: grid; place-items: center; font-family: var(--serif); font-size: 17px; font-weight: 600; box-shadow: 0 0 0 2px #fbf8f0, 0 0 0 3px var(--gold); }
+  .brand b { font-family: var(--serif); font-size: 17px; display: block; line-height: 1.1; }
+  .brand small { font-family: var(--serif); font-size: 10px; letter-spacing: 0.24em; color: var(--gold); }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 9px 11px; border-radius: 10px; border: 0; background: transparent; color: var(--ink); white-space: nowrap; width: 100%; text-align: left; text-decoration: none; font-size: 14.5px; }
+  .nav:hover { background: #f1ecdf; }
+  .nav.on { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav.new { border: 1px solid var(--line-strong); background: var(--card); margin-bottom: 6px; font-weight: 600; }
+  .nav svg { flex: none; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rail:not(.open) .label, .rail:not(.open) .recent { display: none; }
+  .recent { margin-top: 10px; border-top: 1px dashed var(--line-strong); padding-top: 10px; overflow: auto; flex: 1; min-height: 0; }
+  .recent .eyebrow { padding: 0 11px; font-size: 10.5px; }
+  .recent button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 11px; border-radius: 8px; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .recent button:hover, .recent button.on { background: #f1ecdf; color: var(--ink); }
+  .rail .bottom { margin-top: auto; }
+
+  /* The stage: the conversation is the page; the panel opens inside it. */
+  .stage { min-width: 0; display: flex; height: 100vh; }
+  .talk { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+  .controls { position: absolute; top: 10px; right: 14px; display: flex; gap: 6px; z-index: 2; }
+  .controls button { padding: 5px 10px; font-size: 13px; background: rgba(255, 253, 248, 0.9); }
+  .scroll { flex: 1; overflow: auto; padding: 54px 22px 12px; }
+  .col { max-width: 720px; margin: 0 auto; }
+  .composer { padding: 6px 22px 18px; }
+  .composer .box { max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 10px 10px 8px 14px; box-shadow: 0 6px 24px -14px rgba(22, 32, 74, 0.35); }
+  .composer textarea { border: 0; outline: 0 !important; resize: none; padding: 4px 0; height: 52px; background: transparent; }
+  .composer .foot { display: flex; justify-content: space-between; align-items: center; }
+  .hints { max-width: 720px; margin: 0 auto 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .hints button { font-size: 13px; padding: 4px 11px; border-radius: 99px; color: var(--muted); }
+
+  /* Home: a desk, not a chat log. */
+  .home { padding-top: 7vh; background: radial-gradient(900px 300px at 50% -40px, #f1e7cf 0, rgba(241, 231, 207, 0) 70%); }
+  .home h1 { font-size: 36px; }
+  .starts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 22px; }
+  .starts button { text-align: left; padding: 12px 14px; border-radius: 12px; }
+  .starts b { display: block; font-family: var(--serif); font-size: 15px; margin-bottom: 2px; }
+  .desk { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .desk .card { margin: 0; padding: 14px 16px; }
+  .desk .n { font-family: var(--serif); font-size: 30px; line-height: 1; }
+  .waiting button { display: flex; justify-content: space-between; width: 100%; padding: 9px 12px; margin-top: 6px; border-radius: 10px; }
+
+  .turn { margin: 0 0 22px; }
+  .you { margin-left: auto; width: fit-content; max-width: 82%; background: var(--accent-soft); color: #23206b; padding: 9px 14px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
+  .agent { margin-top: 12px; white-space: pre-wrap; }
+  .ref { border: 1px solid var(--line-strong); background: var(--card); border-radius: 8px; padding: 0 7px 1px; font-size: 14px; color: var(--accent-ink); margin: 0 1px; }
+  .ref:hover { border-color: var(--accent); }
+  .ref i { font-style: normal; color: var(--gold); margin-right: 4px; font-size: 11px; letter-spacing: 0.06em; }
+  .opened { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .confirm { margin-top: 12px; border: 1px solid var(--line-strong); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); padding: 13px 16px; white-space: normal; }
+  .confirm .eyebrow { margin-bottom: 4px; }
+  .confirm .brief { max-height: 92px; overflow: auto; font-size: 13px; color: var(--muted); margin: 6px 0 10px; }
+
+  /* The panel: an inner card, not half a page. */
+  .apps { display: none; width: min(54%, 860px); margin: 10px 10px 10px 0; background: var(--card); border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden; flex-direction: column; box-shadow: 0 10px 40px -22px rgba(22, 32, 74, 0.45); }
+  .stage.has-apps .apps { display: flex; }
+  .stage.wide .apps { width: 100%; margin-left: 10px; } .stage.wide .talk { display: none; }
+  .tabs { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--line); background: #fbf8f0; overflow-x: auto; }
+  .tab { display: flex; align-items: center; gap: 6px; padding: 6px 6px 7px 12px; border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; font-size: 13.5px; color: var(--muted); background: transparent; white-space: nowrap; max-width: 220px; }
+  .tab span { overflow: hidden; text-overflow: ellipsis; }
+  .tab.on { background: var(--card); border-color: var(--line); color: var(--ink); margin-bottom: -1px; }
+  .tab .x { border: 0; background: transparent; padding: 0 4px; color: var(--muted); font-size: 15px; line-height: 1; }
+  .tabs .right { margin-left: auto; display: flex; gap: 4px; padding-bottom: 6px; }
+  .tabs .right button { padding: 3px 9px; font-size: 13px; }
+  .apps iframe { flex: 1; border: 0; width: 100%; background: var(--bg); }
+
+  @media (max-width: 980px) {
+    .rail.open { position: fixed; z-index: 20; height: 100vh; box-shadow: 0 0 40px rgba(0, 0, 0, 0.2); }
+    .stage.has-apps .apps { position: fixed; inset: 8px; width: auto; margin: 0; z-index: 10; }
+    .starts, .desk { grid-template-columns: 1fr; }
+    .home h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body data-own-lang>
+<aside class="rail" id="rail">
+  <button class="brand" id="toggleRail" title="Open or close the menu"><span class="seal">WT</span><span class="label"><b>Work Trial</b><small>RECRUITER'S DESK</small></span></button>
+  <button class="nav new" data-go="new" title="New conversation"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="label">New conversation</span></button>
+  <button class="nav" data-go="home" title="Desk"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span class="label">Desk</span></button>
+  <button class="nav" data-open="submissions" title="Submissions"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="label">Submissions</span></button>
+  <button class="nav" data-open="tasks" title="Tasks"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M10 5v14"/></svg><span class="label">Tasks</span></button>
+  <button class="nav" data-open="rules" title="Rules behind the safeguards"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span class="label">Rules</span></button>
+  <div class="recent"><div class="eyebrow">Recent</div><div id="threads"></div></div>
+  <div class="bottom"><a class="nav" href="/about" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="label">About</span></a><button class="nav" id="langBtn" title="中文 / English" data-keep><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg><span class="label" id="langLabel"></span></button><a class="nav" href="/work" target="_blank" title="Open the candidate's workspace"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="label">Candidate's view</span></a></div>
+</aside>
+
+<main class="stage" id="stage">
+  <section class="talk">
+    <div class="controls"><button id="togglePanel" style="display:none">Hide panel</button></div>
+    <div class="scroll" id="scroll"><div class="col" id="col"></div></div>
+    <div class="composer">
+      <div class="hints" id="hints"></div>
+      <div class="box"><textarea id="msg" placeholder="Ask about a candidate, a task or a rule, or say what you want done" data-zh-placeholder="问某位候选人、某道题、某条规则，或者直接说你想做什么"></textarea>
+        <div class="foot"><span class="small muted">The agent looks things up and opens them here. It cannot decide for you.</span><button class="primary" id="send">Send</button></div></div>
+    </div>
+  </section>
+  <section class="apps" id="apps">
+    <div class="tabs" id="tabs"></div>
+    <iframe id="frame" title="Panel"></iframe>
+  </section>
+</main>
+
+<script type="module">
+import { $, esc, api, lang, setLang } from '/app.js';
+
+const state = { thread: null, tabs: [], active: null, busy: false };
+const rail = $('#rail'), stage = $('#stage'), col = $('#col');
+const DECISION = { advance: 'Advance to interview', second_look: 'Ask a colleague for a second look', decline: 'Do not advance' };
+
+// ---- the panel beside the conversation
+const SRC = { report: (id) => `/report?id=${encodeURIComponent(id)}&embed=1`, task: (id) => `/task?id=${encodeURIComponent(id)}&embed=1`, submissions: () => '/overview?embed=1#submissions', tasks: () => '/overview?embed=1#tasks', rules: (id) => `/rules?embed=1${id ? `#${encodeURIComponent(id)}` : ''}` };
+function openPanel(kind, id = null, label = null) {
+  const key = `${kind}:${id || ''}`;
+  let tab = state.tabs.find((t) => t.key === key);
+  if (!tab) { tab = { key, kind, id, label: label || { submissions: 'Submissions', tasks: 'Tasks', rules: 'Rules' }[kind] || `${kind} ${id}` }; state.tabs.push(tab); }
+  state.active = key;
+  rail.classList.remove('open');   // the menu steps aside when there is work on the table
+  drawTabs();
+}
+function drawTabs() {
+  stage.classList.toggle('has-apps', state.tabs.length > 0);
+  if (!state.tabs.length) stage.classList.remove('wide');
+  $('#togglePanel').style.display = state.tabs.length ? '' : 'none';
+  $('#tabs').innerHTML = state.tabs.map((t) => `<div class="tab ${t.key === state.active ? 'on' : ''}" data-key="${esc(t.key)}"><span>${esc(t.label)}</span><button class="x" data-close="${esc(t.key)}" title="Close">×</button></div>`).join('')
+    + `<div class="right"><button id="wide">${stage.classList.contains('wide') ? 'Side by side' : 'Full width'}</button><button id="closeAll">Close</button></div>`;
+  const tab = state.tabs.find((t) => t.key === state.active);
+  const src = tab ? SRC[tab.kind](tab.id) : 'about:blank';
+  if ($('#frame').dataset.src !== src) { $('#frame').dataset.src = src; $('#frame').src = src; }
+}
+$('#tabs').onclick = (e) => {
+  const close = e.target.dataset.close, key = e.target.closest('.tab')?.dataset.key;
+  if (close) { state.tabs = state.tabs.filter((t) => t.key !== close); if (state.active === close) state.active = state.tabs.at(-1)?.key || null; }
+  else if (e.target.id === 'wide') stage.classList.toggle('wide');
+  else if (e.target.id === 'closeAll') { state.tabs = []; state.active = null; }
+  else if (key) state.active = key;
+  drawTabs();
+};
+$('#togglePanel').onclick = () => { const hidden = stage.classList.toggle('has-apps') === false; $('#togglePanel').textContent = hidden ? 'Show panel' : 'Hide panel'; };
+// A page inside the panel can ask the desk to open something else (for example a row in the list).
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.open) openPanel(e.data.open.kind, e.data.open.id, e.data.open.label); });
+
+// ---- the conversation
+const refChip = (r) => `<button class="ref" data-kind="${r.kind}" data-id="${esc(r.id)}" data-label="${esc(r.label)}"><i>${{ s: 'REPORT', t: 'TASK', r: 'RULE' }[r.kind]}</i>${esc(r.label)}</button>`;
+function replyHtml(turn) {
+  const by = new Map(turn.refs.map((r) => [`${r.kind}:${r.id}`, r]));
+  return esc(turn.reply).replace(/\[\[(s|t|r):([^\]]+)\]\]/g, (m, k, id) => (by.has(`${k}:${id}`) ? refChip(by.get(`${k}:${id}`)) : ''));
+}
+function cardHtml(c) {
+  const done = c.status !== 'waiting';
+  const body = c.action === 'new_task'
+    ? `<div class="eyebrow">For you to confirm</div><b>Write a new task for: ${esc(c.role)}</b><div class="brief">${esc(c.brief)}</div><div class="small muted" style="margin-bottom:8px">The agent will choose the standards, write the task, plant and check a wrong number, and have an AI do it first. About two minutes of model time.</div>`
+    : `<div class="eyebrow">For you to confirm</div><b>Record your decision for ${esc(c.candidate)}: ${esc(DECISION[c.choice])}</b>${c.note ? `<div class="brief">${esc(c.note)}</div>` : '<div style="height:8px"></div>'}`;
+  return `<div class="confirm" data-card="${esc(c.id)}">${body}${done ? `<span class="chip ${c.status === 'confirmed' ? 'ok' : ''}">${c.status === 'confirmed' ? 'Confirmed by you' : 'Dismissed'}</span>` : '<div class="row"><button class="primary sm" data-accept="1">Confirm</button><button class="sm" data-accept="0">Not now</button></div>'}</div>`;
+}
+function turnHtml(turn) {
+  return `<div class="turn"><div class="you">${esc(turn.user)}</div><div class="agent">${replyHtml(turn)}</div>${turn.removed_references ? `<div class="note">${turn.removed_references} reference(s) the agent wrote did not exist and were removed.</div>` : ''}${turn.cards.map(cardHtml).join('')}</div>`;
+}
+col.onclick = async (e) => {
+  const ref = e.target.closest('.ref'), acc = e.target.dataset.accept, start = e.target.closest('[data-say]');
+  if (ref) openPanel({ s: 'report', t: 'task', r: 'rules' }[ref.dataset.kind], ref.dataset.id, ref.dataset.label);
+  else if (start) say(start.dataset.say);
+  else if (e.target.closest('[data-report]')) { const b = e.target.closest('[data-report]'); openPanel('report', b.dataset.report, b.dataset.label); }
+  else if (acc !== undefined) {
+    const box = e.target.closest('.confirm');
+    box.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      const out = await api('/api/desk/confirm', { thread: state.thread, card: box.dataset.card, accept: acc === '1' });
+      box.querySelector('.row').outerHTML = `<span class="chip ${out.card.status === 'confirmed' ? 'ok' : ''}">${out.card.status === 'confirmed' ? 'Confirmed by you' : 'Dismissed'}</span>`;
+      if (out.task) openPanel('tasks');
+      if (out.submission) { $('#frame').dataset.src = ''; openPanel('report', out.submission, out.card.candidate); }
+    } catch (err) { box.insertAdjacentHTML('beforeend', `<div class="note">${esc(err.message)}</div>`); box.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
+  }
+};
+
+async function say(text) {
+  const message = (text ?? $('#msg').value).trim();
+  if (!message || state.busy) return;
+  state.busy = true; $('#send').disabled = true; $('#msg').value = '';
+  if (!state.thread) col.innerHTML = '';
+  col.classList.remove('home');
+  col.insertAdjacentHTML('beforeend', `<div class="turn" id="pending"><div class="you">${esc(message)}</div><div class="agent muted"><span class="spinner"></span> Looking it up…</div></div>`);
+  $('#scroll').scrollTop = 1e9;
+  try {
+    const turn = await api('/api/desk/chat', { thread: state.thread, message, lang: lang() });
+    state.thread = turn.thread;
+    $('#pending').outerHTML = turnHtml(turn);
+    for (const p of turn.panels) { const r = turn.refs.find((x) => x.id === p.id); openPanel(p.kind, p.id, r?.label); }
+    loadThreads();
+  } catch (err) { $('#pending').querySelector('.agent').innerHTML = `<span class="note">${esc(err.message)}</span>`; $('#pending').removeAttribute('id'); }
+  state.busy = false; $('#send').disabled = false; $('#scroll').scrollTop = 1e9; hints();
+}
+$('#send').onclick = () => say();
+$('#msg').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); say(); } });
+
+function hints() {
+  $('#hints').innerHTML = state.thread ? ['Who is waiting for my decision?', 'Compare the top two', 'Which rule is behind this?'].map((h) => `<button data-hint="${esc(h)}">${esc(h)}</button>`).join('') : '';
+}
+$('#hints').onclick = (e) => { if (e.target.dataset.hint) say(e.target.dataset.hint); };
+
+// ---- the desk (home)
+async function home() {
+  state.thread = null; hints();
+  document.querySelectorAll('#threads button').forEach((b) => b.classList.remove('on'));
+  const h = await api('/api/desk/home');
+  col.classList.add('home');
+  col.innerHTML = `
+    <div class="eyebrow">Work Trial · hiring without the CV</div>
+    <h1>What shall we look at?</h1>
+    <p class="muted">One real piece of work per candidate, scored with evidence you can check. Ask in your own words; the agent finds it and opens it beside you.</p>
+    <div class="starts">
+      <button data-say="Who is waiting for my decision? Open the strongest one."><b>Who is waiting for me?</b><span class="small muted">Submissions that are scored and need your decision.</span></button>
+      <button data-say="Show me the submission that tried to instruct the scorer, and what the guardrail did."><b>Show me an attack</b><span class="small muted">An answer that told the scorer to give full marks.</span></button>
+      <button data-say="I want a new task for a maintenance planner at a snack plant in Ohio. Ask me for the company brief."><b>Write a new task</b><span class="small muted">From a company brief and a role, with standards cited.</span></button>
+      <button data-say="Which rules are behind removing names and ages before scoring? Open them."><b>Why do we remove names?</b><span class="small muted">The rules each safeguard answers to.</span></button>
+    </div>
+    <div class="desk">
+      <div class="card"><div class="eyebrow">Waiting for you</div><div class="n">${h.waiting.length}</div><div class="small muted">scored, no decision yet</div></div>
+      <div class="card"><div class="eyebrow">Needs a person</div><div class="n">${h.review}</div><div class="small muted">flagged for human review</div></div>
+      <div class="card"><div class="eyebrow">On file</div><div class="n">${h.submissions}</div><div class="small muted">submissions · ${h.tasks} tasks${h.working ? ` · ${h.working} in progress` : ''}</div></div>
+    </div>
+    ${h.waiting.length ? `<div class="waiting" style="margin-top:14px">${h.waiting.slice(0, 5).map((s) => `<button data-report="${esc(s.id)}" data-label="${esc(s.name)}"><span><b>${esc(s.name || 'Unnamed')}</b> <span class="muted small">overall ${s.overall}${s.review ? ' · a person should look' : ''}</span></span><span class="chip blue">open report</span></button>`).join('')}</div>` : ''}`;
+}
+
+async function loadThreads() {
+  const list = await api('/api/desk/threads');
+  $('#threads').innerHTML = list.map((t) => `<button data-thread="${esc(t.id)}" class="${t.id === state.thread ? 'on' : ''}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('') || '<div class="small muted" style="padding:4px 11px">No conversations yet.</div>';
+}
+$('#threads').onclick = async (e) => {
+  const id = e.target.dataset.thread; if (!id) return;
+  const t = await api(`/api/desk/threads/${id}`);
+  state.thread = t.id; col.classList.remove('home'); col.innerHTML = t.turns.map(turnHtml).join(''); hints(); loadThreads(); $('#scroll').scrollTop = 1e9;
+};
+
+rail.onclick = (e) => {
+  const b = e.target.closest('[data-go], [data-open]'); if (!b) return;
+  if (b.dataset.open) openPanel(b.dataset.open);
+  else home().then(() => { if (b.dataset.go === 'new') $('#msg').focus(); });
+};
+$('#toggleRail').onclick = () => rail.classList.toggle('open');
+$('#langLabel').textContent = lang() === 'zh' ? 'English' : '中文';
+$('#langBtn').onclick = () => setLang(lang() === 'zh' ? 'en' : 'zh');
+if (innerWidth >= 1280) rail.classList.add('open');
+home(); loadThreads();
+</script>
+</body>
+</html>

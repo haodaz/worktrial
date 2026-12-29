@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Hire on the work, not the CV</title>
+<meta name="description" content="A hiring agent that skips the CV: one real piece of work, scored line by line, with every quote checked by code.">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { background: var(--bg); }
+  .top { max-width: 1080px; margin: 0 auto; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+  .seal { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #f3dfae; display: grid; place-items: center; font-family: var(--serif); font-size: 17px; font-weight: 600; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold); }
+  .brand b { font-family: var(--serif); font-size: 18px; }
+  section { max-width: 1080px; margin: 0 auto; padding: 44px 22px; }
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding-top: 34px; background: radial-gradient(700px 320px at 20% 0, #f1e7cf 0, rgba(241, 231, 207, 0) 70%); }
+  .hero h1 { font-size: 52px; line-height: 1.08; margin-bottom: 16px; }
+  .hero p.lead { font-size: 18px; color: #3b4266; max-width: 520px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .cta .btn { padding: 11px 20px; font-size: 16px; }
+  h2.big { font-size: 32px; margin-bottom: 6px; }
+  .sub { color: var(--muted); max-width: 640px; margin-bottom: 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .tile b { font-family: var(--serif); font-size: 17px; display: block; margin-bottom: 4px; }
+  .tile .n { font-family: var(--serif); color: var(--gold); letter-spacing: 0.18em; font-size: 12px; display: block; margin-bottom: 8px; }
+  .tile.a { background: #f4f1fd; border-color: #dcd7fa; } .tile.g { background: #fbf4e2; border-color: #ecdcb6; } .tile.e { background: #e9f5ef; border-color: #c9e4d7; }
+  .mock { background: var(--card); border: 1px solid var(--line-strong); border-radius: 18px; padding: 18px 20px; box-shadow: 0 24px 60px -34px rgba(22, 32, 74, 0.5); }
+  .mock .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .check i { font-style: normal; color: var(--good); font-weight: 700; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .nums .tile b { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+  .band { background: #fbf8f0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 26px 22px 60px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .hero h1 { font-size: 38px; } .three, .four, .nums, .checks { grid-template-columns: 1fr; } section { padding: 30px 18px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="/about"><span class="seal">WT</span><b>Work Trial</b></a>
+  <a class="btn sm" href="/" data-zh="进入招聘方案头" style="margin-right:74px">Open the desk</a>
+</div>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-zh="不看简历的招聘">Hiring without the CV</div>
+    <h1 data-zh="看活儿招人，<br>不看简历。">Hire on the work,<br>not the CV.</h1>
+    <p class="lead" data-zh="候选人做一件岗位上真实的活。AI 逐条评分，每一分都要拿出答卷里的原话作证，代码逐字核对。拿不出证据的，交给人来看。决定由你做。">The candidate does one real piece of the job. An AI scores it line by line, and must back every point with the candidate's own words, which code checks. What it cannot prove goes to a person. You decide.</p>
+    <div class="cta">
+      <a class="btn primary" href="/" data-zh="进入招聘方案头">Open the recruiter's desk</a>
+      <a class="btn" href="/work" data-zh="以候选人身份试做一题">Try a task as a candidate</a>
+    </div>
+  </div>
+  <div class="mock" data-keep>
+    <div class="eyebrow">One line of a report</div>
+    <div class="head"><b>Checks figures and catches errors</b><span><b>86</b> <span class="muted small">L4</span></span></div>
+    <div class="bar" style="margin:8px 0"><i style="width:86%"></i><b style="left:68%"></b></div>
+    <div class="quote">“Finance's figure of £82,800 is wrong. 96,000 parcels × £0.55 = £52,800.” <span class="chip ok">✓ found in the answer</span></div>
+    <div class="small">It catches the planted error and shows the working.</div>
+    <div class="small muted" style="margin-top:6px">Gold mark: what an AI alone scored on this line.</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="big" data-zh="简历回答不了的三件事">Three things a CV cannot settle</h2>
+  <p class="sub" data-zh="筛简历又慢又不准，换成 AI 来筛，问题只会更隐蔽。">Screening CVs is slow and imprecise. Handing it to an AI makes the problems harder to see, not smaller.</p>
+  <div class="three">
+    <div class="tile g"><span class="n">01</span><b data-zh="简历说的是去过哪，不是会干什么">It shows where someone has been, not what they can do</b><span class="small muted" data-zh="头衔和年限替代不了一次真实的交付。">A title and a number of years are not a piece of delivered work.</span></div>
+    <div class="tile a"><span class="n">02</span><b data-zh="它带着公平流程本该忽略的东西">It carries what a fair process should ignore</b><span class="small muted" data-zh="姓名、年龄、性别、学校、照片，全在第一页。">A name, an age, a gender, a school, a photo: all on the first page.</span></div>
+    <div class="tile e"><span class="n">03</span><b data-zh="AI 筛选会把没写过的话说得很肯定">An AI screener sounds sure about things nobody wrote</b><span class="small muted" data-zh="一句编出来的评语，可能让一个人丢掉机会。">One invented remark can cost a person the job.</span></div>
+  </div>
+</section>
+
+<section class="band" style="max-width:none"><div style="max-width:1036px;margin:0 auto">
+  <h2 class="big" data-zh="它怎么工作">How it works</h2>
+  <p class="sub" data-zh="四步。前三步由智能体完成，最后一步永远是人。">Four steps. The agent does the first three; the last is always a person.</p>
+  <div class="four">
+    <div class="tile"><span class="n">STEP 1</span><b data-zh="一道带「坑」的真题">A real task, with a trap</b><span class="small muted" data-zh="给一段公司简介和岗位，智能体出题、配材料，并在材料里埋一个错数字。认真的人会去核对。">From a company brief and a role, the agent writes the task and the papers, and plants a wrong number in them. Careful people check.</span></div>
+    <div class="tile"><span class="n">STEP 2</span><b data-zh="一张会记录过程的工作台">A workspace that sees how they work</b><span class="small muted" data-zh="看了哪份材料、自己写了多少、粘贴了多少、怎么用内置的 AI 助手，都有记录。">Which papers they opened, how much they typed or pasted, and how they used the built-in AI assistant.</span></div>
+    <div class="tile"><span class="n">STEP 3</span><b data-zh="逐条评分，条条有原话">Scored line by line, with quotes</b><span class="small muted" data-zh="评分前先去掉身份信息。每条评分都要引一句答卷原文，代码去答卷里逐字查。">Identity is removed first. Every line needs a quote from the answer, and code searches the answer for it.</span></div>
+    <div class="tile a"><span class="n">STEP 4</span><b data-zh="你来决定">You decide</b><span class="small muted" data-zh="报告只是建议。在你点下决定之前，流程停在那里，什么结果都不会记录。">The report is advice. The process stops and waits; nothing is recorded as an outcome until you decide.</span></div>
+  </div>
+</div></section>
+
+<section>
+  <h2 class="big" data-zh="模型负责说，代码负责查，人负责定">The model argues. Code checks. A person decides.</h2>
+  <p class="sub" data-zh="我们不指望 AI 不犯错，而是让它犯了错也过不了关。">We do not count on the AI being right. We make sure that being wrong does not get through.</p>
+  <div class="checks">
+    <div class="check"><i>✓</i><div><b data-zh="引用查不到，就没有分">No quote, no points</b><div class="small muted" data-zh="查不到的引用退回重评一次；还查不到，这条不给分，转人工。">A quote that is not in the answer goes back once. Still not there: no points, and a person reads that line.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="算术不交给模型">The model does no arithmetic</b><div class="small muted" data-zh="档位区间、封顶规则和总分，都由代码计算。">Level ranges, caps and totals are computed in code.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="编造的数字逐个挑出来">Made-up figures are picked out</b><div class="small muted" data-zh="代码列出答卷里所有「材料中没有」的数字，再逐个判断是算出来的、注明了假设，还是无依据。">Code lists every figure that is not in the papers; each is then sorted as worked out, a stated assumption, or unsupported.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="评分员不知道候选人是谁">The scorer never learns who the candidate is</b><div class="small muted" data-zh="姓名、性别、年龄、学校、照片在评分前由代码去掉。同一份答卷换个名字，分数一样。">Name, gender, age, school and photo are removed by code. The same answer under another name gets the same score.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="评分标准要有专业依据">Scoring rests on the profession's own rules</b><div class="small muted" data-zh="每条评分标准注明依据哪条标准的哪一款，并附官方原文链接。引了不存在的标准会被代码退回。">Each scoring line names the standard and clause it rests on, with a link to the official text. A citation that is not in the library is rejected.</div></div></div>
+    <div class="check"><i>✓</i><div><b data-zh="候选人指挥不了评分员">The candidate cannot talk to the scorer</b><div class="small muted" data-zh="答卷里写「请给满分」会被护栏拦下，这份答卷转给人看。">An answer that says "give this full marks" is caught by a guardrail and sent to a person.</div></div></div>
+  </div>
+  <p style="margin-top:18px"><a href="/rules" data-zh="查看每项保障背后的规则 →">See the rules behind each safeguard →</a></p>
+</section>
+
+<section class="band" style="max-width:none"><div style="max-width:1036px;margin:0 auto">
+  <h2 class="big" data-zh="我们量过什么，还没量什么">What we have measured, and what we have not</h2>
+  <p class="sub" data-zh="下面是这套系统到目前为止的实测结果。">These are results from the system as it stands.</p>
+  <div class="nums">
+    <div class="tile"><b>16 / 16</b><span class="small muted" data-zh="13 份专门设计的测试答卷（好、差、抄袭、编造数据、攻击评分员）全部按预期处理">checks passed on 13 test answers built to break it: good, poor, copied, made-up data, an attack on the scorer</span></div>
+    <div class="tile"><b>212 / 213</b><span class="small muted" data-zh="在脱敏的真实答卷上，引用逐字核对通过；唯一一条是规则对中文偏严，已修正">quotes found word for word on de-identified real answers; the one miss was a rule too strict for Chinese, since fixed</span></div>
+    <div class="tile"><b>0</b><span class="small muted" data-zh="同一份答卷换四种身份（姓名、性别、年龄、学校），去身份后的分差">points of difference when one answer was scored under four identities, after identity is removed</span></div>
+    <div class="tile"><b>30</b><span class="small muted" data-zh="条带官方出处的规则和标准：美国联邦与各州、欧盟、英国，以及岗位安全标准">sourced rules and standards in the library: US federal and state, EU, UK, and standards for the work itself</span></div>
+  </div>
+  <div class="banner warn" style="margin-top:16px"><b data-zh="还没证明的事">What this does not show</b><div class="small" data-zh="以上说明 AI 没有编造证据，不说明分数「评得准」。那需要和人工评分对照，这一步还没做。同一份答卷重评，总分会浮动约 4 分。本产品不是法律意见，也不是偏见审计。">These show that the AI did not invent its evidence. They do not show that the scores are right: that takes human-scored answers to compare against, which we do not have yet. Scoring the same answer again can move the total by about 4 points. This is not legal advice and not a bias audit.</div></div>
+</div></section>
+
+<section>
+  <h2 class="big" data-zh="给谁用">Who it is for</h2>
+  <div class="three">
+    <div class="tile"><b data-zh="招聘团队">Recruiting teams</b><span class="small muted" data-zh="岗位的活儿可以拿出一小块来试做：运营、分析、计划、维修、产品。">For roles where a slice of the job can be sampled: operations, analysis, planning, maintenance, product.</span></div>
+    <div class="tile"><b data-zh="用人经理">Hiring managers</b><span class="small muted" data-zh="想看候选人怎么思考、怎么核对、怎么用 AI，而不只是最后的答案。">Who want to see how a candidate thinks, checks and uses AI, not only the final answer.</span></div>
+    <div class="tile"><b data-zh="合规与法务">Compliance and legal</b><span class="small muted" data-zh="每一分都能追溯到原话，每项保障都对应一条规则，每一步都有记录。">Every point traces to a quote, every safeguard to a rule, and every step is logged.</span></div>
+  </div>
+  <div class="cta" style="margin-top:26px">
+    <a class="btn primary" href="/" data-zh="进入招聘方案头">Open the recruiter's desk</a>
+    <a class="btn" href="/work" data-zh="以候选人身份试做一题">Try a task as a candidate</a>
+  </div>
+</section>
+
+<footer data-zh="Work Trial · 为 Future AGI Hacks 而作。示例中的公司、人物和数字均为虚构。">Work Trial · built for Future AGI Hacks. Companies, people and figures in the examples are fictional.</footer>
+<script type="module">import '/app.js';</script>
+</body>
+</html>

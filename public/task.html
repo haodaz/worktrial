@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Task</title>
+<link rel="stylesheet" href="/style.css">
+<style>.stats { display: flex; gap: 26px; flex-wrap: wrap; } .stats b { font-family: var(--serif); font-size: 26px; display: block; line-height: 1.1; } details.card > summary { cursor: pointer; font-family: var(--serif); font-size: 16px; }</style>
+</head>
+<body>
+<div class="wrap" id="root"><p class="muted">Loading…</p></div>
+<script type="module">
+import { $, esc, api, md, open } from '/app.js';
+const id = new URLSearchParams(location.search).get('id') || 'sample';
+const t = await api(`/api/tasks/${id}`);
+$('#root').innerHTML = `
+  <a href="/" class="small standalone">← Back to the desk</a>
+  <div class="eyebrow" style="margin-top:14px">The space for this task</div>
+  <h1>${esc(t.title || 'A task being written')}</h1>
+  <p class="muted">${esc(t.role || '')}</p>
+  <div class="card stats">
+    <div><b>${t.submissions.length}</b><span class="small muted">submissions</span></div>
+    <div><b>${t.planted_errors.length}</b><span class="small muted">wrong numbers planted</span></div>
+    <div><b>${t.baseline ? t.baseline.total : '–'}</b><span class="small muted">an AI alone</span></div>
+    <div><b>${t.rubric.filter((r) => r.basis).length} of ${t.rubric.length}</b><span class="small muted">scoring lines resting on a standard</span></div>
+    <div style="margin-left:auto;align-self:center"><a class="btn primary" href="/work?task=${esc(t.id)}" target="_blank">Open as a candidate</a></div>
+  </div>
+  <div class="card"><h2>The brief</h2><div class="md">${md(t.brief)}</div><p class="small"><b>Hand in:</b> ${esc(t.deliverable)}</p></div>
+  <div class="card"><h2>Scoring guide <span class="small muted" style="font-family:var(--sans)">(candidates never see this)</span></h2>
+    ${t.rubric.map((r) => `<div class="line"><div class="head"><div><b>${esc(r.title)}</b></div><span class="small muted">weight ${r.weight}</span></div><div class="small">${esc(r.good_looks_like)}</div>
+      ${r.basis ? `<div class="small muted" style="margin-top:4px">Rests on <a href="${esc(r.basis.url)}" target="_blank" rel="noopener">${esc(r.basis.code)} ${esc(r.basis.clause)}</a> · ${esc(r.basis.point)}</div>` : '<div class="small muted" style="margin-top:4px">Rests on the task itself.</div>'}</div>`).join('')}</div>
+  <div class="card"><h2>Planted in the papers</h2>${t.planted_errors.map((e) => `<div class="line"><span class="chip">${esc(e.material_id)}</span> <span class="quote bad" style="display:inline-block;margin:0 6px">${esc(e.wrong_text)}</span> should be <b>${esc(e.right_text)}</b><div class="small muted" style="margin-top:4px">${esc(e.how_to_spot)}</div></div>`).join('') || '<p class="small muted">None for this task.</p>'}</div>
+  ${t.materials.map((m, i) => `<details class="card"><summary>Paper ${i + 1} · ${esc(m.title)}</summary><div class="md" style="margin-top:10px">${md(m.content)}</div></details>`).join('')}
+  ${t.baseline ? `<details class="card"><summary>What an AI alone handed in (${t.baseline.total} / 100, ${t.baseline.quotes.found} of ${t.baseline.quotes.given} quotes checked)</summary><p class="pre small" style="margin-top:10px">${esc(t.baseline.answer)}</p></details>` : ''}
+  <div class="card"><h2>Submissions</h2>${t.submissions.length ? `<table><thead><tr><th>Candidate</th><th class="num">Answer</th><th class="num">With AI</th><th class="num">Overall</th><th></th></tr></thead><tbody>${t.submissions.map((s) => `<tr class="click" data-id="${esc(s.id)}" data-name="${esc(s.name)}"><td><b>${esc(s.name || 'Unnamed')}</b></td><td class="num">${s.answer ?? '–'}</td><td class="num">${s.ai_use ?? '–'}</td><td class="num"><b>${s.overall ?? '–'}</b></td><td>${s.review ? '<span class="chip warn">a person should look</span>' : ''}${s.decision ? `<span class="chip blue">decided</span>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Nobody has handed in yet.</p>'}</div>`;
+document.querySelector('tbody')?.addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) open('report', tr.dataset.id, tr.dataset.name, `/report?id=${tr.dataset.id}`); });
+</script>
+</body>
+</html>

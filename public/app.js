@@ -27,3 +27,26 @@ export function md(text) {
 }
 
 export const tone = (n) => (n == null ? '' : n >= 60 ? '' : n >= 40 ? 'mid' : 'lo');
+
+// Pages can be shown inside the desk's panel (?embed=1). Then they drop their own navigation and ask
+// the desk to open things, instead of leaving the panel.
+export const embedded = new URLSearchParams(location.search).has('embed') && window.parent !== window;
+if (embedded) document.documentElement.classList.add('embed');
+export function open(kind, id, label, url) {
+  if (embedded) window.parent.postMessage({ open: { kind, id, label } }, location.origin);
+  else location.href = url;
+}
+
+// Language: every page that loads app.js follows the switch.
+import { translate, lang, setLang } from '/i18n.js';
+export { lang, setLang };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', translate); else translate();
+// Pages on their own get a small switch in the corner; inside the desk, the desk has it.
+if (!embedded && !document.querySelector('[data-own-lang]')) {
+  const b = document.createElement('button');
+  b.textContent = lang() === 'zh' ? 'English' : '中文'; b.className = 'sm'; b.setAttribute('data-keep', '');
+  b.style.cssText = 'position:fixed;top:12px;right:14px;z-index:30;background:rgba(255,253,248,.92)';
+  b.onclick = () => setLang(lang() === 'zh' ? 'en' : 'zh');
+  addEventListener('DOMContentLoaded', () => document.body.appendChild(b));
+  if (document.readyState !== 'loading') document.body.appendChild(b);
+}

@@ -21,6 +21,17 @@ Work Trial replaces the CV with a 45-minute task taken from the job, and treats 
 7. **Scores how they worked with AI.** Four lines (asking, checking, keeping the judgement, making it their own), each needing a quote of the candidate's own words. Someone who never opened the assistant loses nothing.
 8. **Stops and waits for a person.** The report is advice. Anything the agent could not verify is flagged instead of scored, and the run does not close until a recruiter records a decision: advance, ask for a second look, or do not advance.
 
+## The recruiter's desk: an agent that drives the product
+
+The app opens on a desk, not a dashboard ([public/desk.html](public/desk.html), [src/desk.js](src/desk.js)). The recruiter asks in plain words, and the agent does the looking up and opens what it finds in a panel beside the conversation: a report, a task, the list of submissions, the rules.
+
+- **It works through tools, and only through tools.** List tasks, list submissions, read a report, compare submissions, read the rules, show something on screen, propose an action. Scores and quotes in its replies come from those tool results.
+- **Everything it mentions can be clicked, and is checked.** The agent writes each task, submission or rule as a reference; code confirms the id exists and removes any that do not, and tells the recruiter how many were removed.
+- **It cannot act alone where it matters.** Writing a new task (which costs model time) and recording a decision about a candidate both produce a card. Nothing happens until the recruiter presses Confirm. A decision can only be proposed for a submission that is actually waiting for one.
+- **It does not guess who someone is.** It refers to candidates by name or as "they", never by a gender inferred from the name.
+
+The interface is in English and Chinese (the switch is in the menu); text the model wrote stays in the language it was written in, and the desk agent answers in the language selected. `/about` is a one-page introduction to what the product is for.
+
 ## Stopped halfway, it still finishes
 
 The agent runs as a workflow on **Omega**, Future AGI's agent framework ([src/agent.js](src/agent.js)):
@@ -152,7 +163,7 @@ npm install
 cp .env.example .env      # then fill in ANTHROPIC_API_KEY; FI_API_KEY and FI_SECRET_KEY are optional
 npm test                  # offline tests of every rule, no keys needed
 npm run testset           # score the 13 test submissions and check the results
-npm start                 # the web app: http://localhost:4173
+npm start                 # the web app: http://localhost:4173  (desk at /, introduction at /about)
 ```
 
 Other commands: `npm run demo` writes a fresh task from `data/briefs/coffee-operations.json` and scores an AI baseline; `npm run evals` runs the Future AGI evals on the last test-set run.
@@ -172,6 +183,7 @@ Other commands: `npm run demo` writes a fresh task from `data/briefs/coffee-oper
 | `src/evaluate.js` | The steps as plain functions, and the overall score. Used directly by the test-set runner. |
 | `src/agent.js` | The same steps as a resumable Omega workflow with a human decision at the end. Used by the web app. |
 | `src/store.js` | Sessions, tasks and checkpoints on disk. |
+| `src/desk.js` | The recruiter's desk agent: its tools, the reference check, the confirmation cards. |
 | `src/knowhow.js` | The library of standards and rules, choosing from it, and checking citations. |
 | `src/trace.js`, `src/futureagi.js` | Local trace file; Future AGI traces, guardrail and eval client. |
 | `src/server.js`, `public/` | Candidate workspace and recruiter report. |

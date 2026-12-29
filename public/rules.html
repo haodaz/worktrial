@@ -10,14 +10,14 @@
 <body>
 <div class="wrap" id="root"><p class="muted">Loading…</p></div>
 <script type="module">
-import { $, esc, api } from '/app.js';
+import { $, esc, api, embedded } from '/app.js';
 const d = await api('/api/rules');
 const by = new Map(d.entries.map((e) => [e.id, e]));
 const chip = (r) => { const e = by.get(r.id); return `<a class="chip blue" href="#${esc(e.id)}" style="text-decoration:none" title="${esc(e.title)}">${esc(e.code)}</a>`; };
 const groups = {};
 for (const e of d.entries) (groups[e.jurisdiction.split(':')[0]] ||= []).push(e);
 $('#root').innerHTML = `
-  <a href="/" class="small">← Home</a>
+  <a href="/" class="small standalone">← Back to the desk</a>
   <div class="eyebrow" style="margin-top:14px">Know-how library</div>
   <h1>Rules behind the safeguards</h1>
   <p class="muted" style="max-width:760px">${esc(d.note)} Every entry below was checked against its official source and carries a link to it. The agent may cite these and nothing else: code rejects a citation that is not in this library.</p>

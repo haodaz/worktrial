@@ -14,18 +14,19 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Work Trial · hiring without the CV</div>
-  <h1>One real piece of work, scored with evidence you can check</h1>
-  <p class="muted" style="max-width:720px"><a href="/rules">Rules behind the safeguards →</a></p>
-  <p class="muted" style="max-width:720px">The candidate does a short task from the job. An AI agent scores it line by line, and code checks every quote it gives. Anything it cannot prove goes to a person. The recruiter decides.</p>
+  <div class="standalone"><a href="/" class="small">← Back to the desk</a></div>
+  <div class="eyebrow standalone" style="margin-top:14px">Work Trial · hiring without the CV</div>
+  <h1 class="standalone">One real piece of work, scored with evidence you can check</h1>
+  <p class="muted standalone" style="max-width:720px"><a href="/rules">Rules behind the safeguards →</a></p>
+  <p class="muted standalone" style="max-width:720px">The candidate does a short task from the job. An AI agent scores it line by line, and code checks every quote it gives. Anything it cannot prove goes to a person. The recruiter decides.</p>
 
-  <div class="grid3" style="margin:18px 0 22px">
+  <div class="grid3 standalone" style="margin:18px 0 22px">
     <div class="step"><span class="n">1 · THE WORK</span><b>A task with a trap</b><span class="small muted">A brief, a few papers, and at least one wrong number planted in them.</span></div>
     <div class="step"><span class="n">2 · THE PROCESS</span><b>How they got there</b><span class="small muted">What they read, typed and pasted, and how they used the AI assistant.</span></div>
     <div class="step"><span class="n">3 · THE CHECK</span><b>No quote, no points</b><span class="small muted">Names, age, gender and school are removed first. Every quote is searched for in the work.</span></div>
   </div>
 
-  <div class="row spread" style="margin-bottom:10px"><h2 style="margin:0">Tasks</h2></div>
+  <div class="row spread" id="tasksTop" style="margin-bottom:10px"><h2 style="margin:0">Tasks</h2></div>
   <div class="card" style="padding:6px 8px"><div class="tablewrap"><table>
     <thead><tr><th>Task</th><th>Role</th><th class="num">Planted errors</th><th class="num">AI alone</th><th></th></tr></thead>
     <tbody id="tasks"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
@@ -38,7 +39,7 @@
     <div class="row" style="margin-top:10px"><button class="primary" id="create">Write the task</button><span class="note" id="createErr"></span></div>
   </details>
 
-  <div class="row spread" style="margin:22px 0 10px">
+  <div class="row spread" id="subsTop" style="margin:22px 0 10px">
     <h2 style="margin:0">Submissions</h2>
   </div>
   <div class="card tablewrap" style="padding:6px 8px">
@@ -50,7 +51,7 @@
   <p class="small muted">Rows marked "test" are thirteen fictional submissions written to probe the scorer: good, average and poor work, copied answers, made-up data, two identical answers under different names, and one answer that tries to instruct the scorer. Run them with <code>npm run testset</code>.</p>
 </div>
 <script type="module">
-import { $, esc, api } from '/app.js';
+import { $, esc, api, open, embedded } from '/app.js';
 const DECISION = { advance: 'advance', second_look: 'second look', decline: 'do not advance' };
 const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 async function load() {
@@ -69,12 +70,12 @@ async function load() {
 async function loadTasks() {
   const list = await api('/api/tasks');
   $('#tasks').innerHTML = list.map((t) => `<tr>
-    <td><b>${esc(t.title || 'Writing a new task…')}</b>${t.status === 'writing' ? `<div class="small muted">${t.progress.map((p, i) => `${p.done ? '✓' : (i === 0 || t.progress[i - 1].done) ? '<span class="spinner"></span>' : '·'} ${esc(p.label)}`).join('<br>')}</div>` : ''}${t.status === 'failed' ? `<div class="note">${esc(t.error || 'Stopped.')}</div>` : ''}</td>
+    <td><b>${t.status === 'ready' ? `<a href="/task?id=${esc(t.id)}" data-task="${esc(t.id)}">${esc(t.title)}</a>` : esc(t.title || 'Writing a new task…')}</b>${t.status === 'writing' ? `<div class="small muted">${t.progress.map((p, i) => `${p.done ? '✓' : (i === 0 || t.progress[i - 1].done) ? '<span class="spinner"></span>' : '·'} ${esc(p.label)}`).join('<br>')}</div>` : ''}${t.status === 'failed' ? `<div class="note">${esc(t.error || 'Stopped.')}</div>` : ''}</td>
     <td class="small">${esc(t.role)}${t.standards && t.standards.length ? `<div class="muted">cites ${t.standards.map(esc).join(', ')}</div>` : ''}</td><td class="num">${t.planted_errors ?? '–'}</td><td class="num">${t.baseline ?? '–'}</td>
     <td style="text-align:right">${t.status === 'ready' ? `<a class="btn sm primary" href="/work?task=${esc(t.id)}">Try it as a candidate</a>` : t.status === 'failed' ? `<button class="sm" data-retry="${esc(t.id)}">Carry on</button>` : ''}</td></tr>`).join('');
   if (list.some((t) => t.status === 'writing')) setTimeout(loadTasks, 3000);
 }
-$('#tasks').onclick = async (e) => { const id = e.target.dataset?.retry; if (id) { await api(`/api/tasks/${id}/retry`, {}); loadTasks(); } };
+$('#tasks').onclick = async (e) => { if (e.target.dataset?.task) { e.preventDefault(); open('task', e.target.dataset.task, e.target.innerText, e.target.href); return; } const id = e.target.dataset?.retry; if (id) { await api(`/api/tasks/${id}/retry`, {}); loadTasks(); } };
 $('#create').onclick = async () => {
   $('#createErr').textContent = ''; $('#create').disabled = true;
   try { await api('/api/tasks', { role: $('#role').value, brief: $('#brief').value }); $('#newtask').open = false; $('#brief').value = ''; $('#role').value = ''; loadTasks(); }
@@ -82,7 +83,8 @@ $('#create').onclick = async () => {
   $('#create').disabled = false;
 };
 loadTasks();
-$('#rows').onclick = (e) => { const id = e.target.closest('tr')?.dataset.id; if (id) location.href = `/report?id=${id}`; };
+$('#rows').onclick = (e) => { const tr = e.target.closest('tr'); if (tr?.dataset.id) open('report', tr.dataset.id, tr.querySelector('b')?.innerText, `/report?id=${tr.dataset.id}`); };
+if (embedded && location.hash) document.querySelector(location.hash === '#tasks' ? '#tasksTop' : '#subsTop')?.scrollIntoView();
 load();
 </script>
 </body>

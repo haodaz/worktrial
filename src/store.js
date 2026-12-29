@@ -37,3 +37,9 @@ export function loadTask(id = 'sample') {
 export const saveTask = (t) => write(taskFile(t.id), t);
 export function updateTask(id, change) { const t = loadTask(id); if (!t) throw new Error(`No task ${id}`); const next = change(t) || t; saveTask(next); return next; }
 export const listTasks = () => [loadTask('sample'), ...readdirSync(dir('tasks')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('tasks'), f)))];
+
+// Conversations at the recruiter's desk.
+const threadFile = (id) => path.join(dir('threads'), `${id}.json`);
+export const loadThread = (id) => (okId(id) && existsSync(threadFile(id)) ? read(threadFile(id)) : null);
+export const saveThread = (t) => write(threadFile(t.id), t);
+export const listThreads = () => readdirSync(dir('threads')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('threads'), f)));

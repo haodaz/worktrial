@@ -26,7 +26,7 @@
 <body>
 <div class="wrap" id="root"><p class="muted">Loading…</p></div>
 <script type="module">
-import { $, esc, api, clock, tone } from '/app.js';
+import { $, esc, api, clock, tone, embedded } from '/app.js';
 const id = new URLSearchParams(location.search).get('id');
 const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 const LABEL = { open_material: 'opened a paper', type: 'typed', paste: 'pasted', ai_ask: 'asked the AI', ai_insert: 'inserted an AI reply', submit: 'handed in' };
@@ -67,7 +67,7 @@ function render(s) {
   const swaps = r.removed.replaced_in_text;
   const pct = (n) => `${Math.round((n / Math.max(1, c.answer_chars)) * 100)}%`;
   $('#root').innerHTML = `
-  <div class="row spread" style="margin-bottom:14px"><span><a href="/" class="small">← All submissions</a> · <a href="/rules" class="small">Rules behind the safeguards</a></span>${s.kind ? `<span class="chip">test case · ${esc(KIND[s.kind] || s.kind)}</span>` : ''}</div>
+  <div class="row spread" style="margin-bottom:14px"><span class="standalone"><a href="/" class="small">← Back to the desk</a> · <a href="/rules" class="small">Rules behind the safeguards</a></span><span></span>${s.kind ? `<span class="chip">test case · ${esc(KIND[s.kind] || s.kind)}</span>` : ''}</div>
   <div class="eyebrow">Report for the recruiter</div>
   <h1>${esc(s.profile?.name || 'Candidate')}</h1>
   <p class="muted">${esc(s.task.title)}${s.note ? ` · <i>${esc(s.note)}</i>` : ''}</p>
