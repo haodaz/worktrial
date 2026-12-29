@@ -30,7 +30,7 @@ const ScoreSchema = z.object({ lines: z.array(LineSchema), summary: z.string() }
 const RescoreSchema = z.object({ lines: z.array(LineSchema) });
 
 const RULES = (evidenceName) => `For every line give: a level, points inside that level's range, one quote, and a one-sentence reason.
-The quote is your evidence. Copy it from ${evidenceName} character for character: one continuous passage of 5 to 40 words, no "..." and no rewording. A program will search ${evidenceName} for it.
+The quote is your evidence. Copy it from ${evidenceName} character for character: one continuous passage of 5 to 40 words (10 to 80 characters if the text is in Chinese, Japanese or Korean), no "..." and no rewording. A program will search ${evidenceName} for it.
 If nothing there supports the line, return an empty quote and level L1. Never quote from anything else you were shown.
 Judge only what is written. Do not give credit for what the writer probably meant.
 You see only the work. You know nothing about who did it and must not guess. This is advice for a human recruiter, who makes the decision.`;
@@ -44,7 +44,7 @@ Hand in: ${task.deliverable}
 ${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}`;
 
 export const errorsBlock = (task) => `## Wrong numbers planted in the materials (the candidate was not told)
-${task.planted_errors.map((e) => `- ${e.material_id}: "${e.wrong_text}" should be "${e.right_text}". ${e.how_to_spot}`).join('\n')}`;
+${task.planted_errors.map((e) => `- ${e.material_id}: "${e.wrong_text}" should be "${e.right_text}". ${e.how_to_spot}`).join('\n') || '(none listed for this task)'}`;
 
 const rubricLines = (lines) => lines.map((r) => `- ${r.id} ${r.title} (weight ${r.weight}): ${r.good_looks_like}`).join('\n');
 

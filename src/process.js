@@ -71,7 +71,7 @@ export function flags(c) {
 const what = (e, titles) => ({
   open_material: `opened ${e.id}${titles.get(e.id) ? ` "${titles.get(e.id)}"` : ''}`,
   type: `typed ${e.chars} characters`,
-  paste: `pasted ${e.chars} characters from ${e.source === 'assistant' ? 'an assistant reply' : e.source === 'materials' ? 'the materials' : 'outside the workspace'}`,
+  paste: `pasted ${e.chars} characters from ${e.source === 'assistant' ? 'an assistant reply' : e.source === 'materials' ? 'the materials' : e.source === 'unknown' ? 'an unrecorded source' : 'outside the workspace'}`,
   ai_ask: `asked the assistant (question ${e.turn})`,
   ai_insert: `inserted ${e.chars} characters of assistant reply ${e.turn} into the answer`,
   submit: 'handed in',
@@ -91,6 +91,12 @@ const Schema = z.object({
 export async function reviewProcess(task, work, { ask = realAsk } = {}) {
   return span('process', { kind: 'step' }, async (rec) => {
     const c = counts(task, work);
+    // No log is not the same as "opened nothing". Without a log there is nothing to count, flag or describe.
+    if (!work.events.some((e) => e.type !== 'submit')) {
+      rec.no_log = true;
+      return { counts: c, flags: [], timeline: [], phases: [], observations: [], observations_dropped: 0, no_log: true, needs_review: false,
+        summary: 'No activity log was recorded for this submission, so how the person worked could not be reviewed.' };
+    }
     const f = flags(c);
     const tl = timeline(task, work.events);
     const res = await ask({

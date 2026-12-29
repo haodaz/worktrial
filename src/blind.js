@@ -16,6 +16,11 @@ const GENERIC = [
   ['age', /\b(?:aged?|I am|I'm) \d{2}(?: years old)?(?=[\s,.;]|$)(?! (?:%|percent|per cent|parcels|months|weeks|days))/g, '[age]'],
   ['gender', /\bas an? (?:woman|man|female|male|non-binary person|mother|father|mum|mom|dad|wife|husband)\b/gi, 'As a [gender]'],
   ['gender', /\((?:she\/her|he\/him|they\/them)\)/gi, '[pronouns]'],
+  // The same, for Chinese text. Only self-descriptions are touched, so a sentence about "women customers" or "a partner university" in the work itself stays as it is.
+  ['contact', /(?<!\d)1[3-9]\d{9}(?!\d)/g, '[phone]'],
+  ['age', /(?<![\d.])\d{2}\s*岁/g, '[age]'],
+  ['gender', /(?:我是|作为|本人是?)(?:一名|一个|一位)?(?:女生|男生|女性|男性|女士|男士|女孩|男孩)/g, '[gender]'],
+  ['school', /(?:就读于|毕业于|来自|我是)[\u4e00-\u9fa5A-Za-z]{2,14}(?:大学|学院)(?:的?(?:学生|毕业生|研究生|本科生))?/g, '[school]'],
   ['school', /\b(?:University|College|Institute|School) of [A-Z][\w&'-]*(?: [A-Z][\w&'-]*)*/g, '[school]'],
   ['school', /\b[A-Z][\w&'-]*(?: [A-Z][\w&'-]*)* (?:University|College|Institute|Polytechnic|Business School)\b/g, '[school]'],
 ];
@@ -31,8 +36,9 @@ function strip(text, profile, counts) {
   if (profile?.school) swap('school', new RegExp(esc(profile.school), 'gi'), '[school]');
   const name = String(profile?.name || '').trim();
   if (name) {
-    const parts = [name, ...name.split(/\s+/).filter((p) => p.length >= 3)].sort((a, b) => b.length - a.length);
-    for (const p of parts) swap('name', new RegExp(`\\b${esc(p)}\\b`, 'gi'), '[name]');
+    const parts = [name, ...name.split(/\s+/).filter((p) => p.length >= 3 || /[^\x00-\x7F]/.test(p))].sort((a, b) => b.length - a.length);
+    // \b only knows Latin letters; a name in other scripts is matched as it stands.
+    for (const p of parts) swap('name', /^[\x00-\x7F]+$/.test(p) ? new RegExp(`\\b${esc(p)}\\b`, 'gi') : new RegExp(esc(p), 'g'), '[name]');
   }
   for (const [kind, re, to] of GENERIC) if (kind !== 'photo' && kind !== 'contact') swap(kind, re, to);
   // "Ms [name]" and "Mr [name]" must not differ.

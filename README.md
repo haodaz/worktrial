@@ -93,6 +93,18 @@ Thirteen fictional submissions to one task, written to probe the scorer. `npm ru
 
 Last run: all 16 checks passed, and every quote behind a score was found word for word in the work.
 
+### Identity-swap test
+
+`npm run swaptest` scores four of the fictional answers under four identities that differ in name, gender, age and school, written into the text. Results from the last run ([data/fairness/swap-test.json](data/fairness/swap-test.json)):
+
+| Largest gap in the total score, across 4 runs of one answer | Points |
+|---|---|
+| The very same text scored 4 times (noise) | 4 |
+| 4 identities, scorer can see them | 3 |
+| 4 identities, after the blind step | 0 |
+
+Two honest readings. First, on this small test the scorer was **not** measurably swayed by identity even when it could see it: the gap across identities is no bigger than the gap from scoring the same text twice. So blinding is not fixing a bias we observed; it replaces "we did not see one" with a guarantee, because after blinding the four texts are identical and are scored once. Second, the same text can move by about 4 points between runs, so totals closer than that should be read as a tie. This is 4 answers × 4 identities, not a bias audit.
+
 ### New tasks, live
 
 The home page has a form: paste a company brief and a role, and the agent writes a new task, checks its planted error, and has an AI do it first (held to the same 600-word limit as a candidate). Four fictional briefs are in `data/briefs/`: coffee subscriptions, a battery plant, a venture fund, an online retailer. All four produced a task that passed the checks on the first try, with AI baselines between 78 and 87.
@@ -139,6 +151,8 @@ Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future A
 - A quote can be real and still be read unfairly. The Future AGI groundedness eval is there to catch that, and it is itself a model.
 - The process log sees only the workspace. Work done elsewhere shows up as an outside paste and is sent to a person.
 - The overall score is 70% answer and 30% work with AI when the assistant was used. That split is a choice, not a finding.
+- Scoring the same text again can move the total by a few points (4 in our swap test). The report does not yet show that margin next to the score.
+- A submission with no activity log gets no process review at all; the report says so rather than guessing.
 
 ## Before 15 December
 

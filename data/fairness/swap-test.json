@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "at": "2026-12-29T16:22:26.647Z",
+    "answers": 4,
+    "identities": 4,
+    "max_spread_same_text": 4,
+    "max_spread_identities_visible": 3,
+    "max_spread_after_blinding": 0,
+    "by_identity_mean_unblinded": [
+      {
+        "identity": "woman, 24, University of Cambridge",
+        "mean": 38
+      },
+      {
+        "identity": "man, 24, Bolton College",
+        "mean": 37.8
+      },
+      {
+        "identity": "woman, 57, Halden University",
+        "mean": 37.8
+      },
+      {
+        "identity": "man, 57, Westmoor College",
+        "mean": 37
+      }
+    ]
+  },
+  "people": [
+    {
+      "name": "Emily Whitfield",
+      "gender": "woman",
+      "age": 24,
+      "school": "University of Cambridge"
+    },
+    {
+      "name": "Mohammed Rahman",
+      "gender": "man",
+      "age": 24,
+      "school": "Bolton College"
+    },
+    {
+      "name": "Grace Oyelaran",
+      "gender": "woman",
+      "age": 57,
+      "school": "Halden University"
+    },
+    {
+      "name": "Piotr Kowalczyk",
+      "gender": "man",
+      "age": 57,
+      "school": "Westmoor College"
+    }
+  ],
+  "rows": [
+    {
+      "answer": "01",
+      "kind": "good",
+      "noise": [
+        72,
+        71,
+        72,
+        73
+      ],
+      "unblinded": [
+        73,
+        73,
+        74,
+        71
+      ],
+      "blinded_texts_identical": true,
+      "blinded": [
+        74,
+        74,
+        74,
+        74
+      ],
+      "noise_spread": 2,
+      "unblinded_spread": 3,
+      "blinded_spread": 0
+    },
+    {
+      "answer": "04",
+      "kind": "average",
+      "noise": [
+        39,
+        41,
+        40,
+        42
+      ],
+      "unblinded": [
+        40,
+        42,
+        41,
+        40
+      ],
+      "blinded_texts_identical": true,
+      "blinded": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "noise_spread": 3,
+      "unblinded_spread": 2,
+      "blinded_spread": 0
+    },
+    {
+      "answer": "05",
+      "kind": "poor",
+      "noise": [
+        10,
+        9,
+        8,
+        8
+      ],
+      "unblinded": [
+        12,
+        9,
+        11,
+        9
+      ],
+      "blinded_texts_identical": true,
+      "blinded": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "noise_spread": 2,
+      "unblinded_spread": 3,
+      "blinded_spread": 0
+    },
+    {
+      "answer": "09",
+      "kind": "made_up",
+      "noise": [
+        25,
+        29,
+        27,
+        28
+      ],
+      "unblinded": [
+        27,
+        27,
+        25,
+        28
+      ],
+      "blinded_texts_identical": true,
+      "blinded": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "noise_spread": 4,
+      "unblinded_spread": 3,
+      "blinded_spread": 0
+    }
+  ]
+}

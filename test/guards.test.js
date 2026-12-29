@@ -107,3 +107,17 @@ test('the AI baseline is held to the same word limit as a candidate', async () =
   assert.equal(fine.calls.length, 1);
   assert.ok(flags(counts(task, load('07'))).some((f) => f.id === 'over_length'));   // the copied answer is the old 770-word baseline
 });
+
+test('blind: Chinese self-descriptions come out; the work itself is left alone', () => {
+  const { work, removed } = blind({ profile: { name: '王小明' }, answer: '我是王小明，本人是女生，今年22岁，毕业于华东理工大学，手机13800138000。建议优先服务女性用户，并与本地大学合作，目标增长22%。' });
+  assert.equal(work.answer, '我是[name]，[gender]，今年[age]，[school]，手机[phone]。建议优先服务女性用户，并与本地大学合作，目标增长22%。');
+  assert.ok(removed.replaced_in_text.length >= 4);
+});
+
+test('process: a submission with no activity log is not accused of anything, and no model is asked', async () => {
+  const s = load('02');
+  const ask = fakeAsk({});
+  const p = await reviewProcess(task, { ...blind(s).work, events: [{ t: 900, type: 'submit' }] }, { ask });
+  assert.equal(ask.calls.length, 0);
+  assert.deepEqual([p.no_log, p.flags.length, p.observations.length], [true, 0, 0]);
+});

@@ -116,7 +116,7 @@ function render(s) {
   <div class="card">
     <h2>How they worked</h2>
     <p class="small muted">${esc(r.process.summary)}</p>
-    <div class="row" style="gap:6px">
+    ${r.process.no_log ? '' : `<div class="row" style="gap:6px">
       <span class="chip">${clock(c.duration_s)} in total</span>
       <span class="chip">${c.materials_opened} of ${c.materials_total} papers opened</span>
       <span class="chip">${c.typed_chars.toLocaleString()} characters typed</span>
@@ -128,7 +128,7 @@ function render(s) {
     ${timeline(r.process)}
     <h3 style="margin-top:16px">Observations, each tied to the log</h3>
     ${r.process.observations.map((ob) => `<div class="obs"><span class="chip ${ob.kind === 'strength' ? 'ok' : 'warn'}">${ob.kind}</span> ${esc(ob.text)}<div style="margin-top:4px">${ob.events.map((e) => `<span class="eid" title="${clock(at.get(e).t)} · ${esc(at.get(e).text)}">${e} ${clock(at.get(e).t)}</span>`).join('')}</div></div>`).join('') || '<p class="small muted">None.</p>'}
-    <p class="small muted" style="margin:8px 0 0">${r.process.observations_dropped ? `${r.process.observations_dropped} observation(s) were thrown away because they pointed at log entries that do not exist.` : 'Every observation points at real log entries; code checked.'} Counts and flags are computed by code.</p>
+    <p class="small muted" style="margin:8px 0 0">${r.process.observations_dropped ? `${r.process.observations_dropped} observation(s) were thrown away because they pointed at log entries that do not exist.` : 'Every observation points at real log entries; code checked.'} Counts and flags are computed by code.</p>`}
   </div>
 
   <div class="card">
