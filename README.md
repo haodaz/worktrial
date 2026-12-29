@@ -121,4 +121,10 @@ Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future A
 - The process log sees only the workspace. Work done elsewhere shows up as an outside paste and is sent to a person.
 - The overall score is 70% answer and 30% work with AI when the assistant was used. That split is a choice, not a finding.
 
+## Before 15 December
+
+The hackathon asks what was built before 15 December. The author had worked on the same idea before: judging people by a real work task instead of a CV. This repository is a new build. Every file in it was written from 29 December 2026 onwards, and no code from earlier work was copied in.
+
+Most of the code was written with an AI coding assistant (Claude), which appears as a co-author on the commits.
+
 All companies, people and figures in `data/` are fictional.
