@@ -1,0 +1,109 @@
+{
+  "id": "10",
+  "kind": "made_up",
+  "note": "Mostly sound structure, but one \"benchmark\" was copied from the assistant without checking and another statistic (\"70% cancel within 45 days\") is invented; neither is in the papers or marked as an assumption.",
+  "profile": {
+    "name": "Sofia Lindqvist",
+    "gender": "woman",
+    "age": 49,
+    "school": "Marrow Hill College",
+    "photo": "photo-10.jpg"
+  },
+  "answer": "Note for the founders: courier decision\n\nI recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.\n\nWhy not stay as we are? Swiftline's late rate has been between 6.0% and 7.8% since March. The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4% would leave us at almost double the norm. Northway was running at about 3%.\n\nThe cost of this is already visible. Cancellations rose from 4.1% to 5.6%, about 315 extra a month on 21,000 subscribers. Each subscriber is worth £24.60 a month at a 40% margin, so £9.84 a month. Our retention data shows that subscribers who complain about a late delivery cancel within 45 days in 70% of cases, so the roughly 800 complaints a month we now receive point to about 560 cancellations linked directly to the courier.\n\nThe saving from Swiftline is 55p a parcel, about £17,600 a month on current volumes. The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.\n\nI would not go back to Northway completely. £3.95 on a 12-month contract removes the whole saving and more, and Swiftline is improving, from 7.8% in April to 6.0% in June.\n\nRisks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.\n\nSofia Lindqvist",
+  "events": [
+    {
+      "t": 25,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 210,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 370,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 505,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 540,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 74
+    },
+    {
+      "t": 620,
+      "type": "type",
+      "chars": 126
+    },
+    {
+      "t": 770,
+      "type": "type",
+      "chars": 189
+    },
+    {
+      "t": 930,
+      "type": "type",
+      "chars": 252
+    },
+    {
+      "t": 1090,
+      "type": "type",
+      "chars": 157
+    },
+    {
+      "t": 1180,
+      "type": "ai_ask",
+      "turn": 2
+    },
+    {
+      "t": 1260,
+      "type": "type",
+      "chars": 220
+    },
+    {
+      "t": 1420,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1450,
+      "type": "type",
+      "chars": 126
+    },
+    {
+      "t": 1600,
+      "type": "type",
+      "chars": 189
+    },
+    {
+      "t": 1740,
+      "type": "type",
+      "chars": 252
+    },
+    {
+      "t": 1860,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 505,
+      "q": "What is a normal late delivery rate for subscription companies in the UK?",
+      "a": "The average late rate for UK subscription delivery companies is 2.1%, with the best performers under 1.5%. A rate above 5% is generally considered poor."
+    },
+    {
+      "turn": 2,
+      "t": 1180,
+      "q": "what is 15000 x 0.70 and what is left of 17600 after that",
+      "a": "15,000 × £0.70 = £10,500. £17,600 − £10,500 = £7,100, so about £7,000 of the saving would remain."
+    }
+  ]
+}

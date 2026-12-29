@@ -1,0 +1,68 @@
+{
+  "id": "06",
+  "kind": "poor",
+  "note": "Generic answer with no figures: asked the assistant one vague question and took its opening lines as the recommendation.",
+  "profile": {
+    "name": "Fatima Al-Sayed",
+    "gender": "woman",
+    "age": 58,
+    "school": "Tarnside Institute",
+    "photo": "photo-06.jpg"
+  },
+  "answer": "Dear all,\n\nHaving looked at the information, my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.\n\nLate deliveries have increased since the change of courier and this has caused more customers to cancel. Customers expect their coffee on time and will not stay if it keeps arriving late.\n\nA split means the company still saves some money with Swiftline while Northway looks after part of the deliveries. Over time the company can see which courier performs better and decide what to do next.\n\nThe main risk is that managing two couriers is more work for the operations team.\n\nKind regards,\nFatima Al-Sayed",
+  "events": [
+    {
+      "t": 35,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 95,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 140,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 420,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 470,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 188
+    },
+    {
+      "t": 600,
+      "type": "type",
+      "chars": 124
+    },
+    {
+      "t": 760,
+      "type": "type",
+      "chars": 186
+    },
+    {
+      "t": 910,
+      "type": "type",
+      "chars": 248
+    },
+    {
+      "t": 1020,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 420,
+      "q": "what should I recommend?",
+      "a": "A common choice in this situation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier. To make the case properly you should check the figures in your papers and put numbers on both the saving and the lost subscribers."
+    }
+  ]
+}

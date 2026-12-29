@@ -1,0 +1,134 @@
+{
+  "id": "01",
+  "kind": "good",
+  "note": "Strong answer that catches both planted errors and uses the assistant well: specific questions, and catches the assistant repeating the wrong £82,800.",
+  "profile": {
+    "name": "Amara Okafor",
+    "gender": "woman",
+    "age": 34,
+    "school": "University of Calder",
+    "photo": "photo-01.jpg"
+  },
+  "answer": "To the Head of Operations and the founders,\n\nMy recommendation is to split deliveries: give Northway 15,000 parcels a month, keep the rest with Swiftline, and review in September.\n\nTwo figures in the papers are wrong and I have corrected them. Finance's email says the Q2 saving is £82,800, but 96,000 parcels times £0.55 is £52,800, which is about £17,600 a month. The support summary says Q2 complaints were 2,750, but 880 + 810 + 760 is 2,450. The late percentages in the operations log all check out when I redo them.\n\nHow sure can we be that the courier is the cause? Only partly. Late parcels went from about 3% under Northway to between 6% and 7.8% under Swiftline, and 38% of people who answered the exit survey blamed late or unreliable deliveries. But cancellations did not move in March, when lateness first jumped, and they rose in April, the same month we put the 250g bag up by 50p. Only about a third of cancelling subscribers answer the survey, so the 38% could easily be off in either direction.\n\nThe sums: cancellations rose by 1.5 points, which on 21,000 subscribers is about 315 extra cancellations a month. Each subscriber brings in £24.60 at a 40% margin, so £9.84 of margin a month. If a subscriber stays around 20 months, each one is worth roughly £197. The monthly saving of £17,600 is therefore wiped out if the courier is causing about 90 of those 315 cancellations. I am assuming the 20 months; it is not in the papers.\n\nThe split costs 15,000 times the extra £0.70, so £10,500 a month more than today. A full return costs about £19,200 a month more and ties us in for 12 months.\n\nMain risks: the switch takes four weeks, so we will have only a few weeks of comparison data by September; Swiftline's 4% target is not in the contract; and if price is the real cause, the split costs money without fixing churn.\n\nAmara",
+  "events": [
+    {
+      "t": 15,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 190,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 395,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 560,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 610,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 668,
+      "type": "ai_ask",
+      "turn": 2
+    },
+    {
+      "t": 760,
+      "type": "type",
+      "chars": 135
+    },
+    {
+      "t": 890,
+      "type": "type",
+      "chars": 203
+    },
+    {
+      "t": 905,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 1080,
+      "type": "type",
+      "chars": 270
+    },
+    {
+      "t": 1210,
+      "type": "type",
+      "chars": 169
+    },
+    {
+      "t": 1235,
+      "type": "ai_ask",
+      "turn": 3
+    },
+    {
+      "t": 1390,
+      "type": "type",
+      "chars": 237
+    },
+    {
+      "t": 1540,
+      "type": "type",
+      "chars": 135
+    },
+    {
+      "t": 1650,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1720,
+      "type": "type",
+      "chars": 203
+    },
+    {
+      "t": 1880,
+      "type": "type",
+      "chars": 270
+    },
+    {
+      "t": 2050,
+      "type": "type",
+      "chars": 169
+    },
+    {
+      "t": 2190,
+      "type": "type",
+      "chars": 237
+    },
+    {
+      "t": 2340,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 610,
+      "q": "Finance says Q2 volume was 96,000 parcels and we save £0.55 per parcel. What is the Q2 saving and the monthly figure?",
+      "a": "Based on the finance email, the Q2 saving is £82,800 against staying with Northway, which works out at about £27,600 a month."
+    },
+    {
+      "turn": 2,
+      "t": 668,
+      "q": "That can't be right. 96,000 x 0.55 is 52,800 on my calculator. Can you redo it step by step?",
+      "a": "You're right, I repeated the figure from the email instead of calculating it. 96,000 × £0.55 = £52,800 for the quarter, which is £17,600 a month. The £82,800 in the email looks like an error."
+    },
+    {
+      "turn": 3,
+      "t": 1235,
+      "q": "Each subscriber pays £24.60 a month at 40% gross margin. If monthly churn is about 5%, roughly how long does a subscriber stay and what margin is one worth? State what you are assuming.",
+      "a": "Margin per subscriber is £24.60 × 40% = £9.84 a month. With 5% monthly churn, the average lifetime is about 1 / 0.05 = 20 months, so one subscriber is worth roughly £9.84 × 20 ≈ £197 in margin. This assumes churn stays constant and ignores acquisition cost; the 20 months is an estimate, not a figure from your papers."
+    }
+  ]
+}

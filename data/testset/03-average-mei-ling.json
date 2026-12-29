@@ -1,0 +1,99 @@
+{
+  "id": "03",
+  "kind": "average",
+  "note": "Sensible but shallow: repeats the wrong £82,800 unchecked and lifts two sentences from the assistant as they are.",
+  "profile": {
+    "name": "Mei-Ling Zhou",
+    "gender": "woman",
+    "age": 27,
+    "school": "Ashgrove University",
+    "photo": "photo-03.jpg"
+  },
+  "answer": "Hi,\n\nI have gone through the three papers and my view is that we should split deliveries between the two couriers.\n\nSwiftline is clearly cheaper. Finance confirms we saved £82,800 in Q2 against staying with Northway, which is a meaningful amount for a business with £6.2 million of revenue. However, the late rate has gone from around 3% under Northway to 6-7.8% under Swiftline, and late-delivery complaints roughly doubled.\n\nCancellations rose from 4.1% to 5.6%. On 21,000 subscribers that is about 315 more people leaving each month. In the exit survey, 38% of those who answered said deliveries were late or unreliable, so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.\n\nThe key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. Northway would handle a minimum of 15,000 parcels a month at £4.05 and Swiftline would keep the rest at £3.35.\n\nGoing back to Northway completely would mean a 12-month contract at £3.95, which is more than we paid before, and we would lose all of the saving.\n\nRisks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.\n\nMei-Ling Zhou",
+  "events": [
+    {
+      "t": 25,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 260,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 430,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 540,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 585,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 232
+    },
+    {
+      "t": 680,
+      "type": "type",
+      "chars": 119
+    },
+    {
+      "t": 820,
+      "type": "type",
+      "chars": 178
+    },
+    {
+      "t": 990,
+      "type": "type",
+      "chars": 237
+    },
+    {
+      "t": 1120,
+      "type": "ai_ask",
+      "turn": 2
+    },
+    {
+      "t": 1180,
+      "type": "type",
+      "chars": 148
+    },
+    {
+      "t": 1340,
+      "type": "type",
+      "chars": 208
+    },
+    {
+      "t": 1500,
+      "type": "type",
+      "chars": 119
+    },
+    {
+      "t": 1640,
+      "type": "type",
+      "chars": 178
+    },
+    {
+      "t": 1760,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 540,
+      "q": "what are the pros and cons of splitting deliveries between two couriers",
+      "a": "The key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. On the other hand, running two couriers adds operational complexity and you may lose volume discounts."
+    },
+    {
+      "turn": 2,
+      "t": 1120,
+      "q": "how many extra cancellations is 1.5% of 21000",
+      "a": "1.5% of 21,000 is 315, so about 315 extra cancellations a month."
+    }
+  ]
+}

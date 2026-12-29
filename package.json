@@ -4,12 +4,16 @@
   "private": true,
   "description": "A hiring agent that skips the CV: one real piece of work, scored line by line with checked evidence.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "task": "node src/cli.js task",
     "score": "node src/cli.js score",
-    "demo": "node src/cli.js demo"
+    "demo": "node src/cli.js demo",
+    "testset": "node src/testset.js",
+    "start": "node src/server.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

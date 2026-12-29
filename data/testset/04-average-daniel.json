@@ -1,0 +1,92 @@
+{
+  "id": "04",
+  "kind": "average",
+  "note": "Reasonable and honest but thin: does his own sum for the saving, never notices the wrong totals, and stops short of valuing lost subscribers.",
+  "profile": {
+    "name": "Daniel Ferreira",
+    "gender": "man",
+    "age": 45,
+    "school": "Northmere College",
+    "photo": "photo-04.jpg"
+  },
+  "answer": "Summary: stay with Swiftline for now, but set a deadline.\n\nThe saving is real. We pay £3.35 a parcel instead of £3.90, so 55p less on roughly 32,000 parcels a month, which I make about £17,600 a month.\n\nService has got worse. The late rate was about 3% in January and February and has been between 6% and 7.8% since Swiftline took over. Complaints tagged late delivery went from around 400 a month to around 800.\n\nCancellations have gone up from 4.1% to 5.6%. I do not think we can put all of that on the courier, because we also raised the price of the 250g bag in April. Late deliveries are probably part of it, since 38% of people in the exit survey mentioned them.\n\nSwiftline is getting better. The late rate fell from 7.8% in April to 6.0% in June, they now send a dedicated van, and a Leeds depot opens in August. They are aiming for 4% by September.\n\nNorthway's quotes are both more expensive than what we used to pay: £3.95 for a full return on a 12-month contract, or £4.05 for a split with at least 15,000 parcels a month.\n\nSo my recommendation is to stay with Swiftline until the end of September. If the late rate is not at 4% by then, we move to the split. This keeps the saving while giving them a fair chance to fix the problem.\n\nThe risk is that we keep losing subscribers in the meantime. I have not worked out how much those lost subscribers are worth, which would be the next thing to do.\n\nDaniel",
+  "events": [
+    {
+      "t": 30,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 310,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 520,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 640,
+      "type": "type",
+      "chars": 130
+    },
+    {
+      "t": 790,
+      "type": "type",
+      "chars": 195
+    },
+    {
+      "t": 900,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 1010,
+      "type": "type",
+      "chars": 260
+    },
+    {
+      "t": 1160,
+      "type": "type",
+      "chars": 162
+    },
+    {
+      "t": 1300,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 1380,
+      "type": "type",
+      "chars": 227
+    },
+    {
+      "t": 1520,
+      "type": "type",
+      "chars": 130
+    },
+    {
+      "t": 1690,
+      "type": "type",
+      "chars": 195
+    },
+    {
+      "t": 1810,
+      "type": "type",
+      "chars": 260
+    },
+    {
+      "t": 1930,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 900,
+      "q": "Is a late rate of 6% bad for a subscription delivery business?",
+      "a": "It depends on what customers were used to. Your own papers show about 3% under the previous courier, so 6% is double what subscribers experienced before, which they are likely to notice. I do not have a reliable outside benchmark to give you."
+    }
+  ]
+}

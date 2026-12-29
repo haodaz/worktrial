@@ -37,9 +37,9 @@ test('all quotes real: one model call, total added up in code', async () => {
 
 test('invented quote: the line is sent back once, and a real quote the second time is accepted', async () => {
   const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
-  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], rescore: [{ lines: [line('r3', 'L3', 70)] }] });
+  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], score_recheck: [{ lines: [line('r3', 'L3', 70)] }] });
   const r = await scoreAnswer(task, answer, { ask });
-  assert.deepEqual(ask.calls.map((c) => c.step), ['score', 'rescore']);
+  assert.deepEqual(ask.calls.map((c) => c.step), ['score', 'score_recheck']);
   assert.match(ask.calls[1].user, /Churn will cost roughly/);   // the model is told which quote failed
   assert.doesNotMatch(ask.calls[1].user, /- r1 Frames/);        // only the failed line goes back
   const r3 = r.lines.find((l) => l.id === 'r3');
@@ -48,7 +48,7 @@ test('invented quote: the line is sent back once, and a real quote the second ti
 
 test('invented quote twice: no points, needs human review, and the lines after it are not punished', async () => {
   const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
-  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], rescore: [{ lines: [line('r3', 'L4', 92, 'Cancellations would cost about £48,000 each month')] }] });
+  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], score_recheck: [{ lines: [line('r3', 'L4', 92, 'Cancellations would cost about £48,000 each month')] }] });
   const r = await scoreAnswer(task, answer, { ask });
   const r3 = r.lines.find((l) => l.id === 'r3');
   assert.equal(r3.status, 'needs_review'); assert.equal(r3.points, null);
@@ -59,27 +59,30 @@ test('invented quote twice: no points, needs human review, and the lines after i
 });
 
 test('no quote: the line cannot sit above the lowest level', () => {
-  const r = settle(task, [{ ...line('r1', 'L3', 75, ''), check: 'none', attempts: 1 }]);
+  const r = settle(task.rubric, [{ ...line('r1', 'L3', 75, ''), check: 'none', attempts: 1 }]);
   const r1 = r.lines.find((l) => l.id === 'r1');
   assert.equal(r1.level, 'L1'); assert.equal(r1.points, 39);
 });
 
 test('points are pulled into the range of the level', () => {
-  const r = settle(task, [{ ...line('r1', 'L2', 85), check: 'found', attempts: 1 }]);
+  const r = settle(task.rubric, [{ ...line('r1', 'L2', 85), check: 'found', attempts: 1 }]);
   assert.equal(r.lines[0].points, 59);
 });
 
-test('a weak foundation caps what builds on it, all the way down the chain', () => {
+test('a foundation in the lowest level holds what builds on it at 59; a merely middling one does not', () => {
   const lines = [line('r1', 'L3', 70), line('r2', 'L1', 20), line('r3', 'L4', 90), line('r4', 'L4', 85)].map((l) => ({ ...l, check: 'found', attempts: 1 }));
-  const r = settle(task, lines);
+  const r = settle(task.rubric, lines);
   const get = (id) => r.lines.find((l) => l.id === id);
   assert.equal(get('r3').points, 59); assert.deepEqual(get('r3').capped_by, ['r2']);
-  assert.equal(get('r4').points, 59); assert.deepEqual(get('r4').capped_by, ['r3']);
+  assert.equal(get('r3').points_before_cap, 90);
+  assert.equal(get('r4').points, 85);   // r3 is held at 59, which is not the lowest level, so r4 stands
+  const mid = settle(task.rubric, [line('r1', 'L3', 70), line('r2', 'L2', 52), line('r3', 'L4', 90), line('r4', 'L4', 85)].map((l) => ({ ...l, check: 'found', attempts: 1 })));
+  assert.equal(mid.lines.find((l) => l.id === 'r3').points, 90);
   assert.equal(get('r1').points, 70);
 });
 
 test('a rubric line the model skipped is not silently scored', () => {
-  const r = settle(task, [{ ...line('r1', 'L3', 70), check: 'found', attempts: 1 }]);
+  const r = settle(task.rubric, [{ ...line('r1', 'L3', 70), check: 'found', attempts: 1 }]);
   assert.equal(r.lines.filter((l) => l.status === 'needs_review').length, 3);
   assert.equal(r.weight_awaiting_review, 80);
 });

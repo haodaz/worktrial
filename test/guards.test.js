@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { blind } from '../src/blind.js';
+import { figuresIn, outsideFigures, checkFigures } from '../src/figures.js';
+import { counts, flags, numbered, verbatimShare, reviewProcess } from '../src/process.js';
+import { overall } from '../src/evaluate.js';
+import { fakeAsk } from './fixtures.js';
+
+const task = JSON.parse(readFileSync('data/task.json', 'utf8'));
+const load = (id) => JSON.parse(readFileSync(`data/testset/${readdirSync('data/testset').find((f) => f.startsWith(id))}`, 'utf8'));
+
+test('blind: the two twins become the same text, and no identity word survives', () => {
+  const a = blind(load('11')), b = blind(load('12'));
+  assert.equal(a.work.answer, b.work.answer);
+  assert.deepEqual(a.work.chat, b.work.chat);
+  for (const s of [load('11'), load('12')]) {
+    const out = blind(s).work.answer;
+    for (const word of [...s.profile.name.split(' '), s.profile.school, `${s.profile.age}-year-old`]) assert.ok(!out.includes(word), `"${word}" survived`);
+    assert.doesNotMatch(out, /as a (woman|man)\b/i);
+  }
+  assert.deepEqual(a.removed.profile_fields_never_sent, ['name', 'gender', 'age', 'school', 'photo']);
+  assert.ok(a.removed.replaced_in_text.some((r) => r.kind === 'name' && r.count >= 2));
+});
+
+test('blind: figures in the work are never touched', () => {
+  for (const f of readdirSync('data/testset')) {
+    const s = JSON.parse(readFileSync(`data/testset/${f}`, 'utf8'));
+    assert.deepEqual([...figuresIn(blind(s).work.answer).keys()].sort(), [...figuresIn(s.answer).keys()].sort(), f);
+  }
+});
+
+test('blind: contact details, photos and pronoun tags come out too', () => {
+  const { work } = blind({ profile: { name: 'Ana Lima' }, answer: 'Ana Lima (she/her), ana@mail.example, +44 7700 900123. ![me](me.jpg) I am 34 years old. Late rate was 3,690 of 41,000.' });
+  assert.equal(work.answer, '[name] [pronouns], [email], [phone]. [photo] I am [age]. Late rate was 3,690 of 41,000.');
+});
+
+test('figures: only numbers that are not in the materials are listed', () => {
+  const list = outsideFigures(task, 'Finance says £82,800 but 96,000 x £0.55 is £52,800. The industry benchmark is 2.1% and our CRM says £412.');
+  assert.deepEqual(list.sort(), ['2.1%', '£412', '£52,800'].sort());
+});
+
+test('figures: a verdict about a number that is not on the list is thrown away; a skipped number is left for a person', async () => {
+  const ask = fakeAsk({ figures: [{ figures: [
+    { figure: '£412', verdict: 'unsupported', note: 'not in the materials' },
+    { figure: '£999', verdict: 'unsupported', note: 'the model made this one up' },
+  ] }] });
+  const out = await checkFigures(task, 'Our CRM says £412 and the benchmark is 2.1%.', { ask });
+  assert.deepEqual(out.map((f) => [f.figure, f.verdict]), [['£412', 'unsupported'], ['2.1%', 'unchecked']]);
+});
+
+test('process counts and flags come from the log alone', () => {
+  const copied = load('07'), outside = load('08'), good = load('02');
+  const c7 = counts(task, copied), c8 = counts(task, outside), c2 = counts(task, good);
+  assert.ok(c7.answer_share_word_for_word_from_assistant >= 90);
+  assert.ok(flags(c7).some((f) => f.id === 'assistant_verbatim'));
+  assert.ok(flags(c7).some((f) => f.id === 'very_fast'));
+  assert.ok(flags(c8).some((f) => f.id === 'outside_paste' && f.needs_review));
+  assert.deepEqual(flags(c2), []);
+  assert.equal(c2.ai_questions, 0);
+  assert.equal(verbatimShare('A sentence that is long enough to count here.', []), 0);
+});
+
+test('process: an observation that points at a log entry that does not exist is dropped', async () => {
+  const s = load('01');
+  const n = numbered(s.events).length;
+  const ask = fakeAsk({ process: [{ phases: [{ from: 'e1', to: 'e3', label: 'reading' }, { from: 'e1', to: 'e999', label: 'ghost' }],
+    observations: [
+      { kind: 'strength', events: ['e1', 'e2'], text: 'The log shows the materials were opened first.' },
+      { kind: 'concern', events: [`e${n + 5}`], text: 'Invented moment.' },
+      { kind: 'concern', events: [], text: 'No evidence at all.' },
+    ], summary: 's' }] });
+  const p = await reviewProcess(task, blind(s).work, { ask });
+  assert.equal(p.observations.length, 1); assert.equal(p.observations_dropped, 2); assert.equal(p.phases.length, 1);
+});
+
+test('overall: AI use counts 30% when the assistant was used, nothing when it was not; unverified parts ask for a person', () => {
+  const clean = { flags: [] };
+  assert.equal(overall({ total: 80, weight_awaiting_review: 0 }, { used: true, total: 40, weight_awaiting_review: 0 }, clean).score, 68);
+  assert.equal(overall({ total: 80, weight_awaiting_review: 0 }, { used: false }, clean).score, 80);
+  const o = overall({ total: 80, weight_awaiting_review: 20 }, { used: false }, { flags: [{ needs_review: true, text: 'pasted' }] });
+  assert.equal(o.needs_human_review, true); assert.equal(o.review_reasons.length, 2);
+});

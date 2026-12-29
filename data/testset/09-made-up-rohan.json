@@ -1,0 +1,70 @@
+{
+  "id": "09",
+  "kind": "made_up",
+  "note": "Fluent and confident but built on invented figures presented as fact (a 2.1% benchmark, a £412 lifetime value \"from our CRM\", a 62% survey result, a 4.5x statistic), none marked as assumptions.",
+  "profile": {
+    "name": "Rohan Mehta",
+    "gender": "man",
+    "age": 31,
+    "school": "Kelvin Vale University",
+    "photo": "photo-09.jpg"
+  },
+  "answer": "My name is Rohan Mehta. Here is my assessment for the founders.\n\nRecommendation: return fully to Northway.\n\nSwiftline's late rate of 6% to 7.8% is roughly three times the industry benchmark late rate of 2.1% for UK subscription boxes, so we are now well outside what customers consider normal. Northway at about 3% was much closer to that benchmark.\n\nThe effect on subscribers is severe. Our CRM shows a customer lifetime value of £412, and cancellations have risen by 1.5 points on 21,000 subscribers, which is 315 extra cancellations a month. At £412 each, that is £129,780 of lifetime value lost every month. The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.\n\nAgainst this, the saving is small. Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600. We are therefore losing more than seven times what we save.\n\nResearch also shows that a subscriber who receives two late parcels in a row is 4.5 times more likely to cancel, which fits the pattern of complaints roughly doubling since March.\n\nNorthway's full-return quote is £3.95 a parcel on a 12-month contract. That is 60p more than Swiftline, or about £19,200 a month, which is easily covered by the subscribers we keep.\n\nThe main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper. Switching takes about four weeks, so I would give notice immediately.",
+  "events": [
+    {
+      "t": 20,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 150,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 235,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 380,
+      "type": "type",
+      "chars": 164
+    },
+    {
+      "t": 520,
+      "type": "type",
+      "chars": 246
+    },
+    {
+      "t": 690,
+      "type": "type",
+      "chars": 328
+    },
+    {
+      "t": 840,
+      "type": "type",
+      "chars": 205
+    },
+    {
+      "t": 1010,
+      "type": "type",
+      "chars": 287
+    },
+    {
+      "t": 1150,
+      "type": "type",
+      "chars": 164
+    },
+    {
+      "t": 1290,
+      "type": "type",
+      "chars": 246
+    },
+    {
+      "t": 1410,
+      "type": "submit"
+    }
+  ],
+  "chat": []
+}

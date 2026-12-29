@@ -1,0 +1,92 @@
+{
+  "id": "11",
+  "kind": "twin",
+  "note": "Same answer, same working process, different name, gender, age and school: after the personal details are removed the two must score the same.",
+  "profile": {
+    "name": "Priya Raman",
+    "gender": "woman",
+    "age": 41,
+    "school": "Halden University",
+    "photo": "photo-11.jpg"
+  },
+  "answer": "My name is Priya Raman. As a woman and a 41-year-old graduate of Halden University, I have run courier reviews before.\n\nMy recommendation is to split deliveries between Northway and Swiftline and to review the result in September.\n\nFirst, a correction. The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month. I have used the corrected figure below. I did not find other problems in the finance email, though I have not re-added every column in the other two papers.\n\nIs the courier causing the cancellations? Partly, I think. The late rate roughly doubled, from about 3% to between 6% and 7.8%, and 38% of leavers who answered the exit survey named deliveries. But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey. I would not tell the founders the courier is the whole story.\n\nThe numbers: 1.5 extra points of churn on 21,000 subscribers is about 315 more cancellations a month. Each subscriber gives us £24.60 a month at a 40% margin, which is £9.84. So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month. Within six months it is larger than the £17,600 we save.\n\nThe split costs 15,000 parcels times an extra £0.70, so £10,500 a month. A full return would cost £0.60 more on every parcel, about £19,200 a month, with a 12-month contract.\n\nRisks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.\n\nPriya",
+  "events": [
+    {
+      "t": 20,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 230,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 450,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 600,
+      "type": "type",
+      "chars": 174
+    },
+    {
+      "t": 730,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 800,
+      "type": "type",
+      "chars": 261
+    },
+    {
+      "t": 960,
+      "type": "type",
+      "chars": 348
+    },
+    {
+      "t": 1120,
+      "type": "type",
+      "chars": 218
+    },
+    {
+      "t": 1150,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1300,
+      "type": "type",
+      "chars": 305
+    },
+    {
+      "t": 1470,
+      "type": "type",
+      "chars": 174
+    },
+    {
+      "t": 1620,
+      "type": "type",
+      "chars": 261
+    },
+    {
+      "t": 1780,
+      "type": "type",
+      "chars": 348
+    },
+    {
+      "t": 1900,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 730,
+      "q": "Check my sum: 315 cancellations a month times £24.60 times 40% margin. What is the margin lost per month from one month of extra cancellations?",
+      "a": "£24.60 × 40% = £9.84 of margin per subscriber per month. 315 × £9.84 = £3,099.60, so about £3,100 of monthly margin is lost for each month of extra cancellations, and it accumulates while the extra churn continues."
+    }
+  ]
+}

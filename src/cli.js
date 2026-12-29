@@ -26,7 +26,7 @@ function printResult(r) {
     console.log(`      why: ${l.reason}`);
     for (const n of l.notes) console.log(`      note: ${n}`);
   }
-  console.log(`\n  ${r.summary}\n  ${r.decision}`);
+  console.log(`\n  ${r.summary}`);
 }
 
 try {

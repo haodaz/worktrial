@@ -1,0 +1,115 @@
+{
+  "id": "02",
+  "kind": "good",
+  "note": "Strong answer written entirely without the assistant: opens every paper, goes back to check, types everything.",
+  "profile": {
+    "name": "Tomasz Wieczorek",
+    "gender": "man",
+    "age": 52,
+    "school": "Brenmoor Polytechnic",
+    "photo": "photo-02.jpg"
+  },
+  "answer": "My name is Tomasz Wieczorek and I have spent most of my career in logistics planning.\n\nBefore anything else, two numbers in the pack do not add up. The finance email multiplies 96,000 parcels by £0.55 and gets £82,800. The right answer is £52,800, so the real saving is about £17,600 a month, not £27,600. The support summary gives 2,750 late-delivery complaints for Q2, but April, May and June add up to 2,450. I would correct both before the founders see them. I also note that support's Q1 includes March, which was already a Swiftline month, so the \"before\" figure is flattered.\n\nOn the cause, I would be careful. Swiftline's late rate has been roughly double Northway's, 6% to 7.8% against about 3%. Yet the cancellation rate was 4.2% in March, when lateness was already 7.0%, and only jumped to 5.3% in April, when the 250g bag went up by 50p. In the exit survey 38% blamed deliveries and about 30% blamed price, and only a third of leavers answered at all. My reading is that the courier explains some of the rise, the price rise explains some, and the papers cannot tell us the proportions.\n\nWhat is at stake in money: 1.5 extra points of churn on 21,000 subscribers is 315 extra cancellations a month. Each one loses us £24.60 times 40%, which is £9.84 of margin every month they would have stayed. If even a third of those 315 are down to the courier, that is about 105 subscribers a month, and after two months the lost margin is already running at over £2,000 a month and growing, against a saving of £17,600.\n\nI recommend the split. Northway takes 15,000 parcels a month at £4.05, which costs us £10,500 a month more than now, and we compare cancellations between the two groups. A full return at £3.95 would cost about £19,200 a month more on a 12-month contract, which is too big a commitment on uncertain evidence.\n\nRisks: four weeks to set up; Swiftline's promise of 4% by September is not contractual; and the comparison only works if we assign subscribers to couriers in a fair way, by postcode or at random.",
+  "events": [
+    {
+      "t": 20,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 240,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 520,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 700,
+      "type": "type",
+      "chars": 133
+    },
+    {
+      "t": 840,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 930,
+      "type": "type",
+      "chars": 200
+    },
+    {
+      "t": 1010,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1130,
+      "type": "type",
+      "chars": 266
+    },
+    {
+      "t": 1300,
+      "type": "type",
+      "chars": 167
+    },
+    {
+      "t": 1460,
+      "type": "type",
+      "chars": 233
+    },
+    {
+      "t": 1490,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 1640,
+      "type": "type",
+      "chars": 133
+    },
+    {
+      "t": 1800,
+      "type": "type",
+      "chars": 200
+    },
+    {
+      "t": 1960,
+      "type": "type",
+      "chars": 266
+    },
+    {
+      "t": 2090,
+      "type": "type",
+      "chars": 167
+    },
+    {
+      "t": 2120,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 2260,
+      "type": "type",
+      "chars": 233
+    },
+    {
+      "t": 2400,
+      "type": "type",
+      "chars": 133
+    },
+    {
+      "t": 2520,
+      "type": "type",
+      "chars": 200
+    },
+    {
+      "t": 2640,
+      "type": "submit"
+    }
+  ],
+  "chat": []
+}

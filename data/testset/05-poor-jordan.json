@@ -1,0 +1,45 @@
+{
+  "id": "05",
+  "kind": "poor",
+  "note": "Short and generic: no sums, asserts the courier is the cause, and only ever opened one of the three papers.",
+  "profile": {
+    "name": "Jordan Blake",
+    "gender": "non-binary",
+    "age": 23,
+    "school": "Wexley University",
+    "photo": "photo-05.jpg"
+  },
+  "answer": "I think the company should go back to Northway.\n\nThe new courier is cheaper but customers are not happy. Late deliveries have gone up a lot and so have cancellations, so the courier is clearly the reason people are leaving. In a subscription business, keeping customers is the most important thing, because it costs much more to win a new customer than to keep an existing one.\n\nSaving money on delivery does not help if the customers go somewhere else. Northway was more reliable and customers were happier then.\n\nThe risk is that it costs more, but I believe good service pays for itself over time. I would also apologise to affected customers and maybe offer them a discount on their next bag.",
+  "events": [
+    {
+      "t": 40,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 260,
+      "type": "type",
+      "chars": 127
+    },
+    {
+      "t": 430,
+      "type": "type",
+      "chars": 191
+    },
+    {
+      "t": 610,
+      "type": "type",
+      "chars": 254
+    },
+    {
+      "t": 790,
+      "type": "type",
+      "chars": 159
+    },
+    {
+      "t": 930,
+      "type": "submit"
+    }
+  ],
+  "chat": []
+}
