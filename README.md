@@ -2,7 +2,7 @@
 
 **A hiring agent that skips the CV. The candidate does one real piece of work; the agent scores it line by line, and code checks every piece of evidence the agent gives.**
 
-Built for Future AGI Hacks, track 3: Hiring and people.
+Built for Future AGI Hacks. Problem statement 03: Hiring and people.
 
 ## The problem
 
