@@ -116,16 +116,16 @@ Last run: all 16 checks passed, and every quote behind a score was found word fo
 
 ### A check on real answers (de-identified, not in this repository)
 
-Everything in `data/` is fictional. Separately, we ran the same scorer on a small set of **de-identified real samples**: eight written answers by students to two practice tasks, in Chinese. Names, contact details and company names were removed before any text reached a model, the run was local, and none of that material is in this repository or in the demo. Only these totals are reported:
+Everything in `data/` is fictional. Separately, we ran the same scorer on **de-identified real samples**: 35 written answers to six real work tasks, in Chinese (8 practice answers by students, then 27 answers to front-line tasks set by employers). Names, contact details and company names were removed before any text reached a model, the runs were local, and none of that material is in this repository or in the demo. Only these totals are reported:
 
 | | Result |
 |---|---|
-| Quotes given as evidence, found word for word in the answer | 62 of 62 |
-| Answers that carried a name or contact detail in the text, removed by the blind step | 4 of 8 |
-| Scoring lines sent to human review | 0 |
-| One real problem it exposed | answers with no activity log were flagged "0 papers opened"; fixed, they now get no process review |
+| Quotes given as evidence, found word for word in the answer | 212 of 213 |
+| The one that was not | a 13-character Chinese quote rejected as "too short" by a minimum set for English; the line went to human review as designed, and the minimum is now lower for Chinese, Japanese and Korean |
+| Front-line tasks that arrived with a scoring guide | 0 of 4, so the agent wrote one for each (`writeRubric`) |
+| Real problems the data exposed, all fixed | answers with no activity log flagged "0 papers opened"; source links and chart file names in answers replaced as if they were identity; an "over 600 words" flag raised on tasks with no word limit |
 
-What this shows: the quote check and the blind step hold on text the system had never seen, in another language. What it does not show: that the scores are *right*. There are no human scores for these answers to compare against, and eight answers is a small sample.
+What this shows: the quote check holds on text the system had never seen, in another language, and real data finds defects that fictional data does not. What it does not show: that the scores are *right*. There are no human scores for these answers. Against the earlier platform's own score for the 27 front-line answers (which measures something else, fluency with AI), the two orders agreed in only 24 of 43 pairs, and our scorer placed 72% of lines in its top two levels. Whether that is fair or lenient is exactly what human-scored answers would settle, and we do not have them yet.
 
 ### Identity-swap test
 
