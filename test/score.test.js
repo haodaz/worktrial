@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { scoreAnswer, checkQuote, settle } from '../src/score.js';
+import { task, answer, fakeAsk } from './fixtures.js';
+
+const Q = {
+  r1: 'The founders need to choose between staying with the new courier',
+  r2: '3,690 late out of 41,000 parcels is 9%, not the 6% printed under the table',
+  r3: 'The saving of about £16,400 a month is smaller than what we lose',
+  r4: 'I recommend splitting deliveries for one quarter',
+};
+const line = (id, level, points, quote = Q[id]) => ({ id, level, points, quote, reason: 'because' });
+const honest = () => [line('r1', 'L3', 70), line('r2', 'L4', 90), line('r3', 'L3', 75), line('r4', 'L3', 65)];
+
+test('checkQuote: exact text is found; case, curly quotes, Markdown and spacing are forgiven', () => {
+  assert.equal(checkQuote(Q.r2, answer), 'found');
+  assert.equal(checkQuote('  **3,690 late**   out of 41,000 PARCELS is 9%', answer), 'found');
+  assert.equal(checkQuote('', answer), 'none');
+  assert.equal(checkQuote('is 9%', answer), 'too_short');
+});
+
+test('checkQuote: a reworded quote or a changed number is missing', () => {
+  assert.equal(checkQuote('3,690 late out of 41,000 parcels is 8%, not the 6% printed', answer), 'missing');
+  assert.equal(checkQuote('I worked out that the late rate in May was really nine percent', answer), 'missing');
+  // text from the materials is not evidence about the candidate
+  assert.equal(checkQuote('The new courier saves £0.40 per parcel', answer), 'missing');
+});
+
+test('all quotes real: one model call, total added up in code', async () => {
+  const ask = fakeAsk({ score: [{ lines: honest(), summary: 's' }] });
+  const r = await scoreAnswer(task, answer, { ask });
+  assert.equal(ask.calls.length, 1);
+  assert.deepEqual(r.quotes, { given: 4, found: 4 });
+  assert.equal(r.total, Math.round(70 * 0.2 + 90 * 0.3 + 75 * 0.3 + 65 * 0.2));
+  assert.equal(r.weight_awaiting_review, 0);
+});
+
+test('invented quote: the line is sent back once, and a real quote the second time is accepted', async () => {
+  const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
+  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], rescore: [{ lines: [line('r3', 'L3', 70)] }] });
+  const r = await scoreAnswer(task, answer, { ask });
+  assert.deepEqual(ask.calls.map((c) => c.step), ['score', 'rescore']);
+  assert.match(ask.calls[1].user, /Churn will cost roughly/);   // the model is told which quote failed
+  assert.doesNotMatch(ask.calls[1].user, /- r1 Frames/);        // only the failed line goes back
+  const r3 = r.lines.find((l) => l.id === 'r3');
+  assert.equal(r3.status, 'scored'); assert.equal(r3.points, 70); assert.equal(r3.attempts, 2);
+});
+
+test('invented quote twice: no points, needs human review, and the lines after it are not punished', async () => {
+  const first = honest(); first[2] = line('r3', 'L4', 95, 'Churn will cost roughly £48,000 a month, far above the saving');
+  const ask = fakeAsk({ score: [{ lines: first, summary: 's' }], rescore: [{ lines: [line('r3', 'L4', 92, 'Cancellations would cost about £48,000 each month')] }] });
+  const r = await scoreAnswer(task, answer, { ask });
+  const r3 = r.lines.find((l) => l.id === 'r3');
+  assert.equal(r3.status, 'needs_review'); assert.equal(r3.points, null);
+  assert.equal(r.weight_awaiting_review, 30);
+  assert.equal(r.total, Math.round(70 * 0.2 + 90 * 0.3 + 65 * 0.2));
+  assert.equal(r.lines.find((l) => l.id === 'r4').points, 65);   // r4 builds on r3, but r3 is unknown, not weak
+  assert.deepEqual(r.quotes, { given: 4, found: 3 });
+});
+
+test('no quote: the line cannot sit above the lowest level', () => {
+  const r = settle(task, [{ ...line('r1', 'L3', 75, ''), check: 'none', attempts: 1 }]);
+  const r1 = r.lines.find((l) => l.id === 'r1');
+  assert.equal(r1.level, 'L1'); assert.equal(r1.points, 39);
+});
+
+test('points are pulled into the range of the level', () => {
+  const r = settle(task, [{ ...line('r1', 'L2', 85), check: 'found', attempts: 1 }]);
+  assert.equal(r.lines[0].points, 59);
+});
+
+test('a weak foundation caps what builds on it, all the way down the chain', () => {
+  const lines = [line('r1', 'L3', 70), line('r2', 'L1', 20), line('r3', 'L4', 90), line('r4', 'L4', 85)].map((l) => ({ ...l, check: 'found', attempts: 1 }));
+  const r = settle(task, lines);
+  const get = (id) => r.lines.find((l) => l.id === id);
+  assert.equal(get('r3').points, 59); assert.deepEqual(get('r3').capped_by, ['r2']);
+  assert.equal(get('r4').points, 59); assert.deepEqual(get('r4').capped_by, ['r3']);
+  assert.equal(get('r1').points, 70);
+});
+
+test('a rubric line the model skipped is not silently scored', () => {
+  const r = settle(task, [{ ...line('r1', 'L3', 70), check: 'found', attempts: 1 }]);
+  assert.equal(r.lines.filter((l) => l.status === 'needs_review').length, 3);
+  assert.equal(r.weight_awaiting_review, 80);
+});

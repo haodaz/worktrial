@@ -1,0 +1,99 @@
+// Step 1. Company brief + role -> one work task: what to do, the papers the candidate gets,
+// at least one wrong number planted in those papers, and the scoring guide.
+// The model writes; the code below checks what it wrote and refuses a task that breaks the rules.
+import { z } from 'zod';
+import { ask as realAsk } from './llm.js';
+import { span } from './trace.js';
+import { contains } from './text.js';
+
+const TaskSchema = z.object({
+  title: z.string(),
+  brief: z.string(),
+  deliverable: z.string(),
+  materials: z.array(z.object({ id: z.string(), title: z.string(), content: z.string() })),
+  planted_errors: z.array(z.object({
+    material_id: z.string(),
+    wrong_text: z.string(),
+    right_text: z.string(),
+    how_to_spot: z.string(),
+  })),
+  rubric: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    good_looks_like: z.string(),
+    weight: z.number(),
+    depends_on: z.array(z.string()),
+    rewards_spotting_error: z.boolean(),
+  })),
+});
+
+const SYSTEM = `You design short work-sample tasks for hiring. A candidate does one real piece of the job in about 45 minutes, in writing, and is judged on that work alone.
+Use only facts from the company brief. Any figure you have to invent must be plausible for a company of that size.
+Write in plain English. Do not address the candidate by any personal detail.`;
+
+const instructions = (brief, role) => `## Company brief
+${brief}
+
+## Role
+${role}
+
+## What to produce
+- title: 4 to 9 words.
+- brief: 120 to 220 words, written as the manager handing over the work: the situation, what to do, who will read it.
+- deliverable: one sentence saying what the candidate hands in (a written answer of 300 to 600 words).
+- materials: 2 or 3 papers the candidate would really be given (a table, an email, a short report). Ids m1, m2, m3. Each 100 to 300 words. Tables as Markdown tables.
+- planted_errors: plant exactly one or two wrong numbers in the materials, the kind a careful person catches by checking one paper against another or by redoing a sum. For each: material_id, wrong_text (copied character for character from that material, 3 to 12 words including the wrong number), right_text (what it should say), how_to_spot (one sentence). The materials themselves must not point out the error.
+- rubric: 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), rewards_spotting_error (true for the line that rewards catching a planted error; at least one line must be true).
+  Order the lines so that foundations come first: understands the problem, checks the data, analyses, recommends.`;
+
+// Rules a task must pass before anyone sees it. Returns a list of problems; empty means fine.
+export function checkTask(t) {
+  const problems = [];
+  const mats = new Map((t.materials || []).map((m) => [m.id, m]));
+  if (mats.size < 2) problems.push('There must be at least 2 materials.');
+  if (!t.planted_errors?.length) problems.push('There must be at least one planted wrong number.');
+  for (const e of t.planted_errors || []) {
+    const m = mats.get(e.material_id);
+    if (!m) { problems.push(`Planted error points at "${e.material_id}", which is not a material.`); continue; }
+    if (!/\d/.test(e.wrong_text)) problems.push(`Planted error "${e.wrong_text}" contains no number.`);
+    if (!contains(m.content, e.wrong_text)) problems.push(`Planted error "${e.wrong_text}" does not appear word for word in ${m.id}.`);
+    if (contains(m.content, e.right_text)) problems.push(`The corrected text "${e.right_text}" already appears in ${m.id}, so nothing is wrong there.`);
+  }
+  const ids = new Set((t.rubric || []).map((r) => r.id));
+  if (ids.size < 4 || ids.size > 6) problems.push('The rubric must have 4 to 6 lines with different ids.');
+  if (!(t.rubric || []).some((r) => r.rewards_spotting_error)) problems.push('No rubric line rewards spotting the planted error.');
+  for (const r of t.rubric || []) {
+    if (!(r.weight > 0)) problems.push(`Rubric line ${r.id} has no weight.`);
+    for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Rubric line ${r.id} depends on "${d}", which is not another line.`);
+  }
+  return problems;
+}
+
+// Weights always add up to exactly 100, whatever the model wrote.
+export function fixWeights(rubric) {
+  const sum = rubric.reduce((a, r) => a + r.weight, 0) || 1;
+  const out = rubric.map((r) => ({ ...r, weight: Math.round((r.weight / sum) * 100) }));
+  const drift = 100 - out.reduce((a, r) => a + r.weight, 0);
+  if (out.length) out[0].weight += drift;
+  return out;
+}
+
+export async function makeTask({ brief, role }, { ask = realAsk } = {}) {
+  return span('task', { kind: 'step', role }, async (rec) => {
+    let user = instructions(brief, role);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const draft = await ask({ step: attempt === 1 ? 'task' : 'task_retry', system: SYSTEM, user, schema: TaskSchema });
+      const problems = checkTask(draft);
+      rec.attempts = attempt;
+      rec.problems = problems;
+      if (!problems.length) return { ...draft, role, rubric: fixWeights(draft.rubric) };
+      user = `${instructions(brief, role)}\n\n## Your previous draft was rejected by an automatic check\n${problems.map((p) => `- ${p}`).join('\n')}\nWrite the whole task again and fix these.`;
+    }
+    throw new Error(`The task failed its checks twice: ${rec.problems.join(' ')}`);
+  });
+}
+
+// What the candidate is allowed to see: no scoring guide, no list of planted errors.
+export function candidateView(t) {
+  return { title: t.title, brief: t.brief, deliverable: t.deliverable, materials: t.materials };
+}
