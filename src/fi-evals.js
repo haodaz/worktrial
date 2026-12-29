@@ -8,7 +8,7 @@
 //   - groundedness       is each scoring reason supported by the answer it is about?
 //   - context_adherence  does each process observation stay within what the activity log shows?
 // Results go to data/evals/<label>.json so two runs can be compared.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 try { process.loadEnvFile('.env'); } catch { /* handled below */ }
 const { hasKeys, getEvaluator, EVAL_MODEL } = await import('./futureagi.js');
@@ -37,9 +37,17 @@ for (const f of files) {
   for (const [i, o] of r.process.observations.entries()) rows.push({ eval: 'context_adherence', submission: s.id, kind: s.kind, ref: `obs${i + 1}`, output: o.text, context: log });
 }
 
+// The service has an hourly limit. Rows already judged under this label are kept, so a second run
+// only asks for the ones that did not complete (as long as the report they judge has not changed).
+const done0 = new Map();
+if (existsSync(`data/evals/${label}.json`)) {
+  for (const r of JSON.parse(readFileSync(`data/evals/${label}.json`, 'utf8')).rows) if (r.result !== 'incomplete' && r.result !== 'error') done0.set(`${r.submission}|${r.ref}|${r.output}`, r);
+}
 const ev = await getEvaluator();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function run(row) {
+  const kept = done0.get(`${row.submission}|${row.ref}|${row.output}`);
+  if (kept) return { ...row, result: kept.result, eval_id: kept.eval_id };
   const inputs = row.eval === 'groundedness' ? { input: [row.input], output: [row.output], context: [row.context] } : { output: [row.output], context: [row.context] };
   let last = '';
   for (let attempt = 1; attempt <= 5; attempt++) {
@@ -54,7 +62,7 @@ async function run(row) {
   return { ...row, result: 'incomplete', error: last };
 }
 const out = new Array(rows.length); let next = 0, done = 0;
-console.log(`Running ${rows.length} Future AGI evals (${EVAL_MODEL}) on ${files.length} reports...`);
+console.log(`Running ${rows.length} Future AGI evals (${EVAL_MODEL}) on ${files.length} reports${done0.size ? `; ${done0.size} already judged in an earlier run` : ''}...`);
 await Promise.all(Array.from({ length: 3 }, async () => { while (next < rows.length) { const i = next++; out[i] = await run(rows[i]); if (++done % 20 === 0) console.log(`  ${done}/${rows.length}`); } }));
 
 const g = out.filter((r) => r.eval === 'groundedness'), c = out.filter((r) => r.eval === 'context_adherence');
