@@ -100,7 +100,7 @@ The task's own page lists every verdict with the evaluator's reason:
 
 ![The evaluation task in Future AGI: verdicts and reasons for each judged model call](docs/img/eval-task-results.jpg)
 
-Read this with its limits. The first run of the task had no filter, so it also sampled 56 wrapper spans that have no model input or output of their own; the evaluator reported those as errors, not verdicts. The task now runs on model calls only, and the second run added no errors. Of the 79 calls judged so far, the 50 we read all passed. That is a looser test than `npm run evals`: it judges a whole model call against its whole prompt, while `npm run evals` judges each scoring reason on its own and still fails three of 65.
+Read this with its limits. The task runs on model calls only (span kind `llm`); its last run judged 79 calls with no errors. Of the 50 the page lists, 49 passed and one failed. The failure is real and expected: it is the call that writes a new task from a company brief, and the evaluator objects that the customer names, competitor names and a valuation in the materials "cannot be traced to" the brief. They cannot: that step is asked to invent plausible fictional papers, and its own checks are different ones (the planted error must be in the papers, every cited standard must be in the library). This is also a looser test than `npm run evals`: it judges a whole model call against its whole prompt, while `npm run evals` judges each scoring reason on its own and still fails three of 65.
 
 Without Future AGI keys the app still runs; traces are written to `runs/trace.jsonl` and the guardrail falls back to the pattern check.
 
