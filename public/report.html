@@ -31,6 +31,7 @@ const id = new URLSearchParams(location.search).get('id');
 const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 const LABEL = { open_material: 'opened a paper', type: 'typed', paste: 'pasted', ai_ask: 'asked the AI', ai_insert: 'inserted an AI reply', submit: 'handed in' };
 
+let basisOf = {};
 function lines(part, baseline) {
   return part.lines.map((l) => {
     const b = baseline?.lines.find((x) => x.id === l.id)?.points;
@@ -40,6 +41,7 @@ function lines(part, baseline) {
       ${l.status === 'scored' ? `<div class="bar"><i class="${tone(l.points)}" style="width:${l.points}%"></i>${b != null ? `<b style="left:${b}%" title="AI baseline: ${b}"></b>` : ''}</div>` : ''}
       ${l.quote ? `<div class="quote ${l.quote_check === 'found' ? '' : 'bad'}">“${esc(l.quote)}” ${l.quote_check === 'found' ? `<span class="chip ok">✓ found in ${part === window.__ai ? 'their words' : 'the answer'}${l.attempts > 1 ? ' on the second try' : ''}</span>` : '<span class="chip bad">not found</span>'}</div>` : '<div class="small muted" style="margin-top:6px">No line in the work supports this.</div>'}
       <div class="small" style="margin-top:4px">${esc(l.reason)}</div>
+      ${basisOf[l.id] ? `<div class="small muted" style="margin-top:4px">Standard behind this line: <a href="${esc(basisOf[l.id].url)}" target="_blank" rel="noopener">${esc(basisOf[l.id].code)} ${esc(basisOf[l.id].clause)}</a> · ${esc(basisOf[l.id].point)}</div>` : ''}
       ${l.notes.map((n) => `<div class="note">${esc(n)}</div>`).join('')}
     </div>`;
   }).join('');
@@ -60,11 +62,12 @@ function timeline(p) {
 function render(s) {
   const r = s.report, c = r.process.counts, o = r.overall, at = new Map(r.process.timeline.map((e) => [e.eid, e]));
   window.__ai = r.ai_use;
+  basisOf = Object.fromEntries((s.task.rubric || []).filter((x) => x.basis).map((x) => [x.id, x.basis]));
   const unsupported = r.figures.filter((f) => f.verdict === 'unsupported');
   const swaps = r.removed.replaced_in_text;
   const pct = (n) => `${Math.round((n / Math.max(1, c.answer_chars)) * 100)}%`;
   $('#root').innerHTML = `
-  <div class="row spread" style="margin-bottom:14px"><a href="/" class="small">← All submissions</a>${s.kind ? `<span class="chip">test case · ${esc(KIND[s.kind] || s.kind)}</span>` : ''}</div>
+  <div class="row spread" style="margin-bottom:14px"><span><a href="/" class="small">← All submissions</a> · <a href="/rules" class="small">Rules behind the safeguards</a></span>${s.kind ? `<span class="chip">test case · ${esc(KIND[s.kind] || s.kind)}</span>` : ''}</div>
   <div class="eyebrow">Report for the recruiter</div>
   <h1>${esc(s.profile?.name || 'Candidate')}</h1>
   <p class="muted">${esc(s.task.title)}${s.note ? ` · <i>${esc(s.note)}</i>` : ''}</p>

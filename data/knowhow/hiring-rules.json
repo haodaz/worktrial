@@ -1,0 +1,999 @@
+{
+  "pack": "hiring-rules",
+  "title": "Rules and professional standards for hiring assessments: US, EU, UK",
+  "compiled_on": "2026-12-29",
+  "how_to_read": "Each entry was checked against the official page in official_url on the date in verified_on, and carries a short quote from that page. Laws change: read status and status_note, and re-check the source before relying on a clause. This is reference material for designing an assessment, not legal advice, and citing an entry does not make a process compliant.",
+  "entries": [
+    {
+      "id": "US-TITLE-VII",
+      "code": "42 U.S.C. § 2000e-2",
+      "title": "Title VII of the Civil Rights Act of 1964: unlawful employment practices",
+      "jurisdiction": "US federal",
+      "kind": "statute",
+      "issuer": "U.S. Congress; enforced by the EEOC",
+      "status": "in force",
+      "status_note": "Statute text read on law.cornell.edu (fallback source). Employer-size threshold sits in the definitions section (§ 2000e), which was not opened. The EEOC's December 2026 rule rescinding the Uniform Guidelines states it does not remove disparate-impact liability under this statute.",
+      "scope": "Covered employers, employment agencies and unions; bars discrimination in hiring and other employment decisions because of race, color, religion, sex or national origin.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 2000e-2(a)(1)",
+          "point": "Do not refuse to hire or otherwise discriminate against a person because of race, color, religion, sex or national origin."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 2000e-2(h)",
+          "point": "A professionally developed ability test may be used and acted on only if it is not designed, intended or used to discriminate."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 2000e-2(k)(1)(A)",
+          "point": "A practice that causes disparate impact on a protected basis must be shown job related and consistent with business necessity; a refused less-discriminatory alternative also establishes a violation."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 2000e-2(l)",
+          "point": "Do not adjust scores, use different cutoff scores or otherwise alter employment-related test results on the basis of race, color, religion, sex or national origin."
+        }
+      ],
+      "relevance_to_assessment": "Every rubric line should measure something the job needs, group outcomes should be monitored, and scores must never be adjusted or cut off differently by protected group.",
+      "official_url": "https://www.law.cornell.edu/uscode/text/42/2000e-2",
+      "verified_quote": "to fail or refuse to hire or to discharge any individual, or otherwise to discriminate against any individual",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-ADEA",
+      "code": "29 U.S.C. § 623",
+      "title": "Age Discrimination in Employment Act of 1967: prohibition of age discrimination",
+      "jurisdiction": "US federal",
+      "kind": "statute",
+      "issuer": "U.S. Congress; enforced by the EEOC",
+      "status": "in force",
+      "status_note": "Statute text read on law.cornell.edu (fallback source). The age-40 limit is in 29 U.S.C. § 631(a), read at https://www.law.cornell.edu/uscode/text/29/631. Employer-size threshold (definitions section) was not opened.",
+      "scope": "Covered employers, employment agencies and unions; protects individuals who are at least 40 years of age.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 623(a)(1)",
+          "point": "Do not refuse to hire or otherwise discriminate against a person because of the person's age."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 623(e)",
+          "point": "Do not publish job notices or advertisements indicating a preference, limitation or specification based on age."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 623(f)(1)",
+          "point": "Differentiation is allowed where age is a bona fide occupational qualification or the differentiation is based on reasonable factors other than age."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 631(a)",
+          "point": "The Act's prohibitions are limited to individuals who are at least 40 years of age."
+        }
+      ],
+      "relevance_to_assessment": "Do not collect or score on age or age proxies (graduation year, years since school); remove them before scoring and keep task wording age-neutral.",
+      "official_url": "https://www.law.cornell.edu/uscode/text/29/623",
+      "verified_quote": "to fail or refuse to hire or to discharge any individual or otherwise discriminate against any individual",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-ADA-TITLE-I",
+      "code": "42 U.S.C. § 12112",
+      "title": "Americans with Disabilities Act, Title I: discrimination in employment, tests and medical inquiries",
+      "jurisdiction": "US federal",
+      "kind": "statute",
+      "issuer": "U.S. Congress; enforced by the EEOC",
+      "status": "in force",
+      "status_note": "Statute text read on law.cornell.edu (fallback source). The definition of 'covered entity' and its size threshold (§ 12111) was not opened.",
+      "scope": "Covered entities (employers, employment agencies, unions); protects qualified individuals with disabilities in application procedures, hiring and other terms of employment.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "§ 12112(b)(5)(A)",
+          "point": "Make reasonable accommodations to known physical or mental limitations of an otherwise qualified applicant unless that would impose an undue hardship."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 12112(b)(6)",
+          "point": "Tests or selection criteria that screen out or tend to screen out people with disabilities must be job-related for the position and consistent with business necessity."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 12112(b)(7)",
+          "point": "Select and administer tests so results reflect the skill being measured rather than an impaired sensory, manual or speaking skill."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 12112(d)(2)(A)",
+          "point": "Before a job offer, do not conduct a medical examination or ask an applicant whether they have a disability or about its nature or severity."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 12112(d)(2)(B)",
+          "point": "Pre-employment inquiries into an applicant's ability to perform job-related functions are permitted."
+        }
+      ],
+      "relevance_to_assessment": "Offer an accommodation route (extra time, alternative format) for the work sample, score only job-related skills, and never ask health or disability questions in the task or intake form.",
+      "official_url": "https://www.law.cornell.edu/uscode/text/42/12112",
+      "verified_quote": "using qualification standards, employment tests or other selection criteria that screen out or tend to screen out",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-ADA-TEST-ADMIN",
+      "code": "29 C.F.R. § 1630.11",
+      "title": "EEOC regulations implementing ADA Title I: administration of tests",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "U.S. Equal Employment Opportunity Commission",
+      "status": "in force",
+      "status_note": "Read from the eCFR versioner API (text as of 2026-12-01; Title 29 current to 2026-12-23).",
+      "scope": "Covered entities under ADA Title I that give employment tests to applicants or employees.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "§ 1630.11",
+          "point": "Select and administer employment tests in the most effective manner so results reflect the skill the test claims to measure, not an applicant's impaired sensory, manual or speaking skills."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 1630.11",
+          "point": "The rule does not apply where the sensory, manual or speaking skill is itself the factor the test purports to measure."
+        }
+      ],
+      "relevance_to_assessment": "The work sample's format (typing speed, reading load, time limit) should not become a hidden test of abilities the role does not need.",
+      "official_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-29.xml?part=1630&section=1630.11",
+      "verified_quote": "the test results accurately reflect the skills, aptitude, or whatever other factor of the applicant or employee that the test purports to measure",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-GINA-TITLE-II",
+      "code": "42 U.S.C. § 2000ff-1",
+      "title": "Genetic Information Nondiscrimination Act of 2008, Title II: employer practices",
+      "jurisdiction": "US federal",
+      "kind": "statute",
+      "issuer": "U.S. Congress; enforced by the EEOC",
+      "status": "in force",
+      "status_note": "Statute text read on law.cornell.edu (fallback source). Section text refers to 'employees'; whether the Act's definitions extend this to applicants was not opened.",
+      "scope": "Covered employers; bars use and acquisition of genetic information (which includes family medical history under the Act's definitions, not opened here) in employment.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 2000ff-1(a)(1)",
+          "point": "Do not refuse to hire or otherwise discriminate because of genetic information."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 2000ff-1(a)(2)",
+          "point": "Do not limit, segregate or classify people in a way that deprives them of employment opportunities because of genetic information."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 2000ff-1(b)",
+          "point": "Do not request, require or purchase genetic information about a person or their family members, subject to listed exceptions."
+        }
+      ],
+      "relevance_to_assessment": "Intake forms and tasks must not ask for or record genetic or family medical information; strip it if a candidate volunteers it.",
+      "official_url": "https://www.law.cornell.edu/uscode/text/42/2000ff-1",
+      "verified_quote": "It shall be an unlawful employment practice for an employer to request, require, or purchase genetic information",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-UGESP",
+      "code": "29 C.F.R. Part 1607",
+      "title": "Uniform Guidelines on Employee Selection Procedures (1978)",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "EEOC (jointly adopted in 1978 with other federal agencies)",
+      "status": "in force",
+      "status_note": "MAJOR CHANGE PENDING: on 8 Dec 2026 the EEOC voted 2-1 to approve a final rule rescinding the selection standards in Part 1607 (four-fifths rule, validation requirements), keeping the recordkeeping provisions and some definitions; it becomes effective 30 days after Federal Register publication (EEOC press release, https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures). Federal Register publication was not found on 2026-12-29 and the text below was still in the eCFR (current to 2026-12-23). The EEOC states the rule does not eliminate Title VII disparate-impact liability. Re-check before relying on any clause here.",
+      "scope": "Employers and other users of any selection procedure (tests, work samples, interviews, application forms) used as a basis for an employment decision; guidelines, written in 'should' language.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "§ 1607.4(D)",
+          "point": "A group's selection rate below four-fifths (80%) of the highest group's rate is generally regarded by federal enforcement agencies as evidence of adverse impact."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 1607.3(A)",
+          "point": "A selection procedure with adverse impact on a race, sex or ethnic group is treated as discriminatory unless validated under the guidelines."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 1607.5(A)",
+          "point": "Validity may be shown by criterion-related, content or construct validity studies."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 1607.14(C)(4)",
+          "point": "The closer a procedure's content and context are to work samples or work behaviors, the stronger the basis for showing content validity."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 1607.15(A)",
+          "point": "Maintain, for each job, information on the adverse impact of the selection process and, where there is adverse impact, evidence of validity."
+        }
+      ],
+      "relevance_to_assessment": "A work sample built from real job tasks is the kind of procedure these guidelines treat as easiest to support by content validity; the 80% ratio is a monitoring signal for pass rates by group, and its federal status is about to change.",
+      "official_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-29.xml?part=1607",
+      "verified_quote": "A selection rate for any race, sex, or ethnic group which is less than four-fifths",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-EEOC-RECORDS",
+      "code": "29 C.F.R. § 1602.14",
+      "title": "EEOC recordkeeping: preservation of records made or kept",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "U.S. Equal Employment Opportunity Commission",
+      "status": "in force",
+      "status_note": "A final rule published 11 Dec 2026 (Federal Register doc. 2026-25183, 'Removal of Reporting Requirements', effective 9 Feb 2027) republishes Part 1602 and moves this provision to § 1602.2 with the same one-year wording; cite § 1602.2 from that date. ADEA records are under a different rule (not opened).",
+      "scope": "Employers covered by Title VII, the ADA or GINA that make or keep personnel or employment records.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "§ 1602.14",
+          "point": "Preserve personnel and employment records, including application forms and other hiring records, for one year from the making of the record or the personnel action, whichever is later."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 1602.14",
+          "point": "Once a discrimination charge is filed, preserve all relevant personnel records until final disposition of the charge or action."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 1602.14",
+          "point": "Records relevant to a charge include application forms or test papers completed by the unsuccessful applicant and by all other candidates for the same position."
+        }
+      ],
+      "relevance_to_assessment": "Candidate answers, scores, rubric versions and reviewer decisions are hiring records: keep them at least one year and never purge them while a charge is open.",
+      "official_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-29.xml?part=1602&section=1602.14",
+      "verified_quote": "shall be preserved by the employer for a period of one year from the date of the making of the record",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-FCRA-604B",
+      "code": "15 U.S.C. § 1681b(b)",
+      "title": "Fair Credit Reporting Act § 604(b): consumer reports for employment purposes",
+      "jurisdiction": "US federal",
+      "kind": "statute",
+      "issuer": "U.S. Congress; enforced by the FTC and CFPB",
+      "status": "in force",
+      "status_note": "Statute text read on law.cornell.edu (fallback source).",
+      "scope": "Any person who obtains or uses a consumer report (for example a background check from a consumer reporting agency) for employment purposes.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "§ 1681b(b)(2)(A)(i)",
+          "point": "Before procuring a report, give the person a clear and conspicuous written disclosure in a document that consists solely of the disclosure."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 1681b(b)(2)(A)(ii)",
+          "point": "Obtain the person's written authorization before procuring the report."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 1681b(b)(3)(A)",
+          "point": "Before adverse action based in whole or in part on the report, give the person a copy of the report and a written description of their rights."
+        }
+      ],
+      "relevance_to_assessment": "A work-sample score is not a consumer report, but if the hiring flow adds third-party background or reference reports, those steps need their own disclosure, authorization and pre-adverse-action notice.",
+      "official_url": "https://www.law.cornell.edu/uscode/text/15/1681b",
+      "verified_quote": "a clear and conspicuous disclosure has been made in writing to the consumer at any time before the report",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-EEOC-TESTS-FACTSHEET",
+      "code": "EEOC-NVTA-2007-2",
+      "title": "EEOC technical assistance: Employment Tests and Selection Procedures (2007)",
+      "jurisdiction": "US federal",
+      "kind": "guidance",
+      "issuer": "U.S. Equal Employment Opportunity Commission",
+      "status": "in force",
+      "status_note": "Still published on eeoc.gov on 2026-12-29 with a disclaimer that it has no force of law. It refers to UGESP, whose selection standards the EEOC voted to rescind on 8 Dec 2026, so parts may be revised or removed. The EEOC's 2022-2023 AI-specific technical assistance pages returned 'Page not found' on eeoc.gov (see could_not_verify).",
+      "scope": "Non-binding information for employers on tests and selection procedures under Title VII, the ADA and the ADEA.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "Employer Best Practices, bullet 1",
+          "point": "Administer tests and other selection procedures without regard to race, color, national origin, sex, religion, age (40 or older) or disability."
+        },
+        {
+          "kind": "check",
+          "clause": "Employer Best Practices, bullet 2",
+          "point": "Ensure tests are properly validated for the positions and purposes for which they are used; the employer stays responsible even when a vendor supplies validity documentation."
+        },
+        {
+          "kind": "step",
+          "clause": "Employer Best Practices, bullet 3",
+          "point": "If a procedure screens out a protected group, look for an equally effective alternative with less adverse impact."
+        },
+        {
+          "kind": "step",
+          "clause": "Employer Best Practices, bullet 4",
+          "point": "Keep up with changes in job requirements and update test specifications or selection procedures accordingly."
+        }
+      ],
+      "relevance_to_assessment": "The employer, not the tool vendor, answers for the assessment: each task and rubric should be tied to the specific role and refreshed when the role changes.",
+      "official_url": "https://www.eeoc.gov/laws/guidance/employment-tests-and-selection-procedures",
+      "verified_quote": "Employers should administer tests and other selection procedures without regard to race, color, national origin, sex, religion, age (40 or older), or disability.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "NYC-LL144",
+      "code": "N.Y.C. Admin. Code §§ 20-870 to 20-874 (Local Law 144 of 2021)",
+      "title": "New York City Local Law 144 of 2021: automated employment decision tools",
+      "jurisdiction": "US city: New York City",
+      "kind": "statute",
+      "issuer": "New York City Council; enforced by the Department of Consumer and Worker Protection (DCWP)",
+      "status": "in force",
+      "status_note": "Law text says it takes effect 1 January 2023; DCWP states enforcement began 5 July 2023. Law text (legistar.council.nyc.gov, linked from the DCWP page) was read through a summarising fetch tool, so its clause wording is less certain than other entries; the quote and status come from the DCWP page read directly. Later amendments, if any, were not checked.",
+      "scope": "Employers and employment agencies using an automated employment decision tool to screen candidates for employment or employees for promotion in New York City.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 20-871(a)",
+          "point": "Do not use an automated employment decision tool unless it had a bias audit within the prior year and a summary of the latest audit is public."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 20-871(b)",
+          "point": "Notify candidates no less than ten business days before use, and allow a candidate to request an alternative selection process or accommodation."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 20-870",
+          "point": "Covered tools are computational processes derived from machine learning, statistical modeling, data analytics or AI that substantially assist or replace discretionary decisions."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 20-872",
+          "point": "Civil penalty of not more than $500 for a first violation (higher amounts for later violations were not verified)."
+        }
+      ],
+      "relevance_to_assessment": "If an AI score is the main or overriding factor for NYC candidates, the tool needs an independent bias audit, a public summary and advance notice; keeping the recruiter's judgment decisive affects whether the tool is covered.",
+      "official_url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+      "verified_quote": "unless the tool has been subject to a bias audit within one year of the use of the tool",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "NYC-DCWP-AEDT-RULES",
+      "code": "6 RCNY §§ 5-300 to 5-304",
+      "title": "DCWP rules implementing Local Law 144: automated employment decision tools",
+      "jurisdiction": "US city: New York City",
+      "kind": "regulation",
+      "issuer": "NYC Department of Consumer and Worker Protection",
+      "status": "in force from 5 July 2023",
+      "status_note": "Rule status 'Adopted', effective date 5 July 2023, on the NYC Rules page; text read from the adopted-rule PDF linked there.",
+      "scope": "Employers and employment agencies in New York City that use an automated employment decision tool (AEDT).",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "§ 5-300",
+          "point": "A tool is covered if its output is relied on solely, is weighted more than any other criterion, or is used to overrule other conclusions, including human decisions."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 5-301(b)",
+          "point": "A bias audit must calculate the selection rate and impact ratio for each category, separately for sex, race/ethnicity and intersectional categories."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 5-300",
+          "point": "Impact ratio is a category's selection (or scoring) rate divided by the rate of the most selected (or highest scoring) category."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 5-303",
+          "point": "Publish the audit date, summary of results and the tool's distribution date on the employment section of the website; keep it posted at least 6 months after last use."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 5-304",
+          "point": "The candidate notice must include instructions for requesting an alternative selection process or reasonable accommodation."
+        }
+      ],
+      "relevance_to_assessment": "Gives a concrete formula for monitoring score outcomes by group (impact ratio) and a concrete test of when an AI score has become the deciding factor rather than advice.",
+      "official_url": "https://rules.cityofnewyork.us/wp-content/uploads/2023/04/DCWP-NOA-for-Use-of-Automated-Employment-Decisionmaking-Tools-2.pdf",
+      "verified_quote": "may not use or continue to use an AEDT if more than one year has passed since the most recent bias audit",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "IL-AIVIA",
+      "code": "820 ILCS 42",
+      "title": "Illinois Artificial Intelligence Video Interview Act",
+      "jurisdiction": "US state: Illinois",
+      "kind": "statute",
+      "issuer": "Illinois General Assembly",
+      "status": "in force",
+      "status_note": "Source notes on ilga.gov: P.A. 101-260 effective 1 January 2020; § 20 added by P.A. 102-47 effective 1 January 2022.",
+      "scope": "Employers that ask applicants for Illinois-based positions to record video interviews and analyse them with artificial intelligence.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "820 ILCS 42/5(1)-(2)",
+          "point": "Before the interview, tell the applicant AI may be used and explain how it works and what general characteristics it evaluates."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "820 ILCS 42/5(3)",
+          "point": "Do not use AI to evaluate applicants who have not consented."
+        },
+        {
+          "kind": "limit",
+          "clause": "820 ILCS 42/10",
+          "point": "Do not share applicant videos except with persons whose expertise or technology is necessary to evaluate the applicant."
+        },
+        {
+          "kind": "step",
+          "clause": "820 ILCS 42/15",
+          "point": "Delete an applicant's videos, including backups, within 30 days of the applicant's request."
+        },
+        {
+          "kind": "step",
+          "clause": "820 ILCS 42/20",
+          "point": "If AI analysis alone decides who gets an in-person interview, collect and report race and ethnicity data annually."
+        }
+      ],
+      "relevance_to_assessment": "Applies only if the assessment includes recorded video analysed by AI; a text-based work sample is outside it, and adding video would trigger notice, consent and deletion duties.",
+      "official_url": "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68",
+      "verified_quote": "An employer may not use artificial intelligence to evaluate applicants who have not consented to the use of artificial intelligence analysis.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "IL-HRA-AI",
+      "code": "775 ILCS 5/2-102(L) (Public Act 103-0804, HB 3773)",
+      "title": "Illinois Human Rights Act amendment: use of artificial intelligence in employment decisions",
+      "jurisdiction": "US state: Illinois",
+      "kind": "statute",
+      "issuer": "Illinois General Assembly; enforced by the Illinois Department of Human Rights",
+      "status": "in force from 1 January 2026",
+      "status_note": "Verified from the Public Act text on ilga.gov (effective date 1/1/2026). The notice clause says 'employee'; the Act directs the Department to adopt rules on when and how notice is given, and those rules were not checked. The compiled statute and any 2026 amendments were not opened.",
+      "scope": "Employers covered by the Illinois Human Rights Act that use artificial intelligence in recruitment, hiring, promotion, discipline, discharge or other terms of employment.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "775 ILCS 5/2-102(L)(1)",
+          "point": "Do not use AI that has the effect of subjecting people to discrimination on the basis of protected classes in recruitment or hiring."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "775 ILCS 5/2-102(L)(1)",
+          "point": "Do not use zip codes as a proxy for protected classes."
+        },
+        {
+          "kind": "step",
+          "clause": "775 ILCS 5/2-102(L)(2)",
+          "point": "Give notice that the employer is using AI for these purposes; failing to give notice is itself a civil rights violation."
+        }
+      ],
+      "relevance_to_assessment": "An AI scorer must be checked for discriminatory effect, must not use location proxies such as zip code, and its use should be disclosed to candidates.",
+      "official_url": "https://www.ilga.gov/Legislation/publicacts/view/103-0804",
+      "verified_quote": "to use zip codes as a proxy for protected classes under this Article",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "CO-ADMT",
+      "code": "C.R.S. §§ 6-1-1701 to 6-1-1709 (SB 26-189, repealing and reenacting SB 24-205)",
+      "title": "Colorado: automated decision-making technology in consequential decisions",
+      "jurisdiction": "US state: Colorado",
+      "kind": "statute",
+      "issuer": "Colorado General Assembly; enforced by the Colorado Attorney General",
+      "status": "adopted, applies from 1 January 2027",
+      "status_note": "The substantive duties of SB 24-205 (the 2024 'Colorado AI Act', signed and effective as a law on 17 May 2024) never began to apply: SB 25B-004 first moved its date from 1 Feb 2026 to 30 June 2026, then SB 26-189 (signed 14 May 2026) repealed and reenacted Part 17 with a narrower regime. Impact assessments and the 'reasonable care' duty from SB 24-205 are not in the bill summary of the new act. Applies to consequential decisions made on or after 1 Jan 2027; Attorney General rules due by that date were not checked. Text read from the final act PDF on leg.colorado.gov.",
+      "scope": "Developers and deployers doing business in Colorado whose automated decision-making technology materially influences a consequential decision, including employment; 'consumer' includes job applicants who are Colorado residents.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "§ 6-1-1701(13)",
+          "point": "'Materially influence' means the output is a non-de minimis factor and affects the outcome, including by ranking, scoring or recommending; incidental or clerical uses are excluded."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 6-1-1704(1)",
+          "point": "Before using a covered tool to materially influence a decision, give the person clear and conspicuous notice and tell them how to get more information."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 6-1-1704(3)",
+          "point": "After an adverse outcome, provide within thirty days a plain-language description of the decision and the role the tool played."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 6-1-1705(1)(a)",
+          "point": "On request after an adverse outcome, give instructions for correcting inaccurate personal data and an opportunity for meaningful human review and reconsideration, to the extent commercially reasonable."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 6-1-1703",
+          "point": "Retain records reasonably necessary to demonstrate compliance for not less than three years after the consequential decision."
+        }
+      ],
+      "relevance_to_assessment": "A scoring agent that ranks or scores Colorado applicants is squarely the kind of output this act describes: design in up-front notice, a plain-language explanation of the AI's role, a human-review route and three-year records.",
+      "official_url": "https://leg.colorado.gov/bills/sb26-189",
+      "verified_quote": "The act repeals and reenacts those provisions with new requirements regarding the use of automated decision-making technology in consequential decisions.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "CA-ADS-REGS",
+      "code": "Cal. Code Regs. tit. 2, §§ 11008.1, 11009(f), 11013(c), 11016",
+      "title": "California Civil Rights Council regulations: automated-decision systems in employment",
+      "jurisdiction": "US state: California",
+      "kind": "regulation",
+      "issuer": "California Civil Rights Council (Civil Rights Department)",
+      "status": "in force from 1 October 2025",
+      "status_note": "Filed 27 June 2025, operative 1 October 2025 (history notes in the official California Code of Regulations, database current through 12/11/26). The medical-inquiry provision mentioned in the Department's press release (§ 11071) was not opened.",
+      "scope": "Employers and other covered entities under California's Fair Employment and Housing Act that use an automated-decision system for decisions about applicants or employees.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "§ 11008.1(a)",
+          "point": "An automated-decision system is a computational process that makes a decision or facilitates human decision making regarding an employment benefit; it includes computer-based assessments that screen, evaluate or recommend applicants."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 11009(f)",
+          "point": "Do not use an automated-decision system or selection criteria that discriminates against applicants or employees on a protected basis, subject to any available defense."
+        },
+        {
+          "kind": "check",
+          "clause": "§ 11009(f)",
+          "point": "Evidence, or lack of evidence, of anti-bias testing or similar proactive efforts, including quality, recency, scope, results and response, is relevant to a claim or defense."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 11013(c)",
+          "point": "Preserve personnel and employment records, including selection criteria and automated-decision system data, for four years."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 11016(c)(5)",
+          "point": "A system measuring skill, reaction time or other abilities may discriminate against people with disabilities; reasonable accommodation may be needed."
+        }
+      ],
+      "relevance_to_assessment": "The definition covers AI that only assists a human decision, so the scoring agent is in scope for California applicants: run and document bias tests, keep scoring data four years, and offer accommodations.",
+      "official_url": "https://govt.westlaw.com/calregs/Document/I71AA038055BE11F0BAA4DBEB9270F801?viewType=FullText",
+      "verified_quote": "evidence, or the lack of evidence, of anti-bias testing or similar proactive efforts to avoid unlawful discrimination",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "MD-FACIAL-RECOGNITION",
+      "code": "Md. Code, Lab. & Empl. § 3-717 (HB 1202 of 2020)",
+      "title": "Maryland: facial recognition services in job interviews",
+      "jurisdiction": "US state: Maryland",
+      "kind": "statute",
+      "issuer": "Maryland General Assembly",
+      "status": "in force",
+      "status_note": "Statute text read on the Maryland General Assembly site; the original effective date was not shown on that page and is not stated here.",
+      "scope": "Employers that use a facial recognition service during an applicant's interview.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 3-717(b)",
+          "point": "Do not use a facial recognition service to create a facial template during an applicant's interview unless the applicant consents."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 3-717(c)",
+          "point": "Consent is given by a signed waiver stating the applicant's name, the interview date, the consent itself and whether the applicant read the waiver."
+        }
+      ],
+      "relevance_to_assessment": "A text or document work sample is outside this law; any video or photo capture with face analysis would need a signed waiver first, which is a reason to avoid it.",
+      "official_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false",
+      "verified_quote": "An employer may not use a facial recognition service for the purpose of creating a facial template during an applicant’s interview",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "CA-SALARY-HISTORY",
+      "code": "Cal. Lab. Code § 432.3",
+      "title": "California: salary history ban and pay scale disclosure",
+      "jurisdiction": "US state: California",
+      "kind": "statute",
+      "issuer": "California Legislature; enforced by the Labor Commissioner",
+      "status": "in force",
+      "status_note": "Current text as amended by Stats. 2025, ch. 468 (SB 642), effective 1 January 2026. Example of a salary-history law; many other states and cities have their own versions (not checked).",
+      "scope": "All employers hiring in California, including public employers; the job-posting pay scale duty applies to employers with 15 or more employees.",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 432.3(a)",
+          "point": "Do not rely on an applicant's salary history in deciding whether to offer employment or what salary to offer."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 432.3(b)",
+          "point": "Do not seek salary history information about an applicant, orally or in writing, personally or through an agent."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 432.3(c)(1), (c)(3)",
+          "point": "Provide the pay scale to an applicant on reasonable request; employers with 15 or more employees must include it in any job posting."
+        },
+        {
+          "kind": "limit",
+          "clause": "§ 432.3(i), (j)",
+          "point": "Voluntarily disclosed salary history may be considered in setting salary, and asking about salary expectations is allowed."
+        }
+      ],
+      "relevance_to_assessment": "Intake forms and any AI interviewer or agent acting for the employer must not ask about past pay, and past pay must not feed the score.",
+      "official_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=432.3",
+      "verified_quote": "An employer shall not, orally or in writing, personally or through an agent, seek salary history information",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "CA-FAIR-CHANCE",
+      "code": "Cal. Gov. Code § 12952",
+      "title": "California Fair Chance Act: conviction history in hiring",
+      "jurisdiction": "US state: California",
+      "kind": "statute",
+      "issuer": "California Legislature; enforced by the Civil Rights Department",
+      "status": "in force",
+      "status_note": "Text as amended by Stats. 2018, ch. 824, effective 1 January 2019. Example of a fair-chance ('ban the box') law; other states and cities have their own versions (not checked).",
+      "scope": "Employers with five or more employees hiring in California, with listed exceptions (for example positions where a background check is required by law).",
+      "key_points": [
+        {
+          "kind": "prohibit",
+          "clause": "§ 12952(a)(1)",
+          "point": "Do not include any question about conviction history on an application before a conditional offer of employment."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "§ 12952(a)(2)",
+          "point": "Do not inquire into or consider conviction history until after a conditional offer."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 12952(c)(1)(A)",
+          "point": "Before denying a position because of conviction history, make an individualized assessment of nature and gravity, time passed and the nature of the job."
+        },
+        {
+          "kind": "step",
+          "clause": "§ 12952(c)(2)-(3)",
+          "point": "Give written notice of a preliminary decision with a copy of the report, and allow at least five business days to respond before a final decision."
+        }
+      ],
+      "relevance_to_assessment": "The assessment stage comes before any offer, so it must not collect, infer or score anything about criminal history.",
+      "official_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12952",
+      "verified_quote": "until after the employer has made a conditional offer of employment to the applicant",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "EU-GDPR",
+      "code": "Regulation (EU) 2016/679, Arts. 5, 9, 13-15, 22, 35",
+      "title": "General Data Protection Regulation: principles, special categories, information, automated decisions, impact assessment",
+      "jurisdiction": "EU",
+      "kind": "regulation",
+      "issuer": "European Parliament and Council of the EU; enforced by national data protection authorities",
+      "status": "in force",
+      "status_note": "Applies since 25 May 2018 (not re-read). Verified against the original Official Journal text served by the EU Publications Office (the EUR-Lex page itself returned an empty bot-check response). Whether any 2025-2026 'digital omnibus' amendment to the GDPR has been adopted was not verified.",
+      "scope": "Controllers and processors handling personal data of people in the EU, including candidate data; relevant to a US employer when it assesses candidates in the EU (territorial scope article not opened).",
+      "key_points": [
+        {
+          "kind": "limit",
+          "clause": "Art. 5(1)(c)",
+          "point": "Personal data must be adequate, relevant and limited to what is necessary for the purpose (data minimisation)."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "Art. 9(1)",
+          "point": "Processing data revealing racial or ethnic origin, political opinions, religious beliefs, union membership, health, sexual orientation, or genetic or biometric identification data is prohibited unless an exception applies."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 13(2)(f), Art. 15(1)(h)",
+          "point": "Tell people about automated decision-making within Art. 22 and give meaningful information about the logic involved and the envisaged consequences."
+        },
+        {
+          "kind": "limit",
+          "clause": "Art. 22(1), (3)",
+          "point": "No solely automated decisions with legal or similarly significant effects, with exceptions; where allowed, provide human intervention and a chance to express a view and contest."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 35(1), (3)(a)",
+          "point": "Carry out a data protection impact assessment before high-risk processing, in particular systematic and extensive automated evaluation of personal aspects on which significant decisions are based."
+        }
+      ],
+      "relevance_to_assessment": "Collect only what the task needs, strip identity and special-category details before scoring, keep a human decision-maker, explain the scoring logic, and give candidates a way to contest.",
+      "official_url": "https://publications.europa.eu/resource/celex/32016R0679",
+      "verified_quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing",
+      "verified_on": "2026-12-29",
+      "reader_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "id": "EU-AI-ACT",
+      "code": "Regulation (EU) 2024/1689, Annex III point 4, Arts. 5(1)(f), 14, 26, 86, 113 (as amended by Regulation (EU) 2026/1744)",
+      "title": "EU Artificial Intelligence Act: high-risk AI systems in recruitment and selection",
+      "jurisdiction": "EU",
+      "kind": "regulation",
+      "issuer": "European Parliament and Council of the EU",
+      "status": "in force; high-risk obligations for Annex III systems apply from 2 December 2027",
+      "status_note": "Regulation (EU) 2026/1744 ('Digital Omnibus on AI', OJ 24.7.2026) amended Art. 113: Chapter III Sections 1-3 (which contain Arts. 14 and 26) apply from 2 December 2027 for Annex III systems, instead of 2 August 2026. Chapters I-II (including the Art. 5 prohibitions) apply since 2 February 2025. Art. 86 sits outside the delayed sections, so the general 2 August 2026 date applies to it on the face of Art. 113; how it operates before the high-risk rules apply was not verified. Verified against the consolidated text dated 27.07.2026 (a documentation tool without legal effect) and the amending act, both from the EU Publications Office.",
+      "scope": "Providers and deployers of AI systems in the EU; AI intended for recruitment or selection, including analysing and filtering applications and evaluating candidates, is listed as high-risk.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "Annex III, point 4(a)",
+          "point": "AI systems intended for recruitment or selection, in particular to analyse and filter job applications and to evaluate candidates, are high-risk."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "Art. 5(1)(f)",
+          "point": "Do not use AI systems to infer emotions of a natural person in the workplace, except for medical or safety reasons."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 14(4)(d)",
+          "point": "Design must let the human overseer decide not to use the system or to disregard, override or reverse its output."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 26(2), 26(11)",
+          "point": "Deployers assign human oversight to competent, trained people with authority, and inform natural persons that they are subject to the use of the high-risk system."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 86(1)",
+          "point": "An affected person may obtain from the deployer clear and meaningful explanations of the AI system's role in the decision and the main elements of the decision."
+        }
+      ],
+      "relevance_to_assessment": "An agent that scores candidates falls in the listed high-risk use: build in a recruiter override, tell candidates AI is used, be able to explain each score, and never infer emotions.",
+      "official_url": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
+      "verified_quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III",
+      "verified_on": "2026-12-29",
+      "reader_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "id": "EU-PAY-TRANSPARENCY",
+      "code": "Directive (EU) 2023/970, Art. 5",
+      "title": "EU Pay Transparency Directive: pay transparency prior to employment",
+      "jurisdiction": "EU",
+      "kind": "statute",
+      "issuer": "European Parliament and Council of the EU; implemented through national law of each Member State",
+      "status": "in force; transposition deadline 7 June 2026 has passed",
+      "status_note": "A directive binds Member States, and obligations on employers come from each national transposing law. The 7 June 2026 deadline is in Art. 34(1) and no official postponement was found; secondary sources report that only a few Member States transposed on time. National laws were not checked.",
+      "scope": "Employers recruiting in EU Member States, once national law implements the Directive.",
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "Art. 5(1)",
+          "point": "Applicants have the right to receive the initial pay or its range before the job interview or otherwise in time for an informed negotiation."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "Art. 5(2)",
+          "point": "Do not ask applicants about their pay history in current or previous employment."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 5(3)",
+          "point": "Job vacancy notices and job titles must be gender-neutral and recruitment processes led in a non-discriminatory manner."
+        }
+      ],
+      "relevance_to_assessment": "Same design consequence as US salary-history bans: no past-pay questions anywhere in the candidate flow, and task or role wording should be gender-neutral.",
+      "official_url": "https://publications.europa.eu/resource/celex/32023L0970",
+      "verified_quote": "An employer shall not ask applicants about their pay history during their current or previous employment relationships.",
+      "verified_on": "2026-12-29",
+      "reader_url": "https://eur-lex.europa.eu/eli/dir/2023/970/oj"
+    },
+    {
+      "id": "UK-EQUALITY-ACT",
+      "code": "Equality Act 2010, ss. 4, 20, 39, 60",
+      "title": "Equality Act 2010: protected characteristics, applicants, reasonable adjustments, pre-employment health enquiries",
+      "jurisdiction": "UK",
+      "kind": "statute",
+      "issuer": "UK Parliament; enforced through employment tribunals and, for s. 60, the Equality and Human Rights Commission",
+      "status": "in force",
+      "status_note": "Sections carry the extent marker E+W+S (England, Wales, Scotland) on legislation.gov.uk; Northern Ireland is not covered. Section 39 shown as up to date with changes in force on or before 23 December 2026.",
+      "scope": "Employers in Great Britain in relation to job applicants and employees, of any size.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "s. 4",
+          "point": "Protected characteristics: age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex, sexual orientation."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "s. 39(1)",
+          "point": "Do not discriminate in the arrangements made for deciding to whom to offer employment, in the terms offered, or by not offering employment."
+        },
+        {
+          "kind": "step",
+          "clause": "s. 20(3)",
+          "point": "Where a provision, criterion or practice puts a disabled person at a substantial disadvantage, take reasonable steps to avoid the disadvantage."
+        },
+        {
+          "kind": "prohibit",
+          "clause": "s. 60(1)",
+          "point": "Do not ask about an applicant's health before offering work or including them in a pool for selection."
+        },
+        {
+          "kind": "limit",
+          "clause": "s. 60(6)(a)",
+          "point": "Health questions are allowed where necessary to establish whether the applicant can undergo an assessment or whether reasonable adjustments are needed for it."
+        }
+      ],
+      "relevance_to_assessment": "The assessment itself is an 'arrangement' for deciding whom to hire: remove protected characteristics before scoring, and ask about adjustments needed for the task without asking general health questions.",
+      "official_url": "https://www.legislation.gov.uk/ukpga/2010/15/section/39",
+      "verified_quote": "in the arrangements A makes for deciding to whom to offer employment",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "UK-GDPR-ADM",
+      "code": "UK GDPR Arts. 22A-22D (inserted by Data (Use and Access) Act 2025, s. 80)",
+      "title": "UK GDPR: automated decision-making as amended by the Data (Use and Access) Act 2025",
+      "jurisdiction": "UK",
+      "kind": "statute",
+      "issuer": "UK Parliament; enforced by the Information Commission (ICO)",
+      "status": "in force from 5 February 2026",
+      "status_note": "The old Art. 22 was replaced. The legislation.gov.uk annotation reads: substituted 19.6.2025 for specified purposes, 5.2.2026 in so far as not already in force. Any regulations made under Art. 22D and the Data Protection Act 2018 provisions were not checked. ICO guidance could not be opened (see could_not_verify).",
+      "scope": "Controllers taking significant decisions about people in the UK based solely on automated processing of personal data.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "Art. 22A(1)(a)",
+          "point": "A decision is 'based solely on automated processing' if there is no meaningful human involvement in taking it."
+        },
+        {
+          "kind": "check",
+          "clause": "Art. 22A(1)(b)",
+          "point": "A decision is 'significant' if it produces a legal effect or a similarly significant effect for the person."
+        },
+        {
+          "kind": "limit",
+          "clause": "Art. 22B(1)",
+          "point": "A significant decision based on special category data may not be taken solely by automated processing unless a listed condition, such as explicit consent, is met."
+        },
+        {
+          "kind": "step",
+          "clause": "Art. 22C(2)",
+          "point": "For solely automated significant decisions, provide information about the decision and enable the person to make representations, obtain human intervention and contest it."
+        }
+      ],
+      "relevance_to_assessment": "Whether the recruiter's involvement is 'meaningful' decides which rules apply: a human who actually reviews evidence and can change the outcome keeps the score advisory; a rubber stamp does not.",
+      "official_url": "https://www.legislation.gov.uk/ukpga/2025/18/section/80",
+      "verified_quote": "a decision is based solely on automated processing if there is no meaningful human involvement in the taking of the decision",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "SIOP-PRINCIPLES",
+      "code": "SIOP Principles, 5th ed. (2018)",
+      "title": "Principles for the Validation and Use of Personnel Selection Procedures, Fifth Edition",
+      "jurisdiction": "International",
+      "kind": "standard",
+      "issuer": "Society for Industrial and Organizational Psychology (APA Division 14); adopted as American Psychological Association policy in August 2018",
+      "status": "in force",
+      "status_note": "Professional guidance, not law; the document says it does not interpret statutes or regulations. Verified from the copy hosted on apa.org; the siop.org page could not be found or opened. Clauses are section headings because the document has no numbered clauses. Whether a sixth edition is in preparation was not checked.",
+      "scope": "Professionals who choose, develop, evaluate and use personnel selection procedures, including work samples; US-origin, used internationally.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "Introduction, Statement of Purpose",
+          "point": "States established scientific findings and generally accepted professional practice for choosing, developing, evaluating and using selection procedures."
+        },
+        {
+          "kind": "check",
+          "clause": "Introduction (selection procedures covered)",
+          "point": "Work samples, performance tests, interviews and scored application forms are all selection procedures within its scope."
+        },
+        {
+          "kind": "step",
+          "clause": "Scoring and transformation of raw scores",
+          "point": "Methods and algorithms used to score content should be fully described, with detailed rationale for weighted or composite scores."
+        },
+        {
+          "kind": "step",
+          "clause": "Scoring and transformation of raw scores",
+          "point": "Where work samples or other judgment-based methods are used, describe the rater training conducted and the scoring criteria."
+        }
+      ],
+      "relevance_to_assessment": "Supports documenting the rubric, weights and scoring algorithm in full, and treating the AI scorer like a rater whose instructions and criteria must be written down.",
+      "official_url": "https://www.apa.org/ed/accreditation/personnel-selection-procedures.pdf",
+      "verified_quote": "Methods and algorithms used to score content should be fully described.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "AERA-APA-NCME-STANDARDS",
+      "code": "Standards for Educational and Psychological Testing (2014)",
+      "title": "Standards for Educational and Psychological Testing (AERA, APA, NCME), 2014 edition",
+      "jurisdiction": "International",
+      "kind": "standard",
+      "issuer": "American Educational Research Association, American Psychological Association and National Council on Measurement in Education",
+      "status": "in force",
+      "status_note": "Existence and scope only: individual standards were not opened, so no numbered standard should be cited from this entry. The joint site lists the 2014 English edition as open access; a newer edition was not seen there. The apa.org page returned an empty bot-check response.",
+      "scope": "Developers and users of tests in education, psychology and employment; professional guidance, mainly US.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "Joint site, 'Open Access Files'",
+          "point": "The 2014 edition is the current English edition offered and is open access."
+        },
+        {
+          "kind": "check",
+          "clause": "Joint site, 'Published Collaboratively'",
+          "point": "It is a joint product of AERA, APA and NCME, published collaboratively since 1966."
+        }
+      ],
+      "relevance_to_assessment": "Background reference for validity, reliability and fairness vocabulary; the SIOP Principles state they were revised to align with this 2014 edition.",
+      "official_url": "https://www.testingstandards.net/open-access-files.html",
+      "verified_quote": "The Testing Standards is a joint product of the American Educational Research Association (AERA)",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "NIST-AI-RMF",
+      "code": "NIST AI 100-1",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "jurisdiction": "US federal",
+      "kind": "standard",
+      "issuer": "National Institute of Standards and Technology (U.S. Department of Commerce)",
+      "status": "in force",
+      "status_note": "Voluntary. Version 1.0 (published 26 January 2023) is the current final version. The NIST framework page states that on 9 December 2026 NIST released a draft 2.0 update (which that page renames the 'SI RMF'), open for public comment until 8 February 2027. The framework's internal structure (its named functions) was not opened, so none is cited.",
+      "scope": "Organizations of any size or sector that design, develop, deploy or use AI systems; voluntary and not specific to hiring.",
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "Publication abstract",
+          "point": "The framework is intended to be voluntary, rights-preserving, non-sector specific and use-case agnostic."
+        },
+        {
+          "kind": "check",
+          "clause": "Publication abstract",
+          "point": "Its goal is to help organizations manage the risks of AI and promote trustworthy and responsible development and use."
+        }
+      ],
+      "relevance_to_assessment": "A neutral frame for documenting how risks of the scoring agent (bias, fabricated evidence, over-reliance) are identified, measured and handled; it creates no legal duty.",
+      "official_url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+      "verified_quote": "The Framework is intended to be voluntary, rights-preserving, non-sector specific, and use-case agnostic",
+      "verified_on": "2026-12-29"
+    }
+  ],
+  "could_not_verify": [
+    {
+      "item": "ISO 10667-1:2020 and ISO 10667-2:2020 (assessment service delivery)",
+      "reason": "iso.org catalogue pages and the ISO Online Browsing Platform returned HTTP 403 with a bot-verification challenge by fetch, curl and browser; not bypassed, so title, edition and status could not be confirmed on an official page."
+    },
+    {
+      "item": "ICO guidance on recruitment and on AI / automated decision-making in recruitment (UK)",
+      "reason": "ico.org.uk returned HTTP 403 with a bot-verification challenge on every page tried. Search results (unverified) suggest a 'Recruitment rewired' report and a draft ADM guidance consultation opened in March 2026, with dedicated recruitment-and-selection guidance still in development."
+    },
+    {
+      "item": "EEOC AI technical assistance (2022 ADA and AI; 2023 Title VII adverse impact and AI)",
+      "reason": "The former eeoc.gov URLs and eeoc.gov/ai return 'Page not found', consistent with removal, but no official EEOC page stating the withdrawal or its date was found; the January 2025 removal date comes from secondary sources only."
+    },
+    {
+      "item": "Federal Register publication and exact effective date of the EEOC final rule rescinding the UGESP selection standards",
+      "reason": "EEOC press release of 8 Dec 2026 confirms approval and 'effective 30 days after publication'; the rule itself was not found in the Federal Register API on 2026-12-29. A secondary source's '9 Feb 2027' date matches a different EEOC rule (EEO report removal, FR doc. 2026-25183)."
+    },
+    {
+      "item": "Colorado SB 24-205 as originally enacted (duty of reasonable care, impact assessments)",
+      "reason": "Superseded before taking effect by SB 26-189; covered inside entry CO-ADMT instead of as a separate entry. Attorney General rules under the new act were not checked."
+    },
+    {
+      "item": "Employer-size thresholds for Title VII, ADA, ADEA and GINA",
+      "reason": "The definitions sections (42 U.S.C. § 2000e, § 12111; 29 U.S.C. § 630) were not opened, so no employee-count thresholds are stated."
+    },
+    {
+      "item": "ADEA recordkeeping rule (29 C.F.R. Part 1627) and ADA reasonable-accommodation regulation (29 C.F.R. § 1630.9)",
+      "reason": "Not opened."
+    },
+    {
+      "item": "California 2 CCR § 11071 (assessments that may amount to a medical or psychological inquiry)",
+      "reason": "Mentioned in the Civil Rights Department press release of 30 June 2025 but the section text was not opened."
+    },
+    {
+      "item": "National laws transposing Directive (EU) 2023/970, and any adopted GDPR amendments from the EU 'digital omnibus'",
+      "reason": "Not verified on official pages."
+    },
+    {
+      "item": "UK Data Protection Act 2018 provisions on automated decision-making and any regulations under UK GDPR Art. 22D",
+      "reason": "Not opened."
+    },
+    {
+      "item": "SIOP page for the Principles on siop.org",
+      "reason": "Direct URL returned 404/403; the entry relies on the APA-hosted official copy."
+    }
+  ]
+}

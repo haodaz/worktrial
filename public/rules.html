@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Rules</title>
+<link rel="stylesheet" href="/style.css">
+<style>.pt { padding: 4px 0; } .pt code { font-family: var(--mono); font-size: 12px; background: #efede6; padding: 1px 5px; border-radius: 5px; margin-right: 6px; white-space: nowrap; } details.card > summary { cursor: pointer; }</style>
+</head>
+<body>
+<div class="wrap" id="root"><p class="muted">Loading…</p></div>
+<script type="module">
+import { $, esc, api } from '/app.js';
+const d = await api('/api/rules');
+const by = new Map(d.entries.map((e) => [e.id, e]));
+const chip = (r) => { const e = by.get(r.id); return `<a class="chip blue" href="#${esc(e.id)}" style="text-decoration:none" title="${esc(e.title)}">${esc(e.code)}</a>`; };
+const groups = {};
+for (const e of d.entries) (groups[e.jurisdiction.split(':')[0]] ||= []).push(e);
+$('#root').innerHTML = `
+  <a href="/" class="small">← Home</a>
+  <div class="eyebrow" style="margin-top:14px">Know-how library</div>
+  <h1>Rules behind the safeguards</h1>
+  <p class="muted" style="max-width:760px">${esc(d.note)} Every entry below was checked against its official source and carries a link to it. The agent may cite these and nothing else: code rejects a citation that is not in this library.</p>
+
+  <h2 style="margin-top:22px">What the product does, and the rule it answers to</h2>
+  ${d.safeguards.map((s) => `<div class="card"><b>${esc(s.what)}</b><div class="row" style="gap:6px;margin-top:8px">${s.rules.map(chip).join('')}<span class="small muted">${esc(s.where)}</span></div></div>`).join('')}
+  <div class="banner warn"><b>What is not done yet</b><ul>${d.not_done.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+
+  <h2 style="margin-top:22px">The library (${d.entries.length} entries)</h2>
+  ${Object.entries(groups).map(([g, list]) => `<h3 style="margin:16px 0 8px">${esc(g)}</h3>${list.map((e) => `
+    <details class="card" id="${esc(e.id)}"><summary><b>${esc(e.code)}</b> · ${esc(e.title)} <span class="chip ${/^in force$/.test(e.status) ? 'ok' : 'warn'}">${esc(e.status)}</span></summary>
+      <p class="small muted" style="margin-top:8px">${esc(e.jurisdiction)} · ${esc(e.scope)}</p>
+      ${e.status_note ? `<p class="note">${esc(e.status_note)}</p>` : ''}
+      ${e.key_points.map((k) => `<div class="pt small"><code>${esc(k.clause)}</code>${esc(k.point)}</div>`).join('')}
+      <p class="small" style="margin:8px 0 0"><a href="${esc(e.url)}" target="_blank" rel="noopener">Official source</a> <span class="muted">· checked ${esc(e.verified_on)}</span></p>
+    </details>`).join('')}`).join('')}`;
+if (location.hash) document.querySelector(location.hash)?.setAttribute('open', '');
+</script>
+</body>
+</html>

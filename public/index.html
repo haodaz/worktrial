@@ -16,6 +16,7 @@
 <div class="wrap">
   <div class="eyebrow">Work Trial · hiring without the CV</div>
   <h1>One real piece of work, scored with evidence you can check</h1>
+  <p class="muted" style="max-width:720px"><a href="/rules">Rules behind the safeguards →</a></p>
   <p class="muted" style="max-width:720px">The candidate does a short task from the job. An AI agent scores it line by line, and code checks every quote it gives. Anything it cannot prove goes to a person. The recruiter decides.</p>
 
   <div class="grid3" style="margin:18px 0 22px">
@@ -69,7 +70,7 @@ async function loadTasks() {
   const list = await api('/api/tasks');
   $('#tasks').innerHTML = list.map((t) => `<tr>
     <td><b>${esc(t.title || 'Writing a new task…')}</b>${t.status === 'writing' ? `<div class="small muted">${t.progress.map((p, i) => `${p.done ? '✓' : (i === 0 || t.progress[i - 1].done) ? '<span class="spinner"></span>' : '·'} ${esc(p.label)}`).join('<br>')}</div>` : ''}${t.status === 'failed' ? `<div class="note">${esc(t.error || 'Stopped.')}</div>` : ''}</td>
-    <td class="small">${esc(t.role)}</td><td class="num">${t.planted_errors ?? '–'}</td><td class="num">${t.baseline ?? '–'}</td>
+    <td class="small">${esc(t.role)}${t.standards && t.standards.length ? `<div class="muted">cites ${t.standards.map(esc).join(', ')}</div>` : ''}</td><td class="num">${t.planted_errors ?? '–'}</td><td class="num">${t.baseline ?? '–'}</td>
     <td style="text-align:right">${t.status === 'ready' ? `<a class="btn sm primary" href="/work?task=${esc(t.id)}">Try it as a candidate</a>` : t.status === 'failed' ? `<button class="sm" data-retry="${esc(t.id)}">Carry on</button>` : ''}</td></tr>`).join('');
   if (list.some((t) => t.status === 'writing')) setTimeout(loadTasks, 3000);
 }

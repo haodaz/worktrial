@@ -1,0 +1,25 @@
+{
+  "note": "What the product does, and which rule each safeguard answers to. Reference material, not legal advice: applying a safeguard does not make a hiring process compliant.",
+  "safeguards": [
+    { "id": "blind", "what": "Name, gender, age, school, photo and contact details are removed by code before anything is scored.", "where": "src/blind.js",
+      "rules": [ { "id": "US-TITLE-VII" }, { "id": "US-ADEA" }, { "id": "UK-EQUALITY-ACT" }, { "id": "EU-GDPR" } ] },
+    { "id": "job-related", "what": "Candidates are scored on a sample of the job itself, against a scoring guide written for that task, and each line may rest on a named professional standard.", "where": "src/task.js",
+      "rules": [ { "id": "US-TITLE-VII" }, { "id": "US-UGESP" }, { "id": "SIOP-PRINCIPLES" } ] },
+    { "id": "human-decides", "what": "The agent stops after the report. Nothing is recorded as an outcome until a recruiter decides, and anything the agent could not verify is flagged for a person instead of scored.", "where": "src/agent.js",
+      "rules": [ { "id": "EU-GDPR" }, { "id": "UK-GDPR-ADM" }, { "id": "EU-AI-ACT" } ] },
+    { "id": "explain", "what": "Every score shows the quote it rests on and the reason, and the report lists what was removed before scoring.", "where": "public/report.html",
+      "rules": [ { "id": "EU-AI-ACT" }, { "id": "CO-ADMT" } ] },
+    { "id": "notice", "what": "Before starting, the candidate is told that an AI tool helps assess the work, what is logged, and that a person makes the decision.", "where": "public/work.html",
+      "rules": [ { "id": "NYC-LL144" }, { "id": "IL-HRA-AI" }, { "id": "CA-ADS-REGS" } ] },
+    { "id": "records", "what": "Each submission, its activity log, the report and the recruiter's decision are kept together, and every step of the evaluation is traced.", "where": "src/store.js",
+      "rules": [ { "id": "US-EEOC-RECORDS" }, { "id": "CA-ADS-REGS" } ] },
+    { "id": "no-off-limits-questions", "what": "The intake form asks only for a name. Age, gender and school are optional, are never sent to the scorer, and no question is asked about health, pay history or criminal record.", "where": "public/work.html",
+      "rules": [ { "id": "US-ADA-TITLE-I" }, { "id": "CA-SALARY-HISTORY" }, { "id": "CA-FAIR-CHANCE" }, { "id": "US-GINA-TITLE-II" } ] }
+  ],
+  "not_done": [
+    "No bias audit of the kind NYC Local Law 144 requires has been carried out; the identity-swap test in this repository is not one.",
+    "No adverse-impact statistics are computed: that needs outcome data from real hiring.",
+    "No accommodation workflow (extra time, alternative formats) is built yet.",
+    "Retention periods and deletion are not implemented."
+  ]
+}

@@ -17,6 +17,7 @@ import { scoreAnswer } from './score.js';
 import { reviewProcess } from './process.js';
 import { scoreAiUse } from './aiuse.js';
 import { makeTask } from './task.js';
+import { pickStandards, entry } from './knowhow.js';
 import { baselineAnswer } from './baseline.js';
 import { loadSession, updateSession, listSessions, loadTask, updateTask, listTasks, loadCheckpoint, saveCheckpoint, clearCheckpoint } from './store.js';
 
@@ -107,7 +108,8 @@ export const workflow = defineWorkflow({
 // ---- A second workflow: write a new task from a company brief, live.
 //   draft (write the task, check the planted error) -> baseline_answer (an AI does it) -> baseline_score -> publish
 export const TASK_STEPS = [
-  ['draft', 'Write the task and check the planted wrong number'],
+  ['standards', 'Choose the professional standards that govern this work'],
+  ['draft', 'Write the task, check the planted wrong number and every cited standard'],
   ['baseline_answer', 'An AI does the task'],
   ['baseline_score', 'Score the AI\'s answer, check every quote'],
   ['publish', 'Open the task to candidates'],
@@ -131,8 +133,10 @@ function taskTool(key, work) {
   });
 }
 const taskTools = {
+  // Stored as ids: the library is the single source of what each standard says.
+  standards: taskTool('standards', async (t) => (await pickStandards(t.source, options)).map((e) => e.id)),
   draft: taskTool('draft', async (t) => {
-    const draft = await makeTask(t.source, options);
+    const draft = await makeTask(t.source, { ...options, standards: (t.build.standards || []).map(entry).filter(Boolean) });
     updateTask(t.id, (cur) => Object.assign(cur, draft));
     return { title: draft.title, planted_errors: draft.planted_errors.length };
   }),

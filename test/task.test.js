@@ -52,3 +52,19 @@ test('the reply shape can be turned into an output format for the model', () => 
   const f = zodOutputFormat(z.object({ lines: z.array(z.object({ id: z.string(), level: z.enum(['L1', 'L2']), points: z.number() })) }));
   assert.equal(f.type, 'json_schema');
 });
+
+test('a scoring guide may only cite standards and clauses that are really in the pack', async () => {
+  const { checkRubric, writeRubric } = await import('../src/task.js');
+  const standards = [{ id: 'US-OSHA-1910-147', code: '29 CFR 1910.147', title: 'Lockout/tagout', jurisdiction: 'US federal', status: 'in force', key_points: [{ kind: 'step', clause: '(c)(4)', point: 'Written energy control procedures.' }] }];
+  const line = (id, basis_id = 'task', basis_clause = '') => ({ id, title: 't', good_looks_like: 'g', weight: 25, depends_on: [], basis_id, basis_clause });
+  assert.deepEqual(checkRubric([line('r1'), line('r2', 'US-OSHA-1910-147', '(c)(4)'), line('r3'), line('r4')], standards), []);
+  assert.match(checkRubric([line('r1'), line('r2', 'ISO-99999', '1.1'), line('r3'), line('r4')], standards).join(' '), /not in the pack/);
+  assert.match(checkRubric([line('r1'), line('r2', 'US-OSHA-1910-147', '(z)(9)'), line('r3'), line('r4')], standards).join(' '), /not one of its listed clauses/);
+  // an invented citation is sent back once with the reason, and the corrected guide is accepted
+  const ask = fakeAsk({ rubric: [{ rubric: [line('r1'), line('r2', 'ISO-99999', '1.1'), line('r3'), line('r4')] }], rubric_retry: [{ rubric: [line('r1'), line('r2', 'US-OSHA-1910-147', '(c)(4)'), line('r3'), line('r4')] }] });
+  const out = await writeRubric(task, { ask, standards });
+  assert.match(ask.calls[1].user, /ISO-99999/);
+  assert.deepEqual(out[1].basis, { id: 'US-OSHA-1910-147', clause: '(c)(4)' });
+  assert.equal(out[0].basis, null);
+  assert.equal(out.reduce((a, r) => a + r.weight, 0), 100);
+});

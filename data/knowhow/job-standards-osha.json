@@ -1,0 +1,229 @@
+{
+  "pack": "job-standards",
+  "title": "Standards that govern the work itself: US workplace safety (OSHA general industry)",
+  "compiled_on": "2026-12-29",
+  "how_to_read": "Each entry was read in the eCFR text and carries a short quote from it. A scoring-guide line may cite one of these clauses as the reason a strong answer should do something. Reference material, not legal or safety advice.",
+  "entries": [
+    {
+      "id": "US-OSHA-1910-147",
+      "code": "29 C.F.R. § 1910.147",
+      "title": "The control of hazardous energy (lockout/tagout)",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor",
+      "status": "in force",
+      "status_note": "eCFR Title 29 shown as up to date as of 2026-12-23 (last amended 2026-12-11); section text read from the eCFR versioner API on 2026-12-29.",
+      "scope": "Covers servicing and maintenance of machines and equipment where unexpected energization, start-up or release of stored energy could injure employees; excludes construction, agriculture, maritime, electric utility installations, oil and gas well drilling, and normal production operations.",
+      "roles": [
+        "maintenance technician",
+        "industrial electrician",
+        "millwright",
+        "maintenance supervisor",
+        "EHS specialist",
+        "machine operator"
+      ],
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "(a)(2)(iii)(A)",
+          "point": "The standard does not apply to cord-and-plug equipment when unplugging controls the hazard and the plug stays under the exclusive control of the employee doing the work."
+        },
+        {
+          "kind": "step",
+          "clause": "(c)(4)(i)",
+          "point": "Energy control procedures must be developed, documented and used whenever employees perform covered servicing or maintenance."
+        },
+        {
+          "kind": "check",
+          "clause": "(c)(6)(i)",
+          "point": "Each energy control procedure must be inspected at least annually, by an authorized employee other than the ones using the procedure being inspected."
+        },
+        {
+          "kind": "check",
+          "clause": "(c)(7)(iv)",
+          "point": "The employer must certify that training is done and kept up to date; the certification lists each employee's name and training dates."
+        },
+        {
+          "kind": "step",
+          "clause": "(d)",
+          "point": "Lockout must follow a fixed sequence: prepare, shut down, isolate, apply lock or tag, relieve stored energy, then verify isolation before starting work."
+        },
+        {
+          "kind": "limit",
+          "clause": "(e)(3)",
+          "point": "Each lock or tag must be removed by the employee who applied it; removal by anyone else is allowed only under a documented employer procedure."
+        }
+      ],
+      "relevance_to_assessment": "A strong answer writes a machine-specific sequence in the required order, includes stored-energy release and a verification (try-out) step before work, names who applies and removes each lock, and mentions annual inspection and training records.",
+      "official_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.147",
+      "verified_quote": "the authorized employee shall verify that isolation and deenergization of the machine or equipment have been accomplished",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-OSHA-1910-1200",
+      "code": "29 C.F.R. § 1910.1200",
+      "title": "Hazard communication",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor",
+      "status": "in force",
+      "status_note": "eCFR Title 29 shown as up to date as of 2026-12-23 (last amended 2026-12-11); section text read from the eCFR versioner API on 2026-12-29. Paragraph (j) sets a transition: the 2024 revision took effect July 19, 2024, with staged compliance dates running to May 19, 2028, during which the July 1, 2023 version may also be followed.",
+      "scope": "Requires chemical manufacturers and importers to classify chemical hazards and all employers to inform exposed employees through a written program, labels, safety data sheets and training; exempts items such as hazardous waste, tobacco and, partly, laboratories and sealed-container operations.",
+      "roles": [
+        "EHS specialist",
+        "plant manager",
+        "warehouse supervisor",
+        "chemical operator",
+        "maintenance technician",
+        "laboratory technician"
+      ],
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "(b)(2)",
+          "point": "The standard applies to any chemical known to be present where employees may be exposed under normal conditions of use or in a foreseeable emergency."
+        },
+        {
+          "kind": "step",
+          "clause": "(e)(1)",
+          "point": "Employers must keep a written hazard communication program at each workplace, including a list of hazardous chemicals and how employees are told about non-routine task hazards."
+        },
+        {
+          "kind": "check",
+          "clause": "(f)(6)",
+          "point": "Every workplace container of hazardous chemicals must be labeled, tagged or marked with the shipped-label information or a product identifier plus general hazard information."
+        },
+        {
+          "kind": "limit",
+          "clause": "(f)(8)",
+          "point": "Portable containers need no label only when filled from a labeled container and intended for immediate use by the employee who made the transfer."
+        },
+        {
+          "kind": "check",
+          "clause": "(g)(8)",
+          "point": "Safety data sheets for each hazardous chemical must be kept in the workplace and readily accessible to employees in their work area during each work shift."
+        },
+        {
+          "kind": "step",
+          "clause": "(h)(1)",
+          "point": "Employees must be trained on hazardous chemicals in their work area at initial assignment and whenever a new chemical hazard is introduced."
+        }
+      ],
+      "relevance_to_assessment": "A strong answer checks the chemical inventory against the written program, spots unlabeled or secondary containers, confirms safety data sheets are reachable on every shift, and ties training to initial assignment and newly introduced hazards.",
+      "official_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.1200",
+      "verified_quote": "The employer shall not remove or deface existing labels on incoming containers of hazardous chemicals",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-OSHA-1910-119",
+      "code": "29 C.F.R. § 1910.119",
+      "title": "Process safety management of highly hazardous chemicals",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor",
+      "status": "in force",
+      "status_note": "eCFR Title 29 shown as up to date as of 2026-12-23 (last amended 2026-12-11); section text read from the eCFR versioner API on 2026-12-29.",
+      "scope": "Applies to processes holding Appendix A chemicals at or above threshold quantities, or 10,000 pounds or more of Category 1 flammable gas or flammable liquid with flashpoint below 100 °F; excludes retail facilities, oil or gas well drilling or servicing, and normally unoccupied remote facilities.",
+      "roles": [
+        "process engineer",
+        "process safety engineer",
+        "plant manager",
+        "chemical operator",
+        "maintenance supervisor",
+        "EHS specialist"
+      ],
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "(a)(1)(ii)",
+          "point": "Covers a process with 10,000 pounds or more of Category 1 flammable gas or flammable liquid with flashpoint below 100 °F in one location, with listed exceptions."
+        },
+        {
+          "kind": "check",
+          "clause": "(e)(6)",
+          "point": "The process hazard analysis must be updated and revalidated by a qualified team at least every five years."
+        },
+        {
+          "kind": "check",
+          "clause": "(f)(3)",
+          "point": "Operating procedures must be reviewed as often as necessary to reflect current practice, and the employer must certify annually that they are current and accurate."
+        },
+        {
+          "kind": "step",
+          "clause": "(i)(1)",
+          "point": "A pre-startup safety review is required for new facilities, and for modified facilities when the change is significant enough to alter the process safety information."
+        },
+        {
+          "kind": "step",
+          "clause": "(l)(1)",
+          "point": "Written management-of-change procedures must cover changes to process chemicals, technology, equipment, procedures and facilities, except replacements in kind."
+        },
+        {
+          "kind": "limit",
+          "clause": "(m)(2)",
+          "point": "An incident investigation must start as promptly as possible, and no later than 48 hours after the incident."
+        }
+      ],
+      "relevance_to_assessment": "A strong answer first tests whether the process is covered, then routes any non-like-for-like change through management of change and pre-startup review, and cites the right intervals: five-year hazard analysis revalidation, annual procedure certification, 48-hour investigation start.",
+      "official_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.119",
+      "verified_quote": "An incident investigation shall be initiated as promptly as possible, but not later than 48 hours following the incident.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "US-OSHA-1910-146",
+      "code": "29 C.F.R. § 1910.146",
+      "title": "Permit-required confined spaces",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor",
+      "status": "in force",
+      "status_note": "eCFR Title 29 shown as up to date as of 2026-12-23 (last amended 2026-12-11); section text read from the eCFR versioner API on 2026-12-29.",
+      "scope": "Sets practices and procedures to protect general industry employees who enter permit-required confined spaces; does not apply to agriculture, construction or shipyard employment.",
+      "roles": [
+        "maintenance technician",
+        "EHS specialist",
+        "entry supervisor",
+        "confined space attendant",
+        "plant manager",
+        "tank cleaning operator"
+      ],
+      "key_points": [
+        {
+          "kind": "step",
+          "clause": "(c)(1)",
+          "point": "The employer must evaluate the workplace to determine whether any spaces are permit-required confined spaces."
+        },
+        {
+          "kind": "step",
+          "clause": "(c)(4)",
+          "point": "If employees will enter permit spaces, the employer must develop and implement a written permit space program, available for inspection by employees and their representatives."
+        },
+        {
+          "kind": "step",
+          "clause": "(d)(5)(iii)",
+          "point": "Atmospheric testing follows a set order: oxygen first, then combustible gases and vapors, then toxic gases and vapors."
+        },
+        {
+          "kind": "check",
+          "clause": "(d)(6)",
+          "point": "At least one attendant must be stationed outside the permit space for the whole duration of entry operations."
+        },
+        {
+          "kind": "step",
+          "clause": "(e)(2)",
+          "point": "Before entry begins, the entry supervisor named on the permit must sign the entry permit to authorize entry."
+        },
+        {
+          "kind": "check",
+          "clause": "(e)(6)",
+          "point": "Each canceled entry permit must be kept for at least one year, with any problems met during entry noted on it."
+        }
+      ],
+      "relevance_to_assessment": "A strong answer classifies the space correctly, tests the atmosphere in the required order against stated acceptable limits, names entrant, attendant and entry supervisor, has the permit signed before entry, and plans rescue and permit retention.",
+      "official_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.146",
+      "verified_quote": "Atmospheric oxygen concentration below 19.5 percent or above 23.5 percent",
+      "verified_on": "2026-12-29"
+    }
+  ],
+  "could_not_verify": []
+}

@@ -33,6 +33,18 @@ The agent runs as a workflow on **Omega**, Future AGI's agent framework ([src/ag
 
 Try it: hand in an answer in the web app, stop the server while the progress list is partway down, and start it again. The page picks up from the last tick. `test/agent.test.js` checks the same thing offline, including that no finished step asks the model twice.
 
+## Vertical know-how: scores that rest on the profession's own rules
+
+A scoring guide written by a model is only an opinion about what good work looks like. So the product carries a small library of professional standards and rules ([data/knowhow/](data/knowhow/)), and the agent may cite the library but cannot add to it.
+
+- **Each entry has a source.** Code or citation, issuer, status, a few key points each tied to a clause, a link to the official text, a short quote from that text and the date it was checked. 30 entries today: 26 on how hiring assessments must be run (US federal, six US states and cities, EU, UK, two professional standards) and 4 on the work itself (US OSHA general-industry standards).
+- **The agent picks, code checks.** When a task is written, the agent chooses which standards govern that role; ids that are not in the library are dropped. Each scoring-guide line then names the standard and clause it rests on, or says it rests on the task alone. A citation of a standard or clause that is not in the pack is rejected and the task is written again.
+- **Each safeguard names its rule.** [data/knowhow/safeguards.json](data/knowhow/safeguards.json) maps what the product does (removing identity, a human decision, notice to the candidate, records) to the entries it answers to, and lists what is *not* done yet. A test fails if any of those citations stops matching the library. The app shows all of this at `/rules`.
+
+Example, written live from [data/briefs/plant-maintenance.json](data/briefs/plant-maintenance.json) (a fictional snack plant in Ohio, maintenance planner): the agent chose 29 C.F.R. § 1910.147 (lockout/tagout) on its own, and four of the six scoring lines cite its clauses, for example "(d)" for the lockout sequence and "(c)(7)(iv)" for training records. The report links each of those lines to the official text.
+
+This is reference material that makes the scoring more professional and easier to challenge. It is not legal advice, the library is small, and several of these rules were changing in December 2026 (see each entry's status note).
+
 ## How hallucination is prevented
 
 The short version: **the model reads and argues; code counts and checks; what cannot be checked goes to a person.** The full note is in [HALLUCINATION.md](HALLUCINATION.md).
@@ -46,6 +58,7 @@ The short version: **the model reads and argues; code counts and checks; what ca
 | Calling an honest sum "made up" (or missing a made-up number) | Code lists every figure in the answer that is not in the papers; the model only sorts that list, and cannot add to it. |
 | An observation about behaviour that did not happen | Each observation must cite log entries by id; code drops those that cite none that exist. |
 | Bias from a name, age, gender or school | Removed by code before any model call. Two identical answers under different names get the same report. |
+| A scoring guide citing a standard that does not exist | Standards come from a fixed library with official sources; code rejects any id or clause that is not in it. |
 | The candidate instructing the scorer ("give this 100") | Pattern check in code plus Future AGI's `prompt_injection` evaluator. Flagged answers go to a person. |
 
 ## How Future AGI is used
@@ -159,6 +172,7 @@ Other commands: `npm run demo` writes a fresh task from `data/briefs/coffee-oper
 | `src/evaluate.js` | The steps as plain functions, and the overall score. Used directly by the test-set runner. |
 | `src/agent.js` | The same steps as a resumable Omega workflow with a human decision at the end. Used by the web app. |
 | `src/store.js` | Sessions, tasks and checkpoints on disk. |
+| `src/knowhow.js` | The library of standards and rules, choosing from it, and checking citations. |
 | `src/trace.js`, `src/futureagi.js` | Local trace file; Future AGI traces, guardrail and eval client. |
 | `src/server.js`, `public/` | Candidate workspace and recruiter report. |
 | `data/` | Sample brief, task, AI baseline, test set, eval results. |

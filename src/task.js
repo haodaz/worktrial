@@ -24,6 +24,8 @@ const TaskSchema = z.object({
     weight: z.number(),
     depends_on: z.array(z.string()),
     rewards_spotting_error: z.boolean(),
+    basis_id: z.string(),      // id of a professional standard in the pack, or "task"
+    basis_clause: z.string(),  // the clause of that standard, or ""
   })),
 });
 
@@ -31,7 +33,7 @@ const SYSTEM = `You design short work-sample tasks for hiring. A candidate does 
 Use only facts from the company brief. Any figure you have to invent must be plausible for a company of that size.
 Write in plain English. Do not address the candidate by any personal detail.`;
 
-const instructions = (brief, role) => `## Company brief
+const instructions = (brief, role, standards = []) => `## Company brief
 ${brief}
 
 ## Role
@@ -44,10 +46,13 @@ ${role}
 - materials: 2 or 3 papers the candidate would really be given (a table, an email, a short report). Ids m1, m2, m3. Each 100 to 300 words. Tables as Markdown tables.
 - planted_errors: plant exactly one or two wrong numbers in the materials, the kind a careful person catches by checking one paper against another or by redoing a sum. For each: material_id, wrong_text (copied character for character from that material, 3 to 12 words including the wrong number), right_text (what it should say), how_to_spot (one sentence). The materials themselves must not point out the error.
 - rubric: 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), rewards_spotting_error (true for the line that rewards catching a planted error; at least one line must be true).
-  Order the lines so that foundations come first: understands the problem, checks the data, analyses, recommends.`;
+  Order the lines so that foundations come first: understands the problem, checks the data, analyses, recommends.
+  Each line also has basis_id and basis_clause, explained below.
+
+${standardsBlock(standards)}${standards.length ? '\nBuild the task so that at least one of these standards matters to doing it well, and let the materials contain what a candidate needs in order to apply it. Do not quote the standard in the materials: a strong candidate should know to reach for it.' : ''}`;
 
 // Rules a task must pass before anyone sees it. Returns a list of problems; empty means fine.
-export function checkTask(t) {
+export function checkTask(t, standards = []) {
   const problems = [];
   const mats = new Map((t.materials || []).map((m) => [m.id, m]));
   if (mats.size < 2) problems.push('There must be at least 2 materials.');
@@ -65,9 +70,21 @@ export function checkTask(t) {
   for (const r of t.rubric || []) {
     if (!(r.weight > 0)) problems.push(`Rubric line ${r.id} has no weight.`);
     for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Rubric line ${r.id} depends on "${d}", which is not another line.`);
+    problems.push(...checkBasis(r, standards));
   }
+  if (standards.length && !(t.rubric || []).some((r) => r.basis_id && r.basis_id !== 'task')) problems.push('Standards were supplied but no rubric line cites one. At least one line must rest on a listed standard and clause.');
   return problems;
 }
+
+// A cited standard and clause must really be in the pack. "task" (or nothing) means the line rests on the task itself.
+export function checkBasis(r, standards = []) {
+  if (!r.basis_id || r.basis_id === 'task') return [];
+  const s = standards.find((x) => x.id === r.basis_id);
+  if (!s) return [`Line ${r.id} cites "${r.basis_id}", which is not in the pack of standards. Cite a standard from the pack, or use "task".`];
+  if (!s.key_points.some((k) => k.clause === r.basis_clause)) return [`Line ${r.id} cites clause "${r.basis_clause}" of ${s.id}, which is not one of its listed clauses (${s.key_points.map((k) => k.clause).join('; ')}).`];
+  return [];
+}
+const withBasis = (rubric) => rubric.map((r) => ({ ...r, basis: !r.basis_id || r.basis_id === 'task' ? null : { id: r.basis_id, clause: r.basis_clause } }));
 
 // Weights always add up to exactly 100, whatever the model wrote.
 export function fixWeights(rubric) {
@@ -78,16 +95,16 @@ export function fixWeights(rubric) {
   return out;
 }
 
-export async function makeTask({ brief, role }, { ask = realAsk } = {}) {
-  return span('task', { kind: 'step', role }, async (rec) => {
-    let user = instructions(brief, role);
+export async function makeTask({ brief, role }, { ask = realAsk, standards = [] } = {}) {
+  return span('task', { kind: 'step', role, standards: standards.length }, async (rec) => {
+    let user = instructions(brief, role, standards);
     for (let attempt = 1; attempt <= 2; attempt++) {
       const draft = await ask({ step: attempt === 1 ? 'task' : 'task_retry', system: SYSTEM, user, schema: TaskSchema });
-      const problems = checkTask(draft);
+      const problems = checkTask(draft, standards);
       rec.attempts = attempt;
       rec.problems = problems;
-      if (!problems.length) return { ...draft, role, rubric: fixWeights(draft.rubric) };
-      user = `${instructions(brief, role)}\n\n## Your previous draft was rejected by an automatic check\n${problems.map((p) => `- ${p}`).join('\n')}\nWrite the whole task again and fix these.`;
+      if (!problems.length) return { ...draft, role, rubric: withBasis(fixWeights(draft.rubric)), standards };
+      user = `${instructions(brief, role, standards)}\n\n## Your previous draft was rejected by an automatic check\n${problems.map((p) => `- ${p}`).join('\n')}\nWrite the whole task again and fix these.`;
     }
     throw new Error(`The task failed its checks twice: ${rec.problems.join(' ')}`);
   });
@@ -96,4 +113,50 @@ export async function makeTask({ brief, role }, { ask = realAsk } = {}) {
 // What the candidate is allowed to see: no scoring guide, no list of planted errors.
 export function candidateView(t) {
   return { title: t.title, brief: t.brief, deliverable: t.deliverable, materials: t.materials };
+}
+
+// ---- A scoring guide for a task that already exists.
+// Many real tasks arrive with a brief and materials but no scoring guide. The agent writes one; code
+// checks it the same way (4 to 6 lines, weights to 100, dependencies point at real lines, and, when a
+// pack of professional standards is supplied, every cited standard and clause really is in the pack).
+const RubricSchema = z.object({
+  rubric: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    good_looks_like: z.string(),
+    weight: z.number(),
+    depends_on: z.array(z.string()),
+    basis_id: z.string(),      // id of a standard in the pack, or "task" when the line rests on the task itself
+    basis_clause: z.string(),  // the clause of that standard, or "" for "task"
+  })),
+});
+
+export function checkRubric(rubric, standards = []) {
+  const problems = [];
+  const ids = new Set(rubric.map((r) => r.id));
+  if (ids.size < 4 || ids.size > 6 || ids.size !== rubric.length) problems.push('The scoring guide must have 4 to 6 lines with different ids.');
+  for (const r of rubric) {
+    if (!(r.weight > 0)) problems.push(`Line ${r.id} has no weight.`);
+    for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Line ${r.id} depends on "${d}", which is not another line.`);
+    problems.push(...checkBasis(r, standards));
+  }
+  return problems;
+}
+
+const standardsBlock = (standards) => (standards.length ? `## Professional standards you may cite (only these)\n${standards.map((s) => `### ${s.id} · ${s.code} · ${s.title} (${s.jurisdiction}; ${s.status})\n${s.key_points.map((k) => `- clause "${k.clause}": ${k.point}`).join('\n')}`).join('\n\n')}\n\nWhere a line of the guide tests something one of these clauses requires, set basis_id to the standard's id and basis_clause to the clause exactly as written above. Do not cite anything that is not listed. Where a line rests only on the task, set basis_id to "task" and basis_clause to "".` : 'No pack of standards was supplied: set basis_id to "task" and basis_clause to "" on every line.');
+
+export async function writeRubric(task, { ask = realAsk, standards = [] } = {}) {
+  return span('rubric', { kind: 'step', standards: standards.length }, async (rec) => {
+    const base = `## The task\n${task.title}\n${task.brief}\nHand in: ${task.deliverable}\n\n## Materials the candidate is given\n${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}\n\n${standardsBlock(standards)}\n\n## What to produce\nA scoring guide of 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), basis_id and basis_clause. Order the lines so that foundations come first. Write in the language of the task.`;
+    let user = base;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const { rubric } = await ask({ step: attempt === 1 ? 'rubric' : 'rubric_retry', schema: RubricSchema, user,
+        system: 'You write scoring guides for hiring work tasks. A guide says what a strong answer does, line by line, so that a scorer can find evidence for each line in the answer. Use only the task, its materials and the standards you are given.' });
+      const problems = checkRubric(rubric, standards);
+      rec.attempts = attempt; rec.problems = problems;
+      if (!problems.length) return withBasis(fixWeights(rubric));
+      user = `${base}\n\n## Your previous guide was rejected by an automatic check\n${problems.map((p) => `- ${p}`).join('\n')}\nWrite the whole guide again and fix these.`;
+    }
+    throw new Error(`The scoring guide failed its checks twice: ${rec.problems.join(' ')}`);
+  });
 }

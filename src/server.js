@@ -14,6 +14,7 @@ const { candidateView } = await import('./task.js');
 const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, ROOT: root } = await import('./store.js');
 const { runEvaluation, runTaskBuild, unfinished, unfinishedTasks, STEPS, TASK_STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
+const { library, safeguards, entry: standard } = await import('./knowhow.js');
 
 const PUBLIC = path.join(root, 'public');
 const PORT = Number(process.env.PORT) || 4173;
@@ -71,6 +72,7 @@ const routes = {
   },
 
   'GET /api/tasks': () => listTasks().map((t) => ({ id: t.id, status: t.status, title: t.title || null, role: t.role || t.source?.role || '', error: t.error || null,
+    standards: (t.standards || []).map((e) => e.code),
     baseline: t.baseline?.result?.total ?? null, planted_errors: t.planted_errors?.length ?? null,
     progress: TASK_STEPS.map(([key, label]) => ({ key, label, done: t.status === 'ready' || t.build?.[key] !== undefined })) })),
 
@@ -93,6 +95,9 @@ const routes = {
     return { ok: true };
   },
 
+  // The know-how library and the map from each safeguard to the rules behind it.
+  'GET /api/rules': () => ({ ...safeguards(), entries: library().map(({ id, code, title, jurisdiction, kind, status, status_note, scope, key_points, official_url, reader_url, verified_on, pack }) => ({ id, code, title, jurisdiction, kind, status, status_note, scope, key_points, url: reader_url || official_url, verified_on, pack })) }),
+
   'GET /api/sessions': () => listSessions().map(summary).sort((a, b) => a.id.localeCompare(b.id)),
 
   'POST /api/sessions': async (req) => {
@@ -114,7 +119,7 @@ const routes = {
     const { eval: saved, ...rest } = s;   // the working state stays on the server; the page gets the report and the progress
     const progress = STEPS.map(([key, label]) => ({ key, label, done: key === 'report' ? Boolean(s.report) : saved?.[key] !== undefined || Boolean(saved?.same_work_as && saved?.prepare) }));
     const task = taskOf(s), base = task.baseline?.result;
-    return { ...rest, progress, decisions: DECISIONS, task: { id: task.id, title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric, planted_errors: task.planted_errors }, baseline: base ? { total: base.total, lines: base.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
+    return { ...rest, progress, decisions: DECISIONS, task: { id: task.id, title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric.map((r) => { const e = r.basis ? standard(r.basis.id) : null; return e ? { ...r, basis: { ...r.basis, code: e.code, title: e.title, url: e.reader_url || e.official_url, point: e.key_points.find((k) => k.clause === r.basis.clause)?.point || '' } } : r; }), planted_errors: task.planted_errors }, baseline: base ? { total: base.total, lines: base.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
   },
 
   'POST /api/sessions/:id/events': async (req, id) => {
@@ -214,7 +219,7 @@ http.createServer(async (req, res) => {
       return Array.isArray(out) && out.length === 2 && typeof out[0] === 'number' ? send(res, out[0], out[1]) : send(res, 200, out);
     }
     if (req.method !== 'GET') return send(res, 404, { error: 'Not found.' });
-    const page = { '/': 'index.html', '/work': 'work.html', '/report': 'report.html' }[url.pathname] || url.pathname.slice(1);
+    const page = { '/': 'index.html', '/work': 'work.html', '/report': 'report.html', '/rules': 'rules.html' }[url.pathname] || url.pathname.slice(1);
     const target = path.join(PUBLIC, path.normalize(page));
     if (!target.startsWith(PUBLIC) || !existsSync(target)) return send(res, 404, 'Not found', 'text/plain');
     return send(res, 200, readFileSync(target, 'utf8'), TYPES[path.extname(target)] || 'text/plain');
