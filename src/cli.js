@@ -4,7 +4,7 @@
 //   node src/cli.js score <task.json> <answer.md>  score one answer
 //   node src/cli.js demo  [brief.json]             task -> AI baseline -> scored, in one go
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { setTraceFile } from './trace.js';
+import { setTraceFile, span } from './trace.js';
 
 try { process.loadEnvFile('.env'); } catch { /* no .env yet: the model call will say so */ }
 const { makeTask } = await import('./task.js');
@@ -40,7 +40,7 @@ try {
     const result = await scoreAnswer(readJson(a), readFileSync(b, 'utf8'));
     printResult(result);
     save('runs/result.json', result);
-  } else if (cmd === 'demo') {
+  } else if (cmd === 'demo') await span('run.demo', { kind: 'run' }, async () => {
     console.log('1/2  Writing the task...');
     const task = await makeTask(readJson(a || 'data/brief.json'));
     console.log(`     ${task.title}`);
@@ -51,7 +51,8 @@ try {
     printResult(base.result);
     save('runs/baseline.json', base);
     console.log('\nTrace of every step: runs/trace.jsonl');
-  } else {
+  });
+  else {
     console.log('Commands: task [brief.json] | score <task.json> <answer.md> | demo [brief.json]');
   }
 } catch (e) {

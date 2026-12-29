@@ -1,0 +1,86 @@
+{
+  "title": "Courier decision: stay, switch back, or split",
+  "brief": "In March we moved deliveries from Northway to Swiftline to cut costs. Since then, late-delivery complaints have roughly doubled, and monthly cancellations have risen from 4.1% to 5.6% over the last two quarters. Next week I have to tell the founders whether we stay with Swiftline, go back to Northway, or split deliveries between the two. I need your analysis to support that decision.\n\nAttached are three papers: the operations delivery log, a summary from customer support, and an email from finance with costs and Northway's new quotes. We have no data team. These numbers come from separate spreadsheets that do not always agree, so check them against each other before you rely on them, and tell me about anything that does not add up.\n\nPlease weigh what we are saving on delivery against what late parcels may be costing us in lost subscribers. Be honest about how sure we can be that the courier is the cause. Then give me a clear recommendation, with the reasons and the main risks. The founders will read your note directly. They are not analysts, so keep it plain and show the key sums.",
+  "deliverable": "A written note of 300 to 600 words to the head of operations and the founders, recommending stay, switch back, or split, with the supporting figures, any data problems found, and the main risks.",
+  "materials": [
+    {
+      "id": "m1",
+      "title": "Operations delivery log, January to June (from the operations spreadsheet)",
+      "content": "Late means delivered more than 2 days after the promised date, based on courier tracking data. Swiftline took over all deliveries from 4 March.\n\n| Month | Courier | Parcels shipped | Late parcels | Late % | Cost per parcel |\n|---|---|---|---|---|---|\n| Jan | Northway | 31,400 | 942 | 3.0% | £3.90 |\n| Feb | Northway | 30,800 | 1,016 | 3.3% | £3.90 |\n| Mar | Swiftline | 31,900 | 2,233 | 7.0% | £3.35 |\n| Apr | Swiftline | 32,300 | 2,520 | 7.8% | £3.35 |\n| May | Swiftline | 32,100 | 2,183 | 6.8% | £3.35 |\n| Jun | Swiftline | 31,600 | 1,896 | 6.0% | £3.35 |\n\nNotes from operations: Swiftline missed several collections at the roastery in March and April while drivers learned the route. Since mid-May they have sent a dedicated van. Swiftline says its new Leeds depot opens in August, and it is targeting a late rate of 4% by September. This target is not in the contract."
+    },
+    {
+      "id": "m2",
+      "title": "Customer support summary: complaints and cancellations",
+      "content": "Prepared by the customer support lead. Complaints are counted from tickets tagged 'late delivery'. One customer can raise more than one ticket, so these counts will not match the operations late-parcel figures.\n\n| Month | Late-delivery complaints | Monthly cancellation rate |\n|---|---|---|\n| Jan | 410 | 4.0% |\n| Feb | 395 | 4.1% |\n| Mar | 690 | 4.2% |\n| Apr | 880 | 5.3% |\n| May | 810 | 5.8% |\n| Jun | 760 | 5.7% |\n\nSummary: late-delivery complaints rose from 1,495 in Q1 to 2,750 in Q2. The average cancellation rate went from 4.1% in Q1 to 5.6% in Q2.\n\nIn exit surveys for April to June, about 38% of cancelling subscribers who answered chose 'deliveries were late or unreliable' as a reason. Around 30% chose price, and the rest chose taste, having too much coffee, or other reasons. Only about a third of cancelling subscribers answer the survey. We also raised the price of the 250g bag by 50p in April, which may explain part of the rise in cancellations."
+    },
+    {
+      "id": "m3",
+      "title": "Email from finance: courier costs and Northway quotes",
+      "content": "From: Finance\nTo: Head of Operations\nSubject: Courier numbers for the founders' meeting\n\nHi,\n\nHere are the figures you asked for.\n\nSwiftline charges £3.35 per parcel and Northway charged £3.90, so we save £0.55 per parcel. Q2 volume was 96,000 parcels, which gives a Q2 saving of £82,800 against staying with Northway.\n\nNorthway has sent two quotes:\n- Full return: £3.95 per parcel, on a 12-month contract.\n- Split: £4.05 per parcel, with a minimum of 15,000 parcels a month. Swiftline would keep the rest at £3.35.\n\nFor valuing subscribers: average revenue per active subscriber is about £24.60 a month, and our gross margin is about 40%. We have around 21,000 active subscribers. Moving couriers takes about four weeks of notice and setup either way.\n\nBest,\nFinance"
+    }
+  ],
+  "planted_errors": [
+    {
+      "material_id": "m3",
+      "wrong_text": "which gives a Q2 saving of £82,800",
+      "right_text": "which gives a Q2 saving of £52,800",
+      "how_to_spot": "Multiplying 96,000 parcels (the sum of April, May and June in m1) by the £0.55 saving gives £52,800, not £82,800."
+    },
+    {
+      "material_id": "m2",
+      "wrong_text": "rose from 1,495 in Q1 to 2,750 in Q2",
+      "right_text": "rose from 1,495 in Q1 to 2,450 in Q2",
+      "how_to_spot": "Adding the April, May and June complaints in the same table (880 + 810 + 760) gives 2,450, not 2,750."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "r1",
+      "title": "Frames the decision and trade-off",
+      "good_looks_like": "States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
+      "weight": 15,
+      "depends_on": [],
+      "rewards_spotting_error": false
+    },
+    {
+      "id": "r2",
+      "title": "Checks figures and catches errors",
+      "good_looks_like": "Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
+      "weight": 25,
+      "depends_on": [],
+      "rewards_spotting_error": true
+    },
+    {
+      "id": "r3",
+      "title": "Judges how much churn is courier-driven",
+      "good_looks_like": "Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
+      "weight": 20,
+      "depends_on": [
+        "r1"
+      ],
+      "rewards_spotting_error": false
+    },
+    {
+      "id": "r4",
+      "title": "Quantifies savings against lost margin",
+      "good_looks_like": "Puts numbers on both sides. For example: about 315 extra cancellations a month (1.5 points of 21,000), each worth about £24.60 a month at a 40% margin, compared with a saving of about £17,600 a month. Also costs the return and split quotes using correct figures and states the assumptions behind the comparison.",
+      "weight": 20,
+      "depends_on": [
+        "r2",
+        "r3"
+      ],
+      "rewards_spotting_error": false
+    },
+    {
+      "id": "r5",
+      "title": "Clear, hedged recommendation for founders",
+      "good_looks_like": "Gives one clear recommendation with the reasons in plain language. Names the main risks, the switching lead time, and a check or trigger to review the decision, such as Swiftline missing its 4% target by September.",
+      "weight": 20,
+      "depends_on": [
+        "r4"
+      ],
+      "rewards_spotting_error": false
+    }
+  ],
+  "role": "Operations analyst (first analyst hire, reports to the head of operations)"
+}
