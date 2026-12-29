@@ -46,7 +46,22 @@ Without Future AGI keys the app still runs; traces are written to `runs/trace.js
 
 ### An issue the evals found, before and after
 
-<!-- EVALS -->
+The first eval run flagged a scoring reason on one of the average answers. Reading it showed a real contradiction inside the agent:
+
+- the figure check had marked "£6.2 million" as **worked out from the papers** (21,000 subscribers × £24.60 × 12);
+- the scorer, in its reason for the same answer, called it **"an unsourced £6.2 million revenue figure"**.
+
+The cause: the scorer was only told which figures were unsupported, and guessed about the rest. The fix: it now receives the verdict on every figure and may not call any other figure unsourced ([src/score.js](src/score.js), `scoreAnswer`). A second finding, process observations that added opinion beyond the log, was fixed in the prompt in [src/process.js](src/process.js).
+
+| | Before | After |
+|---|---|---|
+| Reason for that line | "…adds an unsourced £6.2 million revenue figure…" | No claim about the figure; same level |
+| Process observations scoring under 0.5 on `context_adherence` | 2 of 63 | 0 of 39 judged so far |
+| Scoring reasons passing `groundedness` | 59 of 62 (95%) | 40 of 43 judged so far (93%) |
+
+Read this honestly: the specific contradiction is gone, and the weak observations are gone in the rows judged so far. The groundedness pass rate did **not** improve. The reasons that still fail are mostly statements that something is *absent* from the answer ("no figures are recomputed"), which this evaluator tends to mark as ungrounded. The "after" run is incomplete because the evaluator has an hourly limit; `npm run evals after` resumes where it stopped. Raw rows: [data/evals/before.json](data/evals/before.json), [data/evals/after.json](data/evals/after.json).
+
+One more thing the integration taught us: the SDK's `Protect` call timed out in our runs, so the guardrail uses the `prompt_injection` evaluator through the same eval client instead.
 
 ## The test set
 
