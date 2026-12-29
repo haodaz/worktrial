@@ -2,7 +2,7 @@
 
 **A hiring agent that skips the CV. The candidate does one real piece of work; the agent scores it line by line, and code checks every piece of evidence the agent gives.**
 
-Built for Future AGI Hacks. Problem statement 03: Hiring and people.
+Built for Future AGI Hacks. Problem statement 03: Hiring and people. Track 1: Best agent for a real job (built on Omega).
 
 ## The problem
 
@@ -19,7 +19,19 @@ Work Trial replaces the CV with a 45-minute task taken from the job, and treats 
 5. **Checks the evidence.** Code searches the answer for every quote. A quote that is not there goes back once; if it is still not there, the line gets no points and is marked for human review.
 6. **Reviews the process.** Counts and flags come from the log by code. Written observations must point at numbered log entries, and code drops any that do not.
 7. **Scores how they worked with AI.** Four lines (asking, checking, keeping the judgement, making it their own), each needing a quote of the candidate's own words. Someone who never opened the assistant loses nothing.
-8. **Leaves the decision to a person.** The report is advice. Anything the agent could not verify is flagged for the recruiter instead of being scored.
+8. **Stops and waits for a person.** The report is advice. Anything the agent could not verify is flagged instead of scored, and the run does not close until a recruiter records a decision: advance, ask for a second look, or do not advance.
+
+## Stopped halfway, it still finishes
+
+The agent runs as a workflow on **Omega**, Future AGI's agent framework ([src/agent.js](src/agent.js)):
+
+`prepare → guard → figures → score → process → ai_use → report → [recruiter decides] → close`
+
+- After every step Omega produces a checkpoint and the app writes it to disk, along with that step's result.
+- If the process is stopped, the next start reads the checkpoint and carries on. Finished steps are not repeated; only the step that was cut off runs again.
+- At "recruiter decides" the workflow pauses on an Omega approval step. The decision made on the report page resumes it.
+
+Try it: hand in an answer in the web app, stop the server while the progress list is partway down, and start it again. The page picks up from the last tick. `test/agent.test.js` checks the same thing offline, including that no finished step asks the model twice.
 
 ## How hallucination is prevented
 
@@ -38,6 +50,7 @@ The short version: **the model reads and argues; code counts and checks; what ca
 
 ## How Future AGI is used
 
+- **Omega.** The agent's steps, checkpoints, resume and human-approval pause (see above).
 - **Observability (traceAI).** Every evaluation is one trace: `evaluate → guard, figures, score, process, ai_use`, with each model call nested under its step, plus token counts and cost. The steps also record their own facts (quotes found, weight awaiting review, fingerprint of the blinded work). See [src/futureagi.js](src/futureagi.js).
 - **Guardrail.** Before scoring, the candidate's text is sent to Future AGI's `prompt_injection` evaluator. See [src/guard.js](src/guard.js).
 - **Evals.** After a test-set run, `npm run evals` asks Future AGI to judge the agent's own claims: is each scoring reason grounded in the answer (`groundedness`), and does each process observation stay within the log (`context_adherence`)? See [src/fi-evals.js](src/fi-evals.js).
@@ -82,7 +95,7 @@ Last run: all 16 checks passed, and every quote behind a score was found word fo
 
 ## Run it
 
-Needs Node.js 22 or newer.
+Needs Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -106,12 +119,14 @@ Other commands: `npm run demo` writes a fresh task from `data/brief.json` and sc
 | `src/score.js` | Line-by-line scoring, quote checks, re-ask, totals. |
 | `src/process.js` | Counts, flags and log-tied observations. |
 | `src/aiuse.js` | Scores work with the assistant. |
-| `src/evaluate.js` | Runs the steps in order and adds up the overall score. |
+| `src/evaluate.js` | The steps as plain functions, and the overall score. Used directly by the test-set runner. |
+| `src/agent.js` | The same steps as a resumable Omega workflow with a human decision at the end. Used by the web app. |
+| `src/store.js` | Sessions, tasks and checkpoints on disk. |
 | `src/trace.js`, `src/futureagi.js` | Local trace file; Future AGI traces, guardrail and eval client. |
 | `src/server.js`, `public/` | Candidate workspace and recruiter report. |
 | `data/` | Sample brief, task, AI baseline, test set, eval results. |
 
-Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future AGI (`@traceai/fi-core`, `@future-agi/agent-learning-kit`).
+Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future AGI (`@future-agi/omega-core`, `@traceai/fi-core`, `@future-agi/agent-learning-kit`).
 
 ## Limits
 

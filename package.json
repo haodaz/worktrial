@@ -5,7 +5,7 @@
   "description": "A hiring agent that skips the CV: one real piece of work, scored line by line with checked evidence.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "test": "node --test",
@@ -19,6 +19,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@future-agi/agent-learning-kit": "^0.4.1",
+    "@future-agi/omega-core": "^1.17.0",
     "@opentelemetry/api": "^1.9.1",
     "@traceai/fi-core": "^1.4.2",
     "zod": "^4.0.0"

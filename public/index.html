@@ -38,6 +38,7 @@
 </div>
 <script type="module">
 import { $, esc, api } from '/app.js';
+const DECISION = { advance: 'advance', second_look: 'second look', decline: 'do not advance' };
 const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 async function load() {
   const list = await api('/api/sessions');
@@ -47,7 +48,7 @@ async function load() {
       <td><b>${esc(s.name || 'Unnamed')}</b></td>
       <td>${s.kind ? `<span class="chip">test · ${esc(KIND[s.kind] || s.kind)}</span>` : '<span class="chip blue">live</span>'}</td>
       <td class="num">${cell(s.answer)}</td><td class="num">${cell(s.ai_use)}</td><td class="num"><b>${cell(s.overall)}</b></td>
-      <td>${s.status === 'done' ? (s.review ? '<span class="chip warn">needs human review</span>' : '<span class="chip ok">scored</span>') : s.status === 'scoring' ? '<span class="spinner"></span> scoring' : s.status === 'failed' ? '<span class="chip bad">failed</span>' : '<span class="chip">in progress</span>'}
+      <td>${s.decision ? `<span class="chip blue">decided: ${esc(DECISION[s.decision] || s.decision)}</span> ` : s.status === 'awaiting_decision' ? '<span class="chip blue">waiting for your decision</span> ' : ''}${s.status === 'done' || s.status === 'awaiting_decision' ? (s.review ? '<span class="chip warn">needs human review</span>' : '<span class="chip ok">scored</span>') : s.status === 'scoring' ? '<span class="spinner"></span> the agent is working' : s.status === 'failed' ? '<span class="chip bad">stopped</span>' : '<span class="chip">in progress</span>'}
       ${s.same_work_as ? '<span class="chip blue">same work as another</span>' : ''}</td>
     </tr>`).join('') : '<tr><td colspan="6" class="muted">No submissions yet. Run <code>npm run testset</code> or try the task.</td></tr>';
   if (list.some((s) => s.status === 'scoring')) setTimeout(load, 4000);

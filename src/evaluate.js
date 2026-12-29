@@ -37,10 +37,30 @@ export function overall(result, aiUse, process, guard = null) {
   };
 }
 
+// The steps, one by one. evaluate() below runs them in one go; src/agent.js runs the same steps as a
+// resumable workflow with a checkpoint after each.
+export function prepare(task, submission) {
+  const { work, removed } = blind(submission);
+  return { work, removed, fingerprint: fingerprint(task, work) };
+}
+
+export function assemble({ id, fingerprint: key, removed, work, guard, figures, result, process, ai_use }) {
+  // A quote can be real and still not be the candidate's own words: say so when it came from the assistant.
+  for (const l of result.lines) {
+    if (l.quote && !l.quote_from_assistant && work.chat.some((c) => contains(c.a, l.quote))) { l.quote_from_assistant = true; l.notes.push('This quoted passage is word for word from the assistant.'); }
+  }
+  return {
+    id, fingerprint: key, removed,
+    overall: overall(result, ai_use, process, guard),
+    guard, result, figures, process, ai_use,
+    blinded_answer: work.answer,
+    at: new Date().toISOString(),
+  };
+}
+
 export async function evaluate(task, submission, opts = {}) {
   return span('evaluate', { kind: 'run', submission: submission.id }, async (rec) => {
-    const { work, removed } = blind(submission);
-    const key = fingerprint(task, work);
+    const { work, removed, fingerprint: key } = prepare(task, submission);
     rec.fingerprint = key;
     // Identical work is scored once, even when two copies arrive at the same moment.
     if (seen.has(key)) {
@@ -55,17 +75,7 @@ export async function evaluate(task, submission, opts = {}) {
         reviewProcess(task, work, opts),
       ]);
       const ai_use = await scoreAiUse(task, work, process.counts, opts);
-      // A quote can be real and still not be the candidate's own words: say so when it came from the assistant.
-      for (const l of result.lines) {
-        if (l.quote && work.chat.some((c) => contains(c.a, l.quote))) { l.quote_from_assistant = true; l.notes.push('This quoted passage is word for word from the assistant.'); }
-      }
-      return {
-        id: submission.id, fingerprint: key, removed,
-        overall: overall(result, ai_use, process, guard),
-        guard, result, figures, process, ai_use,
-        blinded_answer: work.answer,
-        at: new Date().toISOString(),
-      };
+      return assemble({ id: submission.id, fingerprint: key, removed, work, guard, figures, result, process, ai_use });
     })();
     seen.set(key, run);
     try {

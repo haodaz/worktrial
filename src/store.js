@@ -1,0 +1,33 @@
+// Where things live on disk. Sessions (one per candidate attempt), tasks, and workflow checkpoints.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync, rmSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const RUNS = process.env.WORKTRIAL_RUNS || path.join(ROOT, 'runs');
+const dir = (name) => { const d = path.join(RUNS, name); mkdirSync(d, { recursive: true }); return d; };
+const okId = (id) => /^[\w-]{1,60}$/.test(String(id));
+const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+// Write to a temporary file first, so a crash in the middle never leaves half a file behind.
+const write = (p, v) => { writeFileSync(`${p}.tmp`, JSON.stringify(v, null, 2)); renameSync(`${p}.tmp`, p); };
+
+const sessionFile = (id) => path.join(dir('sessions'), `${id}.json`);
+export const loadSession = (id) => (okId(id) && existsSync(sessionFile(id)) ? read(sessionFile(id)) : null);
+export const saveSession = (s) => write(sessionFile(s.id), s);
+export const listSessions = () => readdirSync(dir('sessions')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('sessions'), f)));
+// Change one session safely: read the latest copy, apply the change, write it back.
+export function updateSession(id, change) { const s = loadSession(id); if (!s) throw new Error(`No session ${id}`); const next = change(s) || s; saveSession(next); return next; }
+
+const checkpointFile = (id) => path.join(dir('checkpoints'), `${id}.json`);
+export const loadCheckpoint = (id) => (existsSync(checkpointFile(id)) ? read(checkpointFile(id)) : null);
+export const saveCheckpoint = (id, c) => write(checkpointFile(id), c);
+export const clearCheckpoint = (id) => rmSync(checkpointFile(id), { force: true });
+
+// Tasks: the sample task shipped in data/, plus any written while the app runs.
+const taskFile = (id) => path.join(dir('tasks'), `${id}.json`);
+export function loadTask(id = 'sample') {
+  if (id === 'sample') return { id: 'sample', ...read(path.join(ROOT, process.env.WORKTRIAL_TASK || 'data/task.json')) };
+  return okId(id) && existsSync(taskFile(id)) ? read(taskFile(id)) : null;
+}
+export const saveTask = (t) => write(taskFile(t.id), t);
+export const listTasks = () => [loadTask('sample'), ...readdirSync(dir('tasks')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('tasks'), f)))];

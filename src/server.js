@@ -3,33 +3,32 @@
 // activity log), and report pages for the recruiter. Plain Node, no framework.
 //   npm start   ->  http://localhost:4173
 import http from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { setTraceFile, span } from './trace.js';
 
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { ask, explain } = await import('./llm.js');
 const { candidateView } = await import('./task.js');
-const { evaluate } = await import('./evaluate.js');
+const { loadSession: load, saveSession: save, listSessions, loadTask, ROOT: root } = await import('./store.js');
+const { runEvaluation, unfinished, STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC = path.join(root, 'public');
-const SESSIONS = path.join(root, 'runs', 'sessions');
 const PORT = Number(process.env.PORT) || 4173;
-mkdirSync(SESSIONS, { recursive: true });
 setTraceFile(path.join(root, 'runs', 'trace.jsonl'));
 
-const task = JSON.parse(readFileSync(path.join(root, process.env.WORKTRIAL_TASK || 'data/task.json'), 'utf8'));
+const task = loadTask('sample');
 const baselinePath = path.join(root, 'data', 'baseline.json');
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
 
-const file = (id) => path.join(SESSIONS, `${id}.json`);
-const okId = (id) => /^[\w-]{1,40}$/.test(id);
-const load = (id) => (okId(id) && existsSync(file(id)) ? JSON.parse(readFileSync(file(id), 'utf8')) : null);
-const save = (s) => writeFileSync(file(s.id), JSON.stringify(s, null, 2));
+// Run the agent for one session in the background. It is safe to call again after a stop.
+function evaluateInBackground(id, extra) {
+  runEvaluation(id, extra).catch((e) => { console.error(`evaluation of ${id} stopped:`, explain(e)); const s = load(id); if (s && s.status === 'scoring') save({ ...s, status: 'failed', error: explain(e) }); });
+}
+watch((id, step, how) => console.log(`  ${id}  ${step}: ${how}`));
+
 const seconds = (s) => Math.round((Date.now() - new Date(s.startedAt).getTime()) / 1000);
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
@@ -57,6 +56,7 @@ function summary(s) {
   const r = s.report;
   return {
     id: s.id, name: s.profile?.name || '', kind: s.kind || null, status: s.status, startedAt: s.startedAt || null,
+    decision: s.decision?.choice || null,
     answer: r?.result.total ?? null, ai_use: r?.ai_use.used ? r.ai_use.total : null, overall: r?.overall.score ?? null,
     review: r?.overall.needs_human_review ?? false, same_work_as: r?.same_work_as || null,
   };
@@ -65,7 +65,7 @@ function summary(s) {
 const routes = {
   'GET /api/task': () => candidateView(task),
 
-  'GET /api/sessions': () => readdirSync(SESSIONS).filter((f) => f.endsWith('.json')).map((f) => summary(load(f.slice(0, -5)))).sort((a, b) => a.id.localeCompare(b.id)),
+  'GET /api/sessions': () => listSessions().map(summary).sort((a, b) => a.id.localeCompare(b.id)),
 
   'POST /api/sessions': async (req) => {
     const b = await readBody(req);
@@ -81,7 +81,9 @@ const routes = {
   'GET /api/sessions/:id': (req, id) => {
     const s = load(id);
     if (!s) return [404, { error: 'No such session.' }];
-    return { ...s, task: { title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric, planted_errors: task.planted_errors }, baseline: baseline?.result ? { total: baseline.result.total, lines: baseline.result.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
+    const { eval: saved, ...rest } = s;   // the working state stays on the server; the page gets the report and the progress
+    const progress = STEPS.map(([key, label]) => ({ key, label, done: key === 'report' ? Boolean(s.report) : saved?.[key] !== undefined || Boolean(saved?.same_work_as && saved?.prepare) }));
+    return { ...rest, progress, decisions: DECISIONS, task: { title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric, planted_errors: task.planted_errors }, baseline: baseline?.result ? { total: baseline.result.total, lines: baseline.result.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
   },
 
   'POST /api/sessions/:id/events': async (req, id) => {
@@ -137,9 +139,27 @@ const routes = {
     s.events.push({ t: seconds(s), type: 'submit' });
     s.status = 'scoring';
     save(s);
-    evaluate(task, s).then((report) => save({ ...load(id), status: 'done', report }))
-      .catch((e) => { console.error('scoring failed:', explain(e)); save({ ...load(id), status: 'failed', error: explain(e) }); });
+    evaluateInBackground(id);
     return { ok: true, status: 'scoring' };
+  },
+
+  // The recruiter's decision closes the run. Until then the report is only advice.
+  'POST /api/sessions/:id/decision': async (req, id) => {
+    const s = load(id);
+    if (!s) return [404, { error: 'No such session.' }];
+    if (s.status !== 'awaiting_decision') return [409, { error: 'This submission is not waiting for a decision.' }];
+    const b = await readBody(req);
+    if (!DECISIONS[b.choice]) return [400, { error: 'Choose one of the decisions.' }];
+    const status = await runEvaluation(id, { decision: { choice: b.choice, note: clip(b.note, 500) } });
+    return { ok: status === 'succeeded', status: load(id).status };
+  },
+
+  'POST /api/sessions/:id/retry': (req, id) => {
+    const s = load(id);
+    if (!s || s.status !== 'failed') return [409, { error: 'Nothing to retry.' }];
+    save({ ...s, status: 'scoring', error: undefined });
+    evaluateInBackground(id);
+    return { ok: true };
   },
 };
 
@@ -173,5 +193,7 @@ http.createServer(async (req, res) => {
 }).listen(PORT, async () => {
   const traced = await startTracing();
   console.log(`Work Trial is running at http://localhost:${PORT}${traced ? ' (tracing to Future AGI)' : ''}`);
+  // Anything that was being evaluated when the server last stopped carries on from its checkpoint.
+  for (const id of unfinished()) { console.log(`  resuming ${id}`); save({ ...load(id), status: 'scoring', error: undefined }); evaluateInBackground(id); }
 });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { await stopTracing(); process.exit(0); });
