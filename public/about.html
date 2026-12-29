@@ -7,13 +7,12 @@
 <meta name="description" content="A hiring agent that skips the CV: one real piece of work, scored line by line, with every quote checked by code.">
 <link rel="stylesheet" href="/style.css">
 <style>
-  body { background: var(--bg); }
   .top { max-width: 1080px; margin: 0 auto; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
   .seal { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #f3dfae; display: grid; place-items: center; font-family: var(--serif); font-size: 17px; font-weight: 600; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold); }
   .brand b { font-family: var(--serif); font-size: 18px; }
   section { max-width: 1080px; margin: 0 auto; padding: 44px 22px; }
-  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding-top: 34px; background: radial-gradient(700px 320px at 20% 0, #f1e7cf 0, rgba(241, 231, 207, 0) 70%); }
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding-top: 34px; }
   .hero h1 { font-size: 52px; line-height: 1.08; margin-bottom: 16px; }
   .hero p.lead { font-size: 18px; color: #3b4266; max-width: 520px; }
   .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
@@ -33,7 +32,8 @@
   .check i { font-style: normal; color: var(--good); font-weight: 700; }
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .nums .tile b { font-size: 34px; line-height: 1; margin-bottom: 6px; }
-  .band { background: #fbf8f0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band { background: rgba(255, 253, 248, 0.7); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tile::before { display: none; }
   footer { max-width: 1080px; margin: 0 auto; padding: 26px 22px 60px; color: var(--muted); font-size: 13px; }
   @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .hero h1 { font-size: 38px; } .three, .four, .nums, .checks { grid-template-columns: 1fr; } section { padding: 30px 18px; } }
 </style>

@@ -9,7 +9,7 @@
   body { height: 100vh; overflow: hidden; display: grid; grid-template-columns: auto 1fr; }
 
   /* The rail: icons only until opened. */
-  .rail { width: 62px; background: #fbf8f0; border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 12px 9px; gap: 4px; transition: width 0.16s; overflow: hidden; }
+  .rail { width: 62px; background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 12px 9px; gap: 4px; transition: width 0.16s; overflow: hidden; }
   .rail.open { width: 236px; }
   .brand { display: flex; align-items: center; gap: 11px; padding: 2px 2px 12px; white-space: nowrap; cursor: pointer; border: 0; background: transparent; text-align: left; }
   .seal { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #f3dfae; display: grid; place-items: center; font-family: var(--serif); font-size: 17px; font-weight: 600; box-shadow: 0 0 0 2px #fbf8f0, 0 0 0 3px var(--gold); }
@@ -17,7 +17,8 @@
   .brand small { font-family: var(--serif); font-size: 10px; letter-spacing: 0.24em; color: var(--gold); }
   .nav { display: flex; align-items: center; gap: 12px; padding: 9px 11px; border-radius: 10px; border: 0; background: transparent; color: var(--ink); white-space: nowrap; width: 100%; text-align: left; text-decoration: none; font-size: 14.5px; }
   .nav:hover { background: #f1ecdf; }
-  .nav.on { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav.on { background: rgba(176, 141, 87, 0.13); font-weight: 600; box-shadow: inset 3px 0 0 var(--gold); }
+  .nav svg { color: var(--gold); } .nav:hover svg, .nav.on svg { color: var(--ink); }
   .nav.new { border: 1px solid var(--line-strong); background: var(--card); margin-bottom: 6px; font-weight: 600; }
   .nav svg { flex: none; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .rail:not(.open) .label, .rail:not(.open) .recent { display: none; }
@@ -30,7 +31,14 @@
   /* The stage: the conversation is the page; the panel opens inside it. */
   .stage { min-width: 0; display: flex; height: 100vh; }
   .talk { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
-  .controls { position: absolute; top: 10px; right: 14px; display: flex; gap: 6px; z-index: 2; }
+  /* The empty desk has a scene: fine engraved lines along the bottom of the whole conversation area,
+     blended into the paper and fading upwards. It covers the area edge to edge, never just the column. */
+  .scene { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%2316204a' stroke-width='0.6'%3E%3Cpath d='M0 20c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 32c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 44c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 56c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 68c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 80c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 92c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 104c30-16 90 16 120 0s90-16 120 0'/%3E%3Cpath d='M0 116c30-16 90 16 120 0s90-16 120 0'/%3E%3C/g%3E%3Cg fill='none' stroke='%23a8854f' stroke-width='0.5'%3E%3Cpath d='M0 26c40 14 80-14 120 0s80 14 120 0'/%3E%3Cpath d='M0 50c40 14 80-14 120 0s80 14 120 0'/%3E%3Cpath d='M0 74c40 14 80-14 120 0s80 14 120 0'/%3E%3Cpath d='M0 98c40 14 80-14 120 0s80 14 120 0'/%3E%3C/g%3E%3C/svg%3E") center bottom / 240px 120px repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, rgba(0, 0, 0, 0.5) 78%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, rgba(0, 0, 0, 0.5) 78%, #000 100%); }
+  .stage.at-home .scene { opacity: 0.2; }
+  .scroll, .composer, .controls { position: relative; z-index: 1; }
+  .controls { position: absolute !important; top: 10px; right: 14px; display: flex; gap: 6px; z-index: 2 !important; }
   .controls button { padding: 5px 10px; font-size: 13px; background: rgba(255, 253, 248, 0.9); }
   .scroll { flex: 1; overflow: auto; padding: 54px 22px 12px; }
   .col { max-width: 720px; margin: 0 auto; }
@@ -42,7 +50,7 @@
   .hints button { font-size: 13px; padding: 4px 11px; border-radius: 99px; color: var(--muted); }
 
   /* Home: a desk, not a chat log. */
-  .home { padding-top: 7vh; background: radial-gradient(900px 300px at 50% -40px, #f1e7cf 0, rgba(241, 231, 207, 0) 70%); }
+  .home { padding-top: 7vh; }
   .home h1 { font-size: 36px; }
   .starts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 22px; }
   .starts button { text-align: left; padding: 12px 14px; border-radius: 12px; }
@@ -98,6 +106,7 @@
 
 <main class="stage" id="stage">
   <section class="talk">
+    <div class="scene" aria-hidden="true"></div>
     <div class="controls"><button id="togglePanel" style="display:none">Hide panel</button></div>
     <div class="scroll" id="scroll"><div class="col" id="col"></div></div>
     <div class="composer">
@@ -189,7 +198,7 @@ async function say(text) {
   if (!message || state.busy) return;
   state.busy = true; $('#send').disabled = true; $('#msg').value = '';
   if (!state.thread) col.innerHTML = '';
-  col.classList.remove('home');
+  col.classList.remove('home'); stage.classList.remove('at-home');
   col.insertAdjacentHTML('beforeend', `<div class="turn" id="pending"><div class="you">${esc(message)}</div><div class="agent muted"><span class="spinner"></span> Looking it up…</div></div>`);
   $('#scroll').scrollTop = 1e9;
   try {
@@ -214,7 +223,7 @@ async function home() {
   state.thread = null; hints();
   document.querySelectorAll('#threads button').forEach((b) => b.classList.remove('on'));
   const h = await api('/api/desk/home');
-  col.classList.add('home');
+  col.classList.add('home'); stage.classList.add('at-home');
   col.innerHTML = `
     <div class="eyebrow">Work Trial · hiring without the CV</div>
     <h1>What shall we look at?</h1>
@@ -240,7 +249,7 @@ async function loadThreads() {
 $('#threads').onclick = async (e) => {
   const id = e.target.dataset.thread; if (!id) return;
   const t = await api(`/api/desk/threads/${id}`);
-  state.thread = t.id; col.classList.remove('home'); col.innerHTML = t.turns.map(turnHtml).join(''); hints(); loadThreads(); $('#scroll').scrollTop = 1e9;
+  state.thread = t.id; stage.classList.remove('at-home'); col.classList.remove('home'); col.innerHTML = t.turns.map(turnHtml).join(''); hints(); loadThreads(); $('#scroll').scrollTop = 1e9;
 };
 
 rail.onclick = (e) => {
