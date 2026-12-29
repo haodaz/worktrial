@@ -16,7 +16,9 @@ import { checkFigures } from './figures.js';
 import { scoreAnswer } from './score.js';
 import { reviewProcess } from './process.js';
 import { scoreAiUse } from './aiuse.js';
-import { loadSession, updateSession, listSessions, loadTask, loadCheckpoint, saveCheckpoint, clearCheckpoint } from './store.js';
+import { makeTask } from './task.js';
+import { baselineAnswer } from './baseline.js';
+import { loadSession, updateSession, listSessions, loadTask, updateTask, listTasks, loadCheckpoint, saveCheckpoint, clearCheckpoint } from './store.js';
 
 export const STEPS = [
   ['prepare', 'Remove identity'],
@@ -102,8 +104,73 @@ export const workflow = defineWorkflow({
   ],
 });
 
-const app = createOmega({ providers: [echoModel()], tools: [...Object.values(tools), close] });
+// ---- A second workflow: write a new task from a company brief, live.
+//   draft (write the task, check the planted error) -> baseline_answer (an AI does it) -> baseline_score -> publish
+export const TASK_STEPS = [
+  ['draft', 'Write the task and check the planted wrong number'],
+  ['baseline_answer', 'An AI does the task'],
+  ['baseline_score', 'Score the AI\'s answer, check every quote'],
+  ['publish', 'Open the task to candidates'],
+];
+function taskTool(key, work) {
+  return tool({
+    name: `worktrial_task_${key}`,
+    description: TASK_STEPS.find(([k]) => k === key)[1],
+    inputSchema: { id: 'string' },
+    execute: async ({ id }) => {
+      const t = loadTask(id);
+      if (!t) throw new Error(`No task ${id}`);
+      const done = t.build?.[key] !== undefined;
+      if (!done) {
+        const value = await work(t);
+        updateTask(id, (cur) => { cur.build = { ...cur.build, [key]: value }; });
+      }
+      onProgress(id, key, done ? 'already done' : 'done');
+      return { step: key, repeated: done };
+    },
+  });
+}
+const taskTools = {
+  draft: taskTool('draft', async (t) => {
+    const draft = await makeTask(t.source, options);
+    updateTask(t.id, (cur) => Object.assign(cur, draft));
+    return { title: draft.title, planted_errors: draft.planted_errors.length };
+  }),
+  baseline_answer: taskTool('baseline_answer', (t) => baselineAnswer(t, options)),
+  baseline_score: taskTool('baseline_score', (t) => scoreAnswer(t, t.build.baseline_answer, { ...options, label: 'AI baseline' })),
+  publish: taskTool('publish', (t) => {
+    updateTask(t.id, (cur) => { cur.baseline = { answer: cur.build.baseline_answer, result: cur.build.baseline_score }; cur.status = 'ready'; });
+    return true;
+  }),
+};
+export const taskWorkflow = defineWorkflow({
+  name: 'worktrial-new-task',
+  description: 'Write a work-trial task from a company brief, check it, and set the AI baseline.',
+  steps: TASK_STEPS.map(([key]) => toolStep(key, taskTools[key], arg)),
+});
+
+const app = createOmega({ providers: [echoModel()], tools: [...Object.values(tools), close, ...Object.values(taskTools)] });
 const running = new Set();
+
+// Start or carry on one workflow run. The checkpoint Omega hands over after each step goes to disk.
+async function drive(wf, name, key, id, metadata) {
+  if (running.has(key)) return { status: 'busy' };
+  running.add(key);
+  try {
+    const checkpoint = loadCheckpoint(key);
+    const onEvent = (e) => { if (e.kind === 'workflow.checkpointed' && e.checkpoint) saveCheckpoint(key, e.checkpoint); };
+    const out = await span(name, { kind: 'run', subject: id, resumed: Boolean(checkpoint) }, async (rec) => {
+      const o = checkpoint
+        ? await app.resumeWorkflow(wf, { id }, { checkpoint, onEvent, ...(metadata ? { metadata } : {}) })
+        : await app.runWorkflow(wf, { id }, { onEvent });
+      rec.workflow_status = o.status;
+      rec.steps = o.steps.filter((x) => x.status === 'succeeded').length;
+      return o;
+    });
+    if (out.status === 'succeeded') clearCheckpoint(key);
+    return { status: out.status, error: out.status === 'failed' ? String(out.output?.error || 'A step failed.').slice(0, 300) : null };
+  } finally { running.delete(key); }
+}
 
 /**
  * Start, or carry on, the evaluation of one session. Safe to call again after a crash or a stop.
@@ -111,29 +178,23 @@ const running = new Set();
  * Returns 'waiting' (for the recruiter), 'succeeded', 'failed' or 'busy'.
  */
 export async function runEvaluation(id, { decision } = {}) {
-  if (running.has(id)) return 'busy';
-  running.add(id);
-  try {
-    const checkpoint = loadCheckpoint(id);
-    const onEvent = (e) => { if (e.kind === 'workflow.checkpointed' && e.checkpoint) saveCheckpoint(id, e.checkpoint); };
-    const out = await span('evaluate', { kind: 'run', submission: id, resumed: Boolean(checkpoint) }, async (rec) => {
-      const o = checkpoint
-        ? await app.resumeWorkflow(workflow, { id }, { checkpoint, onEvent, ...(decision ? { metadata: { workflowApprovals: { recruiter_decision: { approved: true, reviewerId: 'recruiter', reason: `${decision.choice}: ${decision.note || ''}` } } } } : {}) })
-        : await app.runWorkflow(workflow, { id }, { onEvent });
-      rec.workflow_status = o.status;
-      rec.steps = o.steps.filter((s) => s.status === 'succeeded').length;
-      return o;
-    });
-    if (out.status === 'succeeded') clearCheckpoint(id);
-    if (out.status === 'failed') {
-      const error = String(out.output?.error || 'A step failed.').slice(0, 300);
-      updateSession(id, (cur) => { if (cur.status !== 'awaiting_decision' && cur.status !== 'done') { cur.status = 'failed'; cur.error = error; } });
-    }
-    return out.status;
-  } finally { running.delete(id); }
+  const metadata = decision ? { workflowApprovals: { recruiter_decision: { approved: true, reviewerId: 'recruiter', reason: `${decision.choice}: ${decision.note || ''}` } } } : null;
+  const { status, error } = await drive(workflow, 'evaluate', id, id, metadata);
+  if (status === 'failed') updateSession(id, (cur) => { if (cur.status !== 'awaiting_decision' && cur.status !== 'done') { cur.status = 'failed'; cur.error = error; } });
+  return status;
 }
 
-// On start-up: pick up every evaluation that was cut off.
+// Start, or carry on, writing a task. Returns 'succeeded', 'failed' or 'busy'.
+export async function runTaskBuild(id) {
+  const { status, error } = await drive(taskWorkflow, 'new_task', `task-${id}`, id);
+  if (status === 'failed') updateTask(id, (cur) => { if (cur.status !== 'ready') { cur.status = 'failed'; cur.error = error; } });
+  return status;
+}
+
+// On start-up: pick up everything that was cut off.
 export function unfinished() {
   return listSessions().filter((s) => s.status === 'scoring' || (s.status === 'failed' && loadCheckpoint(s.id))).map((s) => s.id);
+}
+export function unfinishedTasks() {
+  return listTasks().filter((t) => t.status === 'writing').map((t) => t.id);
 }

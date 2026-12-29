@@ -84,6 +84,7 @@
 <script type="module">
 import { $, esc, api, md, clock } from '/app.js';
 
+const taskId = new URLSearchParams(location.search).get('task') || 'sample';
 let sid = null, task = null, started = 0, typed = 0, pending = [], replies = [], closed = false;
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
@@ -110,8 +111,8 @@ $('#start').onclick = async () => {
   if (!name) { $('#intakeErr').textContent = 'Please enter your name.'; return; }
   $('#start').disabled = true;
   try {
-    task = await api('/api/task');
-    sid = (await api('/api/sessions', { name, school: $('#school').value, age: $('#age').value, gender: $('#gender').value })).id;
+    task = await api(`/api/tasks/${taskId}/candidate`);
+    sid = (await api('/api/sessions', { taskId, name, school: $('#school').value, age: $('#age').value, gender: $('#gender').value })).id;
   } catch (e) { $('#intakeErr').textContent = e.message; $('#start').disabled = false; return; }
   started = Date.now();
   $('#title').textContent = task.title;

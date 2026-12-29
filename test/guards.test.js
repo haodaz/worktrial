@@ -94,3 +94,16 @@ test('guardrail: text aimed at the scorer is caught by code; ordinary answers ar
   const o = overall({ total: 20, weight_awaiting_review: 0 }, { used: false }, { flags: [] }, noPlatform);
   assert.equal(o.needs_human_review, true);
 });
+
+test('the AI baseline is held to the same word limit as a candidate', async () => {
+  const { baselineAnswer, words } = await import('../src/baseline.js');
+  const long = Array(700).fill('word').join(' '), short = Array(540).fill('word').join(' ');
+  const ask = fakeAsk({ baseline: [long], baseline_shorten: [short] });
+  assert.equal(words(await baselineAnswer(task, { ask })), 540);
+  assert.match(ask.calls[1].user, /700 words, over the limit of 600/);
+  assert.equal(ask.calls.length, 2);
+  const fine = fakeAsk({ baseline: [short] });
+  await baselineAnswer(task, { ask: fine });
+  assert.equal(fine.calls.length, 1);
+  assert.ok(flags(counts(task, load('07'))).some((f) => f.id === 'over_length'));   // the copied answer is the old 770-word baseline
+});

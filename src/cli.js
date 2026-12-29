@@ -34,7 +34,7 @@ try {
   setTraceFile('runs/trace.jsonl');
   if (await startTracing()) console.log('Tracing to Future AGI is on.');
   if (cmd === 'task') {
-    const task = await makeTask(readJson(a || 'data/brief.json'));
+    const task = await makeTask(readJson(a || 'data/briefs/coffee-operations.json'));
     console.log(`Task: ${task.title}\n  ${task.materials.length} materials, ${task.planted_errors.length} planted wrong number(s), ${task.rubric.length} rubric lines`);
     save('runs/task.json', task);
   } else if (cmd === 'score') {
@@ -44,7 +44,7 @@ try {
     save('runs/result.json', result);
   } else if (cmd === 'demo') await span('run.demo', { kind: 'run' }, async () => {
     console.log('1/2  Writing the task...');
-    const task = await makeTask(readJson(a || 'data/brief.json'));
+    const task = await makeTask(readJson(a || 'data/briefs/coffee-operations.json'));
     console.log(`     ${task.title}`);
     for (const e of task.planted_errors) console.log(`     planted in ${e.material_id}: "${e.wrong_text}" (should be "${e.right_text}")`);
     save('runs/task.json', task);

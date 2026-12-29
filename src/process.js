@@ -42,6 +42,7 @@ export function counts(task, { answer, events, chat }) {
     materials_opened_before_writing: opened(firstWrite),
     first_write_s: firstWrite,
     answer_chars: answer.length,
+    answer_words: answer.trim() ? answer.trim().split(/\s+/).length : 0,
     typed_chars: sum(of('type')),
     pasted_from_outside_chars: sum(pastes.filter((e) => e.source === 'outside')),
     pasted_from_materials_chars: sum(pastes.filter((e) => e.source === 'materials')),
@@ -62,6 +63,7 @@ export function flags(c) {
   if (c.answer_share_word_for_word_from_assistant >= 50) out.push({ id: 'assistant_verbatim', needs_review: true, text: `${c.answer_share_word_for_word_from_assistant}% of the answer is word for word what the assistant wrote, so the answer score mostly measures the assistant.` });
   if (c.materials_opened < c.materials_total) out.push({ id: 'materials_unread', needs_review: false, text: `Opened ${c.materials_opened} of ${c.materials_total} materials.` });
   if (c.first_write_s != null && c.materials_opened_before_writing === 0) out.push({ id: 'wrote_before_reading', needs_review: false, text: 'Started writing before opening any material.' });
+  if (c.answer_words > 660) out.push({ id: 'over_length', needs_review: false, text: `The answer is ${c.answer_words} words; the task asks for at most 600.` });
   if (c.duration_s > 0 && c.duration_s < 480) out.push({ id: 'very_fast', needs_review: false, text: `Handed in after ${clock(c.duration_s)}.` });
   return out;
 }

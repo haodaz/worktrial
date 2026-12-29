@@ -93,6 +93,10 @@ Thirteen fictional submissions to one task, written to probe the scorer. `npm ru
 
 Last run: all 16 checks passed, and every quote behind a score was found word for word in the work.
 
+### New tasks, live
+
+The home page has a form: paste a company brief and a role, and the agent writes a new task, checks its planted error, and has an AI do it first (held to the same 600-word limit as a candidate). Four fictional briefs are in `data/briefs/`: coffee subscriptions, a battery plant, a venture fund, an online retailer. All four produced a task that passed the checks on the first try, with AI baselines between 78 and 87.
+
 ## Run it
 
 Needs Node.js 22.18 or newer.
@@ -105,7 +109,7 @@ npm run testset           # score the 13 test submissions and check the results
 npm start                 # the web app: http://localhost:4173
 ```
 
-Other commands: `npm run demo` writes a fresh task from `data/brief.json` and scores an AI baseline; `npm run evals` runs the Future AGI evals on the last test-set run.
+Other commands: `npm run demo` writes a fresh task from `data/briefs/coffee-operations.json` and scores an AI baseline; `npm run evals` runs the Future AGI evals on the last test-set run.
 
 ## How it is built
 

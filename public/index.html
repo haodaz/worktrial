@@ -24,9 +24,21 @@
     <div class="step"><span class="n">3 · THE CHECK</span><b>No quote, no points</b><span class="small muted">Names, age, gender and school are removed first. Every quote is searched for in the work.</span></div>
   </div>
 
-  <div class="row spread" style="margin-bottom:10px">
+  <div class="row spread" style="margin-bottom:10px"><h2 style="margin:0">Tasks</h2></div>
+  <div class="card" style="padding:6px 8px"><div class="tablewrap"><table>
+    <thead><tr><th>Task</th><th>Role</th><th class="num">Planted errors</th><th class="num">AI alone</th><th></th></tr></thead>
+    <tbody id="tasks"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+  </table></div></div>
+  <details class="card" id="newtask">
+    <summary style="margin:0;font-weight:600;color:var(--ink)">Write a new task from a company brief</summary>
+    <p class="small muted" style="margin-top:10px">Paste a few sentences about a company and name the role. The agent writes the task and the papers, plants a wrong number, checks it, and has an AI do the task first. About two minutes. If it is stopped halfway, it carries on when the app starts again.</p>
+    <label for="role">Role</label><input id="role" placeholder="e.g. Supply planner for a new battery plant" style="margin-bottom:10px">
+    <label for="brief">Company brief</label><textarea id="brief" rows="5" placeholder="Who the company is, what it does, its size, and what it is struggling with right now."></textarea>
+    <div class="row" style="margin-top:10px"><button class="primary" id="create">Write the task</button><span class="note" id="createErr"></span></div>
+  </details>
+
+  <div class="row spread" style="margin:22px 0 10px">
     <h2 style="margin:0">Submissions</h2>
-    <a class="btn primary" href="/work">Try the task as a candidate</a>
   </div>
   <div class="card tablewrap" style="padding:6px 8px">
     <table>
@@ -53,6 +65,22 @@ async function load() {
     </tr>`).join('') : '<tr><td colspan="6" class="muted">No submissions yet. Run <code>npm run testset</code> or try the task.</td></tr>';
   if (list.some((s) => s.status === 'scoring')) setTimeout(load, 4000);
 }
+async function loadTasks() {
+  const list = await api('/api/tasks');
+  $('#tasks').innerHTML = list.map((t) => `<tr>
+    <td><b>${esc(t.title || 'Writing a new task…')}</b>${t.status === 'writing' ? `<div class="small muted">${t.progress.map((p, i) => `${p.done ? '✓' : (i === 0 || t.progress[i - 1].done) ? '<span class="spinner"></span>' : '·'} ${esc(p.label)}`).join('<br>')}</div>` : ''}${t.status === 'failed' ? `<div class="note">${esc(t.error || 'Stopped.')}</div>` : ''}</td>
+    <td class="small">${esc(t.role)}</td><td class="num">${t.planted_errors ?? '–'}</td><td class="num">${t.baseline ?? '–'}</td>
+    <td style="text-align:right">${t.status === 'ready' ? `<a class="btn sm primary" href="/work?task=${esc(t.id)}">Try it as a candidate</a>` : t.status === 'failed' ? `<button class="sm" data-retry="${esc(t.id)}">Carry on</button>` : ''}</td></tr>`).join('');
+  if (list.some((t) => t.status === 'writing')) setTimeout(loadTasks, 3000);
+}
+$('#tasks').onclick = async (e) => { const id = e.target.dataset?.retry; if (id) { await api(`/api/tasks/${id}/retry`, {}); loadTasks(); } };
+$('#create').onclick = async () => {
+  $('#createErr').textContent = ''; $('#create').disabled = true;
+  try { await api('/api/tasks', { role: $('#role').value, brief: $('#brief').value }); $('#newtask').open = false; $('#brief').value = ''; $('#role').value = ''; loadTasks(); }
+  catch (e) { $('#createErr').textContent = e.message; }
+  $('#create').disabled = false;
+};
+loadTasks();
 $('#rows').onclick = (e) => { const id = e.target.closest('tr')?.dataset.id; if (id) location.href = `/report?id=${id}`; };
 load();
 </script>

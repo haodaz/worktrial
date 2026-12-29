@@ -25,9 +25,15 @@ export const clearCheckpoint = (id) => rmSync(checkpointFile(id), { force: true 
 
 // Tasks: the sample task shipped in data/, plus any written while the app runs.
 const taskFile = (id) => path.join(dir('tasks'), `${id}.json`);
+// A stored task is the task itself (title, brief, materials, planted_errors, rubric) plus: id, status
+// ('writing' | 'ready' | 'failed'), source ({ brief, role } it was written from) and baseline (the AI's attempt).
 export function loadTask(id = 'sample') {
-  if (id === 'sample') return { id: 'sample', ...read(path.join(ROOT, process.env.WORKTRIAL_TASK || 'data/task.json')) };
+  if (id === 'sample') {
+    const b = path.join(ROOT, 'data', 'baseline.json');
+    return { id: 'sample', status: 'ready', ...read(path.join(ROOT, process.env.WORKTRIAL_TASK || 'data/task.json')), baseline: existsSync(b) ? read(b) : null };
+  }
   return okId(id) && existsSync(taskFile(id)) ? read(taskFile(id)) : null;
 }
 export const saveTask = (t) => write(taskFile(t.id), t);
+export function updateTask(id, change) { const t = loadTask(id); if (!t) throw new Error(`No task ${id}`); const next = change(t) || t; saveTask(next); return next; }
 export const listTasks = () => [loadTask('sample'), ...readdirSync(dir('tasks')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(dir('tasks'), f)))];

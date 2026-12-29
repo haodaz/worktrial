@@ -11,17 +11,18 @@ import { setTraceFile, span } from './trace.js';
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { ask, explain } = await import('./llm.js');
 const { candidateView } = await import('./task.js');
-const { loadSession: load, saveSession: save, listSessions, loadTask, ROOT: root } = await import('./store.js');
-const { runEvaluation, unfinished, STEPS, DECISIONS, watch } = await import('./agent.js');
+const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, ROOT: root } = await import('./store.js');
+const { runEvaluation, runTaskBuild, unfinished, unfinishedTasks, STEPS, TASK_STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
 
 const PUBLIC = path.join(root, 'public');
 const PORT = Number(process.env.PORT) || 4173;
 setTraceFile(path.join(root, 'runs', 'trace.jsonl'));
 
-const task = loadTask('sample');
-const baselinePath = path.join(root, 'data', 'baseline.json');
-const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
+const taskOf = (s) => loadTask(s.taskId || 'sample');
+function buildInBackground(id) {
+  runTaskBuild(id).catch((e) => { console.error(`writing task ${id} stopped:`, explain(e)); const t = loadTask(id); if (t && t.status === 'writing') saveTask({ ...t, status: 'failed', error: explain(e) }); });
+}
 
 // Run the agent for one session in the background. It is safe to call again after a stop.
 function evaluateInBackground(id, extra) {
@@ -43,7 +44,7 @@ const clip = (v, n) => String(v ?? '').slice(0, n);
 const EVENT_FIELDS = { open_material: ['id'], type: ['chars'], paste: ['chars', 'source'] };
 
 async function assistantReply(session, q) {
-  const t = candidateView(task);   // the assistant knows what the candidate knows, nothing more
+  const t = candidateView(taskOf(session));   // the assistant knows what the candidate knows, nothing more
   const history = session.chat.map((c) => `Candidate: ${c.q}\nYou: ${c.a}`).join('\n\n');
   return ask({
     step: 'assistant', maxTokens: 4000,
@@ -55,7 +56,7 @@ async function assistantReply(session, q) {
 function summary(s) {
   const r = s.report;
   return {
-    id: s.id, name: s.profile?.name || '', kind: s.kind || null, status: s.status, startedAt: s.startedAt || null,
+    id: s.id, name: s.profile?.name || '', kind: s.kind || null, taskId: s.taskId || 'sample', status: s.status, startedAt: s.startedAt || null,
     decision: s.decision?.choice || null,
     answer: r?.result.total ?? null, ai_use: r?.ai_use.used ? r.ai_use.total : null, overall: r?.overall.score ?? null,
     review: r?.overall.needs_human_review ?? false, same_work_as: r?.same_work_as || null,
@@ -63,14 +64,43 @@ function summary(s) {
 }
 
 const routes = {
-  'GET /api/task': () => candidateView(task),
+  // What a candidate may see of a task: never the scoring guide or the planted errors.
+  'GET /api/tasks/:id/candidate': (req, id) => {
+    const t = loadTask(id);
+    return t?.status === 'ready' ? { id: t.id, ...candidateView(t) } : [404, { error: 'This task is not open.' }];
+  },
+
+  'GET /api/tasks': () => listTasks().map((t) => ({ id: t.id, status: t.status, title: t.title || null, role: t.role || t.source?.role || '', error: t.error || null,
+    baseline: t.baseline?.result?.total ?? null, planted_errors: t.planted_errors?.length ?? null,
+    progress: TASK_STEPS.map(([key, label]) => ({ key, label, done: t.status === 'ready' || t.build?.[key] !== undefined })) })),
+
+  // A new task, written live from a company brief and a role.
+  'POST /api/tasks': async (req) => {
+    const b = await readBody(req);
+    const brief = clip(b.brief, 6000).trim(), role = clip(b.role, 200).trim();
+    if (brief.length < 80 || !role) return [400, { error: 'Give a role and a company brief of at least a few sentences.' }];
+    const t = { id: `t-${randomUUID().slice(0, 8)}`, status: 'writing', createdAt: new Date().toISOString(), source: { brief, role } };
+    saveTask(t);
+    buildInBackground(t.id);
+    return { id: t.id };
+  },
+
+  'POST /api/tasks/:id/retry': (req, id) => {
+    const t = loadTask(id);
+    if (!t || t.status !== 'failed') return [409, { error: 'Nothing to retry.' }];
+    saveTask({ ...t, status: 'writing', error: undefined });
+    buildInBackground(id);
+    return { ok: true };
+  },
 
   'GET /api/sessions': () => listSessions().map(summary).sort((a, b) => a.id.localeCompare(b.id)),
 
   'POST /api/sessions': async (req) => {
     const b = await readBody(req);
+    const t = loadTask(clip(b.taskId, 60) || 'sample');
+    if (t?.status !== 'ready') return [404, { error: 'This task is not open.' }];
     const s = {
-      id: `s-${randomUUID().slice(0, 8)}`, status: 'working', startedAt: new Date().toISOString(),
+      id: `s-${randomUUID().slice(0, 8)}`, taskId: t.id, status: 'working', startedAt: new Date().toISOString(),
       profile: { name: clip(b.name, 80), gender: clip(b.gender, 30), age: Number(b.age) || null, school: clip(b.school, 120), photo: clip(b.photo, 120) },
       answer: '', events: [], chat: [],
     };
@@ -83,13 +113,14 @@ const routes = {
     if (!s) return [404, { error: 'No such session.' }];
     const { eval: saved, ...rest } = s;   // the working state stays on the server; the page gets the report and the progress
     const progress = STEPS.map(([key, label]) => ({ key, label, done: key === 'report' ? Boolean(s.report) : saved?.[key] !== undefined || Boolean(saved?.same_work_as && saved?.prepare) }));
-    return { ...rest, progress, decisions: DECISIONS, task: { title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric, planted_errors: task.planted_errors }, baseline: baseline?.result ? { total: baseline.result.total, lines: baseline.result.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
+    const task = taskOf(s), base = task.baseline?.result;
+    return { ...rest, progress, decisions: DECISIONS, task: { id: task.id, title: task.title, materials: task.materials.map((m) => ({ id: m.id, title: m.title })), rubric: task.rubric, planted_errors: task.planted_errors }, baseline: base ? { total: base.total, lines: base.lines.map((l) => ({ id: l.id, points: l.points })) } : null };
   },
 
   'POST /api/sessions/:id/events': async (req, id) => {
     const s = load(id);
     if (!s || s.status !== 'working') return [409, { error: 'This session is closed.' }];
-    const b = await readBody(req);
+    const b = await readBody(req), task = taskOf(s);
     for (const e of (Array.isArray(b.events) ? b.events : []).slice(0, 50)) {
       if (!EVENT_FIELDS[e.type]) continue;   // ai_ask, ai_insert and submit are written by the server only
       const rec = { t: seconds(s), type: e.type };
@@ -195,5 +226,6 @@ http.createServer(async (req, res) => {
   console.log(`Work Trial is running at http://localhost:${PORT}${traced ? ' (tracing to Future AGI)' : ''}`);
   // Anything that was being evaluated when the server last stopped carries on from its checkpoint.
   for (const id of unfinished()) { console.log(`  resuming ${id}`); save({ ...load(id), status: 'scoring', error: undefined }); evaluateInBackground(id); }
+  for (const id of unfinishedTasks()) { console.log(`  resuming task ${id}`); buildInBackground(id); }
 });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { await stopTracing(); process.exit(0); });
