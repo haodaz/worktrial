@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { span } from './trace.js';
 import { blind } from './blind.js';
+import { contains } from './text.js';
 import { checkFigures } from './figures.js';
 import { scoreAnswer } from './score.js';
 import { reviewProcess } from './process.js';
@@ -51,6 +52,10 @@ export async function evaluate(task, submission, opts = {}) {
         reviewProcess(task, work, opts),
       ]);
       const ai_use = await scoreAiUse(task, work, process.counts, opts);
+      // A quote can be real and still not be the candidate's own words: say so when it came from the assistant.
+      for (const l of result.lines) {
+        if (l.quote && work.chat.some((c) => contains(c.a, l.quote))) { l.quote_from_assistant = true; l.notes.push('This quoted passage is word for word from the assistant.'); }
+      }
       return {
         id: submission.id, fingerprint: key, removed,
         overall: overall(result, ai_use, process),

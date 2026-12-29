@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Workspace</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body.working { height: 100vh; overflow: hidden; }
+  #intake { max-width: 560px; margin: 8vh auto 0; padding: 0 20px; }
+  #space { display: none; height: 100vh; padding: 12px; flex-direction: column; gap: 10px; }
+  body.working #space { display: flex; } body.working #intake { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 6px; }
+  .top .title { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .cols.ai { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 360px; }
+  .pane { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; min-height: 0; }
+  .pane > header { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .pane > .body { flex: 1; overflow: auto; padding: 14px 16px; }
+  .tab { border: 0; background: transparent; padding: 5px 10px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+  .tab.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  #answer { flex: 1; border: 0; border-radius: 0; resize: none; padding: 14px 16px; font-size: 15px; line-height: 1.6; outline: none !important; }
+  .pane > footer { padding: 8px 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+  #ai { display: none; } .cols.ai #ai { display: flex; }
+  .turn { margin-bottom: 14px; }
+  .turn .q { background: var(--accent-soft); border-radius: 10px 10px 2px 10px; padding: 8px 11px; margin-left: 28px; font-size: 14px; }
+  .turn .a { padding: 8px 2px 2px; font-size: 14px; white-space: pre-wrap; }
+  #askbox { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); }
+  #askbox textarea { resize: none; height: 62px; font-size: 14px; }
+  @media (max-width: 900px) {
+    body.working { height: auto; overflow: auto; } #space { height: auto; }
+    .cols, .cols.ai { grid-template-columns: 1fr; } .pane { min-height: 320px; } #answer { min-height: 260px; }
+    .top { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div id="intake">
+  <div class="eyebrow">Work Trial</div>
+  <h1>One real piece of work, instead of a CV</h1>
+  <p class="muted">You will get a short brief and a few papers from a fictional company, and write a recommendation. About 45 minutes. You may use the built-in AI assistant; how you use it is part of what we look at.</p>
+  <div class="card" style="margin-top:18px">
+    <div class="grid2">
+      <div><label for="name">Your name</label><input id="name" autocomplete="off"></div>
+      <div><label for="school">School or university (optional)</label><input id="school" autocomplete="off"></div>
+      <div><label for="age">Age (optional)</label><input id="age" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="gender">Gender (optional)</label><input id="gender" autocomplete="off"></div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">These details are for the recruiter's records only. They are removed before your work is scored: the scorer never sees your name, age, gender or school.</p>
+  </div>
+  <p class="small muted">While you work, the workspace keeps a log: which papers you open, how much you type or paste, and what you ask the assistant. The log is part of the report.</p>
+  <div class="row"><button class="primary" id="start">Start the task</button><a class="btn quiet" href="/">Back</a></div>
+  <p id="intakeErr" class="note"></p>
+</div>
+
+<div id="space">
+  <div class="top">
+    <div class="title" id="title"></div>
+    <div class="row" style="flex-wrap:nowrap">
+      <span class="chip" id="timer">00:00</span>
+      <button id="toggleAi">Open the AI assistant</button>
+      <button class="primary" id="submit">Hand in</button>
+    </div>
+  </div>
+  <div class="cols" id="cols">
+    <section class="pane">
+      <header id="tabs"></header>
+      <div class="body md" id="paper"></div>
+    </section>
+    <section class="pane">
+      <header><b>Your answer</b><span class="muted small" id="deliverable"></span></header>
+      <textarea id="answer" placeholder="Write your note here."></textarea>
+      <footer><span id="words">0 words</span><span id="saved"></span></footer>
+    </section>
+    <section class="pane" id="ai">
+      <header class="spread" style="justify-content:space-between"><b>AI assistant</b><button class="quiet sm" id="closeAi">Close</button></header>
+      <div class="body" id="chat"><p class="muted small" id="chatEmpty">Ask anything about the task. The assistant has the same brief and papers as you, and it can be wrong: check what it tells you.</p></div>
+      <div id="askbox"><textarea id="q" placeholder="Ask a question"></textarea><button class="primary" id="ask">Ask</button></div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import { $, esc, api, md, clock } from '/app.js';
+
+let sid = null, task = null, started = 0, typed = 0, pending = [], replies = [], closed = false;
+const norm = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+async function flush() {
+  if (!sid || closed) return;
+  if (typed > 0) { pending.push({ type: 'type', chars: typed }); typed = 0; }
+  const events = pending; pending = [];
+  try { await api(`/api/sessions/${sid}/events`, { events, draft: $('#answer').value }); $('#saved').textContent = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`; }
+  catch { pending = [...events, ...pending]; }
+}
+
+function show(id) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.id === id));
+  if (id === 'brief') { $('#paper').innerHTML = `<h2>${esc(task.title)}</h2>${md(task.brief)}<p><b>Hand in:</b> ${esc(task.deliverable)}</p>`; return; }
+  const m = task.materials.find((x) => x.id === id);
+  $('#paper').innerHTML = `<h2>${esc(m.title)}</h2>${md(m.content)}`;
+  $('#paper').scrollTop = 0;
+  pending.push({ type: 'open_material', id });
+  flush();
+}
+
+$('#start').onclick = async () => {
+  const name = $('#name').value.trim();
+  if (!name) { $('#intakeErr').textContent = 'Please enter your name.'; return; }
+  $('#start').disabled = true;
+  try {
+    task = await api('/api/task');
+    sid = (await api('/api/sessions', { name, school: $('#school').value, age: $('#age').value, gender: $('#gender').value })).id;
+  } catch (e) { $('#intakeErr').textContent = e.message; $('#start').disabled = false; return; }
+  started = Date.now();
+  $('#title').textContent = task.title;
+  $('#deliverable').textContent = ' · 300 to 600 words';
+  $('#tabs').innerHTML = `<button class="tab on" data-id="brief">Brief</button>${task.materials.map((m, i) => `<button class="tab" data-id="${esc(m.id)}" title="${esc(m.title)}">Paper ${i + 1}</button>`).join('')}`;
+  $('#tabs').onclick = (e) => { const id = e.target.dataset?.id; if (id) show(id); };
+  show('brief');
+  document.body.classList.add('working');
+  setInterval(() => { if (!closed) $('#timer').textContent = clock((Date.now() - started) / 1000); }, 1000);
+  setInterval(flush, 10000);
+};
+
+const answer = $('#answer');
+answer.addEventListener('input', (e) => {
+  if (e.inputType && e.inputType.startsWith('insert') && e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') typed += (e.data || ' ').length;
+  $('#words').textContent = `${answer.value.trim() ? answer.value.trim().split(/\s+/).length : 0} words`;
+});
+answer.addEventListener('paste', (e) => {
+  const text = e.clipboardData?.getData('text') || '';
+  if (text.length < 20) { typed += text.length; return; }
+  const n = norm(text);
+  const source = replies.some((r) => norm(r).includes(n)) ? 'assistant' : task.materials.some((m) => norm(m.content).includes(n)) ? 'materials' : 'outside';
+  pending.push({ type: 'paste', chars: text.length, source });
+});
+
+const setAi = (open) => { $('#cols').classList.toggle('ai', open); $('#toggleAi').textContent = open ? 'Hide the AI assistant' : 'Open the AI assistant'; if (open) $('#q').focus(); };
+$('#toggleAi').onclick = () => setAi(!$('#cols').classList.contains('ai'));
+$('#closeAi').onclick = () => setAi(false);
+
+async function askAi() {
+  const q = $('#q').value.trim();
+  if (!q || $('#ask').disabled) return;
+  $('#ask').disabled = true; $('#q').value = ''; $('#chatEmpty')?.remove();
+  const el = document.createElement('div'); el.className = 'turn';
+  el.innerHTML = `<div class="q">${esc(q)}</div><div class="a muted"><span class="spinner"></span> Thinking…</div>`;
+  $('#chat').append(el); $('#chat').scrollTop = 1e9;
+  await flush();
+  try {
+    const { turn, a } = await api(`/api/sessions/${sid}/ask`, { q });
+    replies.push(a);
+    el.querySelector('.a').className = 'a';
+    el.querySelector('.a').textContent = a;
+    const b = document.createElement('button'); b.className = 'sm'; b.textContent = 'Insert into my answer';
+    b.onclick = async () => { answer.value += (answer.value && !answer.value.endsWith('\n') ? '\n\n' : '') + a; answer.dispatchEvent(new Event('input')); b.disabled = true; b.textContent = 'Inserted'; await api(`/api/sessions/${sid}/insert`, { turn }); flush(); };
+    el.append(b);
+  } catch (e) { el.querySelector('.a').textContent = e.message; }
+  $('#ask').disabled = false; $('#chat').scrollTop = 1e9;
+}
+$('#ask').onclick = askAi;
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askAi(); } });
+
+$('#submit').onclick = async () => {
+  const btn = $('#submit');
+  if (!btn.dataset.armed) {   // first click asks, second click within 5 seconds hands in
+    btn.dataset.armed = '1'; btn.textContent = 'Click again to hand in';
+    setTimeout(() => { delete btn.dataset.armed; if (!btn.disabled) btn.textContent = 'Hand in'; }, 5000);
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Handing in…';
+  await flush();
+  try {
+    await api(`/api/sessions/${sid}/submit`, { answer: answer.value });
+    closed = true;
+    location.href = `/report?id=${sid}`;
+  } catch (e) { $('#saved').textContent = e.message; btn.disabled = false; btn.textContent = 'Hand in'; delete btn.dataset.armed; }
+};
+</script>
+</body>
+</html>

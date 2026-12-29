@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .step { border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--line); background: var(--card); }
+  .step b { display: block; margin-bottom: 2px; }
+  .step .n { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  .tablewrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Work Trial · hiring without the CV</div>
+  <h1>One real piece of work, scored with evidence you can check</h1>
+  <p class="muted" style="max-width:720px">The candidate does a short task from the job. An AI agent scores it line by line, and code checks every quote it gives. Anything it cannot prove goes to a person. The recruiter decides.</p>
+
+  <div class="grid3" style="margin:18px 0 22px">
+    <div class="step"><span class="n">1 · THE WORK</span><b>A task with a trap</b><span class="small muted">A brief, a few papers, and at least one wrong number planted in them.</span></div>
+    <div class="step"><span class="n">2 · THE PROCESS</span><b>How they got there</b><span class="small muted">What they read, typed and pasted, and how they used the AI assistant.</span></div>
+    <div class="step"><span class="n">3 · THE CHECK</span><b>No quote, no points</b><span class="small muted">Names, age, gender and school are removed first. Every quote is searched for in the work.</span></div>
+  </div>
+
+  <div class="row spread" style="margin-bottom:10px">
+    <h2 style="margin:0">Submissions</h2>
+    <a class="btn primary" href="/work">Try the task as a candidate</a>
+  </div>
+  <div class="card tablewrap" style="padding:6px 8px">
+    <table>
+      <thead><tr><th>Candidate</th><th>Case</th><th class="num">Answer</th><th class="num">Working with AI</th><th class="num">Overall</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small muted">Rows marked "test" are twelve fictional submissions written to probe the scorer: good, average and poor work, copied answers, made-up data, and two identical answers under different names. Run them with <code>npm run testset</code>.</p>
+</div>
+<script type="module">
+import { $, esc, api } from '/app.js';
+const KIND = { good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
+async function load() {
+  const list = await api('/api/sessions');
+  const cell = (v) => (v == null ? '<span class="muted">–</span>' : v);
+  $('#rows').innerHTML = list.length ? list.map((s) => `
+    <tr class="click" data-id="${esc(s.id)}">
+      <td><b>${esc(s.name || 'Unnamed')}</b></td>
+      <td>${s.kind ? `<span class="chip">test · ${esc(KIND[s.kind] || s.kind)}</span>` : '<span class="chip blue">live</span>'}</td>
+      <td class="num">${cell(s.answer)}</td><td class="num">${cell(s.ai_use)}</td><td class="num"><b>${cell(s.overall)}</b></td>
+      <td>${s.status === 'done' ? (s.review ? '<span class="chip warn">needs human review</span>' : '<span class="chip ok">scored</span>') : s.status === 'scoring' ? '<span class="spinner"></span> scoring' : s.status === 'failed' ? '<span class="chip bad">failed</span>' : '<span class="chip">in progress</span>'}
+      ${s.same_work_as ? '<span class="chip blue">same work as another</span>' : ''}</td>
+    </tr>`).join('') : '<tr><td colspan="6" class="muted">No submissions yet. Run <code>npm run testset</code> or try the task.</td></tr>';
+  if (list.some((s) => s.status === 'scoring')) setTimeout(load, 4000);
+}
+$('#rows').onclick = (e) => { const id = e.target.closest('tr')?.dataset.id; if (id) location.href = `/report?id=${id}`; };
+load();
+</script>
+</body>
+</html>

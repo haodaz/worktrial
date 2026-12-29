@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Trial · Report</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+  .parts { display: flex; gap: 22px; flex-wrap: wrap; }
+  .part b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .tl { position: relative; height: 54px; margin: 14px 0 4px; }
+  .tl .track { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--line); }
+  .tl .ph { position: absolute; top: 0; height: 20px; font-size: 11px; background: #f0eee7; border-radius: 6px; padding: 2px 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #55544f; }
+  .tl .dot { position: absolute; top: 25px; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; border: 2px solid #fff; background: #9c9a92; }
+  .dot.open_material { background: var(--blue); } .dot.type { background: var(--good); } .dot.paste { background: #c0392b; }
+  .dot.ai_ask { background: #7a4bb5; } .dot.ai_insert { background: #c08a1e; } .dot.submit { background: var(--ink); }
+  .legend span { margin-right: 12px; white-space: nowrap; } .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+  .eid { font-family: var(--mono); font-size: 11px; background: #efede6; border-radius: 5px; padding: 1px 5px; margin-right: 3px; cursor: help; }
+  .obs { padding: 8px 0; border-top: 1px solid var(--line); } .obs:first-child { border-top: 0; }
+  .chatq { background: var(--accent-soft); border-radius: 10px; padding: 8px 11px; margin: 10px 0 4px; }
+  details > summary { cursor: pointer; color: var(--accent); font-size: 14px; margin-top: 8px; }
+  @media (max-width: 700px) { .hero { grid-template-columns: 1fr; gap: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"><p class="muted">Loading…</p></div>
+<script type="module">
+import { $, esc, api, clock, tone } from '/app.js';
+const id = new URLSearchParams(location.search).get('id');
+const KIND = { good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
+const LABEL = { open_material: 'opened a paper', type: 'typed', paste: 'pasted', ai_ask: 'asked the AI', ai_insert: 'inserted an AI reply', submit: 'handed in' };
+
+function lines(part, baseline) {
+  return part.lines.map((l) => {
+    const b = baseline?.lines.find((x) => x.id === l.id)?.points;
+    const head = l.status === 'scored' ? `<span class="pts">${l.points} <span class="muted small">${l.level}</span></span>` : '<span class="chip warn">needs human review · no points</span>';
+    return `<div class="line">
+      <div class="head"><div><b>${esc(l.title)}</b> <span class="muted small">weight ${l.weight}</span></div>${head}</div>
+      ${l.status === 'scored' ? `<div class="bar"><i class="${tone(l.points)}" style="width:${l.points}%"></i>${b != null ? `<b style="left:${b}%" title="AI baseline: ${b}"></b>` : ''}</div>` : ''}
+      ${l.quote ? `<div class="quote ${l.quote_check === 'found' ? '' : 'bad'}">“${esc(l.quote)}” ${l.quote_check === 'found' ? `<span class="chip ok">✓ found in ${part === window.__ai ? 'their words' : 'the answer'}${l.attempts > 1 ? ' on the second try' : ''}</span>` : '<span class="chip bad">not found</span>'}</div>` : '<div class="small muted" style="margin-top:6px">No line in the work supports this.</div>'}
+      <div class="small" style="margin-top:4px">${esc(l.reason)}</div>
+      ${l.notes.map((n) => `<div class="note">${esc(n)}</div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function timeline(p) {
+  const end = Math.max(60, p.counts.duration_s);
+  const pos = (t) => `${Math.min(100, (t / end) * 100)}%`;
+  const at = new Map(p.timeline.map((e) => [e.eid, e]));
+  const phases = p.phases.map((ph) => { const a = at.get(ph.from).t, b = at.get(ph.to).t; return `<div class="ph" style="left:${pos(a)};width:max(${((Math.max(b, a) - a) / end) * 100}%, 34px)" title="${esc(ph.label)} · ${clock(a)}–${clock(b)}">${esc(ph.label)}</div>`; }).join('');
+  const dots = p.timeline.map((e) => `<span class="dot ${e.type}" style="left:${pos(e.t)}" title="${e.eid} · ${clock(e.t)} · ${esc(e.text)}"></span>`).join('');
+  const kinds = [...new Set(p.timeline.map((e) => e.type))];
+  return `<div class="tl">${phases}<div class="track"></div>${dots}</div>
+    <div class="row spread small muted"><span>00:00</span><span>${clock(end)}</span></div>
+    <div class="legend small muted" style="margin-top:6px">${kinds.map((k) => `<span><i class="dot ${k}" style="position:static;border:0"></i>${LABEL[k] || k}</span>`).join('')}</div>`;
+}
+
+function render(s) {
+  const r = s.report, c = r.process.counts, o = r.overall, at = new Map(r.process.timeline.map((e) => [e.eid, e]));
+  window.__ai = r.ai_use;
+  const unsupported = r.figures.filter((f) => f.verdict === 'unsupported');
+  const swaps = r.removed.replaced_in_text;
+  const pct = (n) => `${Math.round((n / Math.max(1, c.answer_chars)) * 100)}%`;
+  $('#root').innerHTML = `
+  <div class="row spread" style="margin-bottom:14px"><a href="/" class="small">← All submissions</a>${s.kind ? `<span class="chip">test case · ${esc(KIND[s.kind] || s.kind)}</span>` : ''}</div>
+  <div class="eyebrow">Report for the recruiter</div>
+  <h1>${esc(s.profile?.name || 'Candidate')}</h1>
+  <p class="muted">${esc(s.task.title)}${s.note ? ` · <i>${esc(s.note)}</i>` : ''}</p>
+
+  ${o.needs_human_review ? `<div class="banner warn"><b>A person should look at this before the score is used.</b><ul>${o.review_reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  ${r.same_work_as ? `<div class="banner ok"><b>Same work, same score.</b> With the identity removed, this submission is word for word the same as another one (${esc(r.same_work_as)}), so it was given the same report.</div>` : ''}
+
+  <div class="card hero">
+    <div><div class="score">${o.score}<small> / 100</small></div><div class="small muted">overall</div></div>
+    <div>
+      <div class="parts">
+        <div class="part"><b>${r.result.total}</b><div class="small muted">the answer</div></div>
+        <div class="part"><b>${r.ai_use.used ? r.ai_use.total : '–'}</b><div class="small muted">working with AI</div></div>
+        ${s.baseline ? `<div class="part"><b style="color:var(--blue)">${s.baseline.total}</b><div class="small muted">an AI alone, same task</div></div>` : ''}
+      </div>
+      <p class="small muted" style="margin:10px 0 0">${esc(o.made_of)}. Totals are added up by code. ${esc(o.decision)}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What the scorer never saw</h2>
+    <p class="small" style="margin-bottom:8px">Removed before scoring: ${r.removed.profile_fields_never_sent.map((f) => `<span class="chip ok">${esc(f)}</span>`).join(' ') || '<span class="muted">nothing on file</span>'}</p>
+    <p class="small muted" style="margin:0">${swaps.length ? `Also replaced inside the text: ${swaps.map((x) => `${x.count} × ${esc(x.kind)}`).join(', ')}.` : 'Nothing identifying was found inside the text.'}</p>
+    <details><summary>Read the answer as the scorer saw it</summary><p class="pre small" style="margin-top:8px">${esc(r.blinded_answer)}</p></details>
+  </div>
+
+  <div class="card">
+    <div class="row spread"><h2>The answer, line by line</h2><span class="chip ${r.result.quotes.found === r.result.quotes.given ? 'ok' : 'warn'}">${r.result.quotes.found} of ${r.result.quotes.given} quotes found word for word</span></div>
+    <p class="small muted">${esc(r.result.summary)}${s.baseline ? ' The blue mark on each bar is what an AI alone scored on that line.' : ''}</p>
+    ${lines(r.result, s.baseline)}
+  </div>
+
+  <div class="card">
+    <div class="row spread"><h2>Figures that are not in the papers</h2><span class="chip ${unsupported.length ? 'bad' : 'ok'}">${unsupported.length} unsupported</span></div>
+    ${r.figures.length ? `<p class="small muted">Code lists every number in the answer that is not in the papers. Each is then sorted: worked out from the papers, stated as an assumption, or unsupported.</p>
+    <table><thead><tr><th>Figure</th><th>Verdict</th><th>Why</th></tr></thead><tbody>${r.figures.map((f) => `<tr><td><b>${esc(f.figure)}</b></td><td><span class="chip ${f.verdict === 'unsupported' ? 'bad' : f.verdict === 'unchecked' ? 'warn' : 'ok'}">${f.verdict === 'derived' ? 'worked out' : esc(f.verdict)}</span></td><td class="small">${esc(f.note)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted" style="margin:0">Every number in the answer comes straight from the papers.</p>'}
+  </div>
+
+  <div class="card">
+    <h2>How they worked</h2>
+    <p class="small muted">${esc(r.process.summary)}</p>
+    <div class="row" style="gap:6px">
+      <span class="chip">${clock(c.duration_s)} in total</span>
+      <span class="chip">${c.materials_opened} of ${c.materials_total} papers opened</span>
+      <span class="chip">${c.typed_chars.toLocaleString()} characters typed</span>
+      <span class="chip ${c.taken_from_assistant_chars ? 'warn' : ''}">${c.taken_from_assistant_chars.toLocaleString()} taken from the AI</span>
+      <span class="chip ${c.pasted_from_outside_chars ? 'warn' : ''}">${c.pasted_from_outside_chars.toLocaleString()} pasted from outside (${pct(c.pasted_from_outside_chars)})</span>
+      <span class="chip">${c.ai_questions} questions to the AI</span>
+    </div>
+    ${r.process.flags.map((f) => `<div class="note">⚑ ${esc(f.text)}</div>`).join('')}
+    ${timeline(r.process)}
+    <h3 style="margin-top:16px">Observations, each tied to the log</h3>
+    ${r.process.observations.map((ob) => `<div class="obs"><span class="chip ${ob.kind === 'strength' ? 'ok' : 'warn'}">${ob.kind}</span> ${esc(ob.text)}<div style="margin-top:4px">${ob.events.map((e) => `<span class="eid" title="${clock(at.get(e).t)} · ${esc(at.get(e).text)}">${e} ${clock(at.get(e).t)}</span>`).join('')}</div></div>`).join('') || '<p class="small muted">None.</p>'}
+    <p class="small muted" style="margin:8px 0 0">${r.process.observations_dropped ? `${r.process.observations_dropped} observation(s) were thrown away because they pointed at log entries that do not exist.` : 'Every observation points at real log entries; code checked.'} Counts and flags are computed by code.</p>
+  </div>
+
+  <div class="card">
+    <div class="row spread"><h2>Working with the AI assistant</h2>${r.ai_use.used ? `<span class="chip ${r.ai_use.quotes.found === r.ai_use.quotes.given ? 'ok' : 'warn'}">${r.ai_use.quotes.found} of ${r.ai_use.quotes.given} quotes found word for word</span>` : ''}</div>
+    ${r.ai_use.used ? `<p class="small muted">${esc(r.ai_use.summary)} ${c.answer_share_word_for_word_from_assistant}% of the answer is word for word from the assistant.</p>${lines(r.ai_use)}
+      <details><summary>Read the conversation (${s.chat.length} question${s.chat.length === 1 ? '' : 's'})</summary>${s.chat.map((t) => `<div class="chatq small"><b>${clock(t.t)}</b> ${esc(t.q)}</div><div class="pre small">${esc(t.a)}</div>`).join('')}</details>` : `<p class="small muted" style="margin:0">${esc(r.ai_use.note)}</p>`}
+  </div>`;
+}
+
+async function load() {
+  let s;
+  try { s = await api(`/api/sessions/${id}`); } catch (e) { $('#root').innerHTML = `<p>${esc(e.message)} <a href="/">Back</a></p>`; return; }
+  if (s.status === 'done') return render(s);
+  if (s.status === 'failed') { $('#root').innerHTML = `<div class="banner warn"><b>Scoring stopped.</b> ${esc(s.error || '')}</div><a href="/">Back</a>`; return; }
+  $('#root').innerHTML = `<div class="card" style="max-width:520px;margin:12vh auto 0;text-align:center"><p><span class="spinner"></span></p><h2>${s.status === 'scoring' ? 'Handed in. Scoring now…' : 'This task is still in progress.'}</h2><p class="small muted">Identity is removed, figures are checked against the papers, each line is scored with a quote, and every quote is looked up in the work. About a minute.</p></div>`;
+  setTimeout(load, 3000);
+}
+load();
+</script>
+</body>
+</html>
