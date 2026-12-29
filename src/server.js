@@ -13,6 +13,7 @@ try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { ask, explain } = await import('./llm.js');
 const { candidateView } = await import('./task.js');
 const { evaluate } = await import('./evaluate.js');
+const { startTracing, stopTracing } = await import('./futureagi.js');
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC = path.join(root, 'public');
@@ -169,4 +170,8 @@ http.createServer(async (req, res) => {
   } catch (e) {
     return send(res, 500, { error: explain(e) });
   }
-}).listen(PORT, () => console.log(`Work Trial is running at http://localhost:${PORT}`));
+}).listen(PORT, async () => {
+  const traced = await startTracing();
+  console.log(`Work Trial is running at http://localhost:${PORT}${traced ? ' (tracing to Future AGI)' : ''}`);
+});
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { await stopTracing(); process.exit(0); });

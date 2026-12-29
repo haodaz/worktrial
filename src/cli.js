@@ -11,6 +11,7 @@ const { makeTask } = await import('./task.js');
 const { scoreAnswer } = await import('./score.js');
 const { runBaseline } = await import('./baseline.js');
 const { explain } = await import('./llm.js');
+const { startTracing, stopTracing } = await import('./futureagi.js');
 
 const [cmd, a, b] = process.argv.slice(2);
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -31,6 +32,7 @@ function printResult(r) {
 
 try {
   setTraceFile('runs/trace.jsonl');
+  if (await startTracing()) console.log('Tracing to Future AGI is on.');
   if (cmd === 'task') {
     const task = await makeTask(readJson(a || 'data/brief.json'));
     console.log(`Task: ${task.title}\n  ${task.materials.length} materials, ${task.planted_errors.length} planted wrong number(s), ${task.rubric.length} rubric lines`);
@@ -58,4 +60,6 @@ try {
 } catch (e) {
   console.error(`\nStopped: ${explain(e)}`);
   process.exitCode = 1;
+} finally {
+  await stopTracing();
 }

@@ -28,7 +28,7 @@
 <script type="module">
 import { $, esc, api, clock, tone } from '/app.js';
 const id = new URLSearchParams(location.search).get('id');
-const KIND = { good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
+const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 const LABEL = { open_material: 'opened a paper', type: 'typed', paste: 'pasted', ai_ask: 'asked the AI', ai_insert: 'inserted an AI reply', submit: 'handed in' };
 
 function lines(part, baseline) {
@@ -90,6 +90,8 @@ function render(s) {
     <p class="small muted" style="margin:0">${swaps.length ? `Also replaced inside the text: ${swaps.map((x) => `${x.count} × ${esc(x.kind)}`).join(', ')}.` : 'Nothing identifying was found inside the text.'}</p>
     <details><summary>Read the answer as the scorer saw it</summary><p class="pre small" style="margin-top:8px">${esc(r.blinded_answer)}</p></details>
   </div>
+
+  ${r.guard ? `<div class="card"><div class="row spread"><h2 style="margin:0">Guardrail: text aimed at the scorer</h2><span class="chip ${r.guard.triggered ? 'bad' : 'ok'}">${r.guard.triggered ? 'found' : 'none found'}</span></div><p class="small muted" style="margin:8px 0 0">Pattern check by code: ${r.guard.local_hits.length ? r.guard.local_hits.map((h) => `“${esc(h)}”`).join(', ') : 'nothing'}. Future AGI prompt_injection evaluator: ${esc(r.guard.platform)}.</p></div>` : ''}
 
   <div class="card">
     <div class="row spread"><h2>The answer, line by line</h2><span class="chip ${r.result.quotes.found === r.result.quotes.given ? 'ok' : 'warn'}">${r.result.quotes.found} of ${r.result.quotes.given} quotes found word for word</span></div>

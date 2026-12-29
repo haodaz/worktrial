@@ -1,5 +1,6 @@
 // One submission in, one report out. The order matters:
 //   1. blind    - identity is removed before any model sees anything
+//      guard    - text aimed at the scorer is looked for
 //   2. figures  - numbers that are not in the materials are sorted into honest and unsupported
 //   3. result   - the answer, line by line, every quote checked
 //   4. process  - how they worked, every observation tied to the log
@@ -13,14 +14,16 @@ import { checkFigures } from './figures.js';
 import { scoreAnswer } from './score.js';
 import { reviewProcess } from './process.js';
 import { scoreAiUse } from './aiuse.js';
+import { screen } from './guard.js';
 
 export const AI_USE_WEIGHT = 30;   // percent of the overall score, when the assistant was used
 
 const seen = new Map();   // blinded work -> report, so identical work can never get two different scores
 const fingerprint = (task, work) => createHash('sha256').update(JSON.stringify([task.title, task.rubric, work.answer, work.chat, work.events])).digest('hex').slice(0, 16);
 
-export function overall(result, aiUse, process) {
+export function overall(result, aiUse, process, guard = null) {
   const reasons = [];
+  if (guard?.triggered) reasons.push(guard.text);
   if (result.weight_awaiting_review) reasons.push(`${result.weight_awaiting_review} points of the answer's scoring guide could not be backed by a checked quote.`);
   if (aiUse.used && aiUse.weight_awaiting_review) reasons.push(`${aiUse.weight_awaiting_review} points of the AI-use guide could not be backed by a checked quote.`);
   for (const f of process.flags.filter((x) => x.needs_review)) reasons.push(f.text);
@@ -46,7 +49,7 @@ export async function evaluate(task, submission, opts = {}) {
       return { ...first, id: submission.id, removed, same_work_as: first.id };
     }
     const run = (async () => {
-      const figures = await checkFigures(task, work.answer, opts);
+      const [guard, figures] = await Promise.all([screen(work, opts), checkFigures(task, work.answer, opts)]);
       const [result, process] = await Promise.all([
         scoreAnswer(task, work.answer, { ...opts, figures }),
         reviewProcess(task, work, opts),
@@ -58,8 +61,8 @@ export async function evaluate(task, submission, opts = {}) {
       }
       return {
         id: submission.id, fingerprint: key, removed,
-        overall: overall(result, ai_use, process),
-        result, figures, process, ai_use,
+        overall: overall(result, ai_use, process, guard),
+        guard, result, figures, process, ai_use,
         blinded_answer: work.answer,
         at: new Date().toISOString(),
       };

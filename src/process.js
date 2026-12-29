@@ -95,6 +95,7 @@ export async function reviewProcess(task, work, { ask = realAsk } = {}) {
       step: 'process', schema: Schema,
       system: `You describe how someone worked on a task, from the workspace's activity log. You do not judge the person and you do not guess what the log does not show.
 Every observation must list the log entries it rests on, by id (e1, e2, ...). A program checks that those ids exist; an observation without real ids is thrown away.
+State only what the log shows. Do not add why it matters, what the task needed, or what the person should have done.
 Use the counts exactly as given; do not recount. A "typed" entry is simply the number of characters typed since the previous autosave; do not read meaning into the size of single entries. Write "the log shows ...", never "they probably ...".`,
       user: `## Task\n${task.title}. Materials: ${task.materials.map((m) => `${m.id} ${m.title}`).join('; ')}.
 

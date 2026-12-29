@@ -12,6 +12,11 @@ let file = null;
 
 export function addExporter(fn) { exporters.push(fn); }
 
+// An observability platform can run each span inside its own span, so that spans nest there too.
+// wrapper(rec, run) must call run() and return its result. Not set = local file only.
+let wrapper = null;
+export function setWrapper(fn) { wrapper = fn; }
+
 // Where local spans are written. Pass null to switch the file off (tests do this).
 export function setTraceFile(p) {
   file = p;
@@ -30,7 +35,8 @@ export async function span(name, attrs, fn) {
   };
   const t0 = performance.now();
   try {
-    const out = await current.run(rec, () => fn(rec));
+    const inner = () => current.run(rec, () => fn(rec));
+    const out = await (wrapper ? wrapper(rec, inner) : inner());
     rec.status = 'ok';
     return out;
   } catch (e) {

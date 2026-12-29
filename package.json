@@ -13,10 +13,14 @@
     "score": "node src/cli.js score",
     "demo": "node src/cli.js demo",
     "testset": "node src/testset.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "evals": "node src/fi-evals.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@future-agi/agent-learning-kit": "^0.4.1",
+    "@opentelemetry/api": "^1.9.1",
+    "@traceai/fi-core": "^1.4.2",
     "zod": "^4.0.0"
   }
 }

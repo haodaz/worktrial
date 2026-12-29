@@ -7,7 +7,9 @@ const MODEL = process.env.WORKTRIAL_MODEL || 'claude-opus-5-5';
 const EFFORT = process.env.WORKTRIAL_EFFORT || 'medium';
 
 let client;
-const getClient = () => (client ??= new Anthropic());
+let telemetry = null;   // set by futureagi.js when tracing to a platform is switched on
+export function setTelemetry(t) { telemetry = t; client = undefined; }
+const getClient = () => (client ??= new Anthropic(telemetry ? { openTelemetry: telemetry } : {}));
 
 /**
  * One model call.

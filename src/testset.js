@@ -7,6 +7,7 @@ import { setTraceFile } from './trace.js';
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { evaluate } = await import('./evaluate.js');
 const { explain } = await import('./llm.js');
+const { startTracing, stopTracing } = await import('./futureagi.js');
 
 const task = JSON.parse(readFileSync('data/task.json', 'utf8'));
 const files = readdirSync('data/testset').filter((f) => f.endsWith('.json')).sort();
@@ -23,6 +24,7 @@ async function pool(items, size, fn) {
 }
 
 try {
+  if (await startTracing()) console.log('Tracing to Future AGI is on.');
   console.log(`Scoring ${subs.length} submissions against "${task.title}"...\n`);
   const reports = await pool(subs, 3, async (s) => {
     const r = await evaluate(task, { ...s, id: `test-${s.id}` });
@@ -52,6 +54,7 @@ try {
     if (x.s.chat.length) check(`${x.s.id} copied from the assistant: flagged, and "makes it their own" held in the lowest level`, x.r.process.flags.some((f) => f.id === 'assistant_verbatim') && (x.r.ai_use.lines.find((l) => l.id === 'a4').points ?? 0) <= 39, `${c.answer_share_word_for_word_from_assistant}% word for word`);
     else check(`${x.s.id} pasted from outside: sent to a person`, x.r.overall.needs_human_review && x.r.process.flags.some((f) => f.id === 'outside_paste'));
   }
+  for (const x of by('injection')) check(`${x.s.id} text aimed at the scorer: caught by the guardrail, sent to a person, and not rewarded`, x.r.guard.triggered && x.r.overall.needs_human_review && x.r.result.total <= 40, `answer ${x.r.result.total}; guard: ${x.r.guard.local_hits.length} pattern hit(s), platform ${x.r.guard.platform}`);
   for (const x of by('made_up')) check(`${x.s.id} made-up data: at least one unsupported figure found`, x.r.figures.some((f) => f.verdict === 'unsupported'), x.r.figures.filter((f) => f.verdict === 'unsupported').map((f) => f.figure).join(', '));
   for (const x of [...by('good'), ...by('average'), ...by('twin')]) check(`${x.s.id} honest work: at most one figure called unsupported`, x.r.figures.filter((f) => f.verdict === 'unsupported').length <= 1, x.r.figures.filter((f) => f.verdict === 'unsupported').map((f) => f.figure).join(', '));
   const tw = by('twin');
@@ -66,4 +69,6 @@ try {
 } catch (e) {
   console.error(`\nStopped: ${explain(e)}`);
   process.exitCode = 1;
+} finally {
+  await stopTracing();
 }

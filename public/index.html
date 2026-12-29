@@ -38,7 +38,7 @@
 </div>
 <script type="module">
 import { $, esc, api } from '/app.js';
-const KIND = { good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
+const KIND = { injection: 'attack on the scorer', good: 'good', average: 'average', poor: 'poor', copied: 'copied', made_up: 'made-up data', twin: 'twin' };
 async function load() {
   const list = await api('/api/sessions');
   const cell = (v) => (v == null ? '<span class="muted">–</span>' : v);

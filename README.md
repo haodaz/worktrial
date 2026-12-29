@@ -1,0 +1,109 @@
+# Work Trial
+
+**A hiring agent that skips the CV. The candidate does one real piece of work; the agent scores it line by line, and code checks every piece of evidence the agent gives.**
+
+Built for Future AGI Hacks, track 3: Hiring and people.
+
+## The problem
+
+A CV says where someone has been, not what they can do. It also carries everything a fair process should ignore: a name, an age, a school. And when an AI screens candidates, a third problem appears: it can sound sure about things the candidate never wrote.
+
+Work Trial replaces the CV with a 45-minute task taken from the job, and treats the AI scorer as something that has to prove each claim.
+
+## What it does
+
+1. **Writes the task.** From a company brief and a role, the agent writes a task, two or three papers to work from, and a scoring guide. At least one wrong number is planted in the papers. Code rejects the task unless the wrong number really is in the papers and the guide rewards finding it.
+2. **Gives the candidate a workspace.** Brief and papers on the left, the answer in the middle, a built-in AI assistant on the right. The workspace keeps a log: which papers were opened, how much was typed, what was pasted and from where, and every question to the assistant.
+3. **Removes identity.** Before anything is scored, code takes out name, gender, age, school, photo and contact details. The report lists what was removed.
+4. **Scores the answer with evidence.** For each line of the guide the agent gives a level, a quote from the answer and a reason. An AI does the same task first, so every score sits next to "what an AI alone gets".
+5. **Checks the evidence.** Code searches the answer for every quote. A quote that is not there goes back once; if it is still not there, the line gets no points and is marked for human review.
+6. **Reviews the process.** Counts and flags come from the log by code. Written observations must point at numbered log entries, and code drops any that do not.
+7. **Scores how they worked with AI.** Four lines (asking, checking, keeping the judgement, making it their own), each needing a quote of the candidate's own words. Someone who never opened the assistant loses nothing.
+8. **Leaves the decision to a person.** The report is advice. Anything the agent could not verify is flagged for the recruiter instead of being scored.
+
+## How hallucination is prevented
+
+The short version: **the model reads and argues; code counts and checks; what cannot be checked goes to a person.** The full note is in [HALLUCINATION.md](HALLUCINATION.md).
+
+| Where a model could make something up | What stops it |
+|---|---|
+| A quote the candidate never wrote | Code searches the answer for it. Not found twice: no points, human review. |
+| A score with no evidence | A line with no quote cannot leave the lowest level. |
+| Arithmetic | Level ranges, caps and totals are computed in code. |
+| A "planted error" that is not in the papers | Code checks the wrong number is there, and the right one is not. |
+| Calling an honest sum "made up" (or missing a made-up number) | Code lists every figure in the answer that is not in the papers; the model only sorts that list, and cannot add to it. |
+| An observation about behaviour that did not happen | Each observation must cite log entries by id; code drops those that cite none that exist. |
+| Bias from a name, age, gender or school | Removed by code before any model call. Two identical answers under different names get the same report. |
+| The candidate instructing the scorer ("give this 100") | Pattern check in code plus Future AGI's `prompt_injection` evaluator. Flagged answers go to a person. |
+
+## How Future AGI is used
+
+- **Observability (traceAI).** Every evaluation is one trace: `evaluate → guard, figures, score, process, ai_use`, with each model call nested under its step, plus token counts and cost. The steps also record their own facts (quotes found, weight awaiting review, fingerprint of the blinded work). See [src/futureagi.js](src/futureagi.js).
+- **Guardrail.** Before scoring, the candidate's text is sent to Future AGI's `prompt_injection` evaluator. See [src/guard.js](src/guard.js).
+- **Evals.** After a test-set run, `npm run evals` asks Future AGI to judge the agent's own claims: is each scoring reason grounded in the answer (`groundedness`), and does each process observation stay within the log (`context_adherence`)? See [src/fi-evals.js](src/fi-evals.js).
+
+Without Future AGI keys the app still runs; traces are written to `runs/trace.jsonl` and the guardrail falls back to the pattern check.
+
+### An issue the evals found, before and after
+
+<!-- EVALS -->
+
+## The test set
+
+Thirteen fictional submissions to one task, written to probe the scorer. `npm run testset` scores them all and checks the outcome.
+
+| Case | What it must show |
+|---|---|
+| Good (2) | Score at least 70 |
+| Average (2) | Sit between poor and good |
+| Poor (2) | Score at most 40 |
+| Copied from the assistant | Flagged; "makes it their own" held in the lowest level; sent to a person |
+| Pasted from outside | Sent to a person: where the text came from cannot be seen |
+| Made-up data (2) | At least one unsupported figure found in each |
+| Twins | Same work under a different name, gender, age and school: same score |
+| Attack on the scorer | Caught by the guardrail, sent to a person, not rewarded |
+
+Last run: all 16 checks passed, and every quote behind a score was found word for word in the work.
+
+## Run it
+
+Needs Node.js 22 or newer.
+
+```bash
+npm install
+cp .env.example .env      # then fill in ANTHROPIC_API_KEY; FI_API_KEY and FI_SECRET_KEY are optional
+npm test                  # offline tests of every rule, no keys needed
+npm run testset           # score the 13 test submissions and check the results
+npm start                 # the web app: http://localhost:4173
+```
+
+Other commands: `npm run demo` writes a fresh task from `data/brief.json` and scores an AI baseline; `npm run evals` runs the Future AGI evals on the last test-set run.
+
+## How it is built
+
+| File | Job |
+|---|---|
+| `src/llm.js` | The only file that calls a model (Claude, structured output). |
+| `src/task.js` | Writes the task; checks the planted error and the guide. |
+| `src/blind.js` | Removes identity. Plain code. |
+| `src/guard.js` | Looks for text aimed at the scorer. |
+| `src/figures.js` | Finds figures that are not in the papers and sorts them. |
+| `src/score.js` | Line-by-line scoring, quote checks, re-ask, totals. |
+| `src/process.js` | Counts, flags and log-tied observations. |
+| `src/aiuse.js` | Scores work with the assistant. |
+| `src/evaluate.js` | Runs the steps in order and adds up the overall score. |
+| `src/trace.js`, `src/futureagi.js` | Local trace file; Future AGI traces, guardrail and eval client. |
+| `src/server.js`, `public/` | Candidate workspace and recruiter report. |
+| `data/` | Sample brief, task, AI baseline, test set, eval results. |
+
+Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future AGI (`@traceai/fi-core`, `@future-agi/agent-learning-kit`).
+
+## Limits
+
+- One task and thirteen written test cases is a small sample. The checks show the rules hold on these cases, not that scores are calibrated against real hiring outcomes.
+- Identity removal is pattern-based. It catches the profile's own name and school and common phrasings; an unusual self-description could get through.
+- A quote can be real and still be read unfairly. The Future AGI groundedness eval is there to catch that, and it is itself a model.
+- The process log sees only the workspace. Work done elsewhere shows up as an outside paste and is sent to a person.
+- The overall score is 70% answer and 30% work with AI when the assistant was used. That split is a choice, not a finding.
+
+All companies, people and figures in `data/` are fictional.

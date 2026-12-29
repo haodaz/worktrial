@@ -152,11 +152,21 @@ export async function scoreLines({ step, role, context, rubric, evidence, eviden
 // The written answer against the task's own scoring guide.
 // figures: numbers in the answer that a separate check found no support for in the materials.
 export function scoreAnswer(task, answer, { ask, label = 'candidate', figures = [] } = {}) {
-  const unsupported = figures.filter((f) => f.verdict === 'unsupported');
+  // The scorer is handed the verdict on every figure, so it never has to guess where a number came from
+  // (it used to call a correctly worked-out figure "unsourced" while the figure check had cleared it).
+  const list = (verdict) => figures.filter((f) => f.verdict === verdict).map((f) => `${f.figure} (${f.note})`).join('; ') || 'none';
+  const figureBlock = figures.length
+    ? `A separate check has already sorted every figure in the answer that is not in the materials. Take its verdicts as given:
+- worked out from the materials, so supported: ${list('derived')}
+- stated by the candidate as an assumption, so acceptable: ${list('assumption')}
+- unsupported (presented as fact, nothing in the materials gives it): ${list('unsupported')}
+- not checked: ${list('unchecked')}
+Do not reward reasoning that rests on an unsupported figure. Do not describe any other figure as unsourced, invented or made up.`
+    : 'Every figure in the answer appears in the materials.';
   return scoreLines({
     step: 'score', label, ask, rubric: task.rubric, evidence: answer, evidenceName: 'the answer',
     role: 'You score one written answer to a hiring work task against a fixed scoring guide, one line at a time.',
-    context: `${taskBlock(task)}\n\n${errorsBlock(task)}\n\n## Figures\nA number that is not in the materials counts in the candidate's favour only if it is worked out from the materials or clearly marked as an assumption.${unsupported.length ? `\nA separate check found these figures in the answer with no support in the materials and no stated assumption: ${unsupported.map((f) => f.figure).join(', ')}. Do not reward reasoning that rests on them.` : ''}`,
+    context: `${taskBlock(task)}\n\n${errorsBlock(task)}\n\n## Figures\n${figureBlock}`,
     summaryAsk: 'what the work shows, without a verdict on the person.',
   });
 }
