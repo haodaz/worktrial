@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs every submission in data/testset through the whole evaluation and checks the outcome
 // against what each case was written to show. One command: npm run testset
+//   npm run testset -- --agent   runs each one through the resumable Omega workflow instead (one at a time, slower)
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { setTraceFile } from './trace.js';
 
@@ -11,7 +12,8 @@ const { startTracing, stopTracing } = await import('./futureagi.js');
 
 const task = JSON.parse(readFileSync('data/task.json', 'utf8'));
 const files = readdirSync('data/testset').filter((f) => f.endsWith('.json')).sort();
-const only = process.argv.slice(2);
+const viaAgent = process.argv.includes('--agent');
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const subs = files.map((f) => JSON.parse(readFileSync(`data/testset/${f}`, 'utf8'))).filter((s) => !only.length || only.includes(s.id));
 
 setTraceFile('runs/trace.jsonl');
@@ -25,10 +27,23 @@ async function pool(items, size, fn) {
 
 try {
   if (await startTracing()) console.log('Tracing to Future AGI is on.');
-  console.log(`Scoring ${subs.length} submissions against "${task.title}"...\n`);
-  const reports = await pool(subs, 3, async (s) => {
-    const r = await evaluate(task, { ...s, id: `test-${s.id}` });
-    writeFileSync(`runs/sessions/test-${s.id}.json`, JSON.stringify({ ...s, id: `test-${s.id}`, status: 'done', report: r }, null, 2));
+  console.log(`Scoring ${subs.length} submissions against "${task.title}"${viaAgent ? ' through the Omega workflow' : ''}...\n`);
+  const agent = viaAgent ? await import('./agent.js') : null;
+  const store = viaAgent ? await import('./store.js') : null;
+  const reports = await pool(subs, viaAgent ? 1 : 3, async (s) => {
+    let r;
+    if (viaAgent) {
+      // A fresh session, run through the workflow until it stops to wait for the recruiter.
+      const id = `test-${s.id}`;
+      store.clearCheckpoint(id);
+      store.saveSession({ ...s, id, taskId: 'sample', status: 'scoring' });
+      const status = await agent.runEvaluation(id);
+      if (status !== 'waiting') throw new Error(`The workflow for ${id} ended as "${status}": ${store.loadSession(id).error || ''}`);
+      r = store.loadSession(id).report;
+    } else {
+      r = await evaluate(task, { ...s, id: `test-${s.id}` });
+      writeFileSync(`runs/sessions/test-${s.id}.json`, JSON.stringify({ ...s, id: `test-${s.id}`, status: 'done', report: r }, null, 2));
+    }
     process.stdout.write(`  done ${s.id} ${s.kind}\n`);
     return r;
   });

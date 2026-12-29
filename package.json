@@ -8,14 +8,14 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "task": "node src/cli.js task",
     "score": "node src/cli.js score",
     "demo": "node src/cli.js demo",
     "testset": "node src/testset.js",
     "start": "node src/server.js",
     "evals": "node src/fi-evals.js",
-    "swaptest": "node src/swap-test.js"
+    "swaptest": "node src/swaptest.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

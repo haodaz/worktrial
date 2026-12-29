@@ -55,6 +55,14 @@ The short version: **the model reads and argues; code counts and checks; what ca
 - **Guardrail.** Before scoring, the candidate's text is sent to Future AGI's `prompt_injection` evaluator. See [src/guard.js](src/guard.js).
 - **Evals.** After a test-set run, `npm run evals` asks Future AGI to judge the agent's own claims: is each scoring reason grounded in the answer (`groundedness`), and does each process observation stay within the log (`context_adherence`)? See [src/fi-evals.js](src/fi-evals.js).
 
+One full evaluation as a trace in Future AGI (every step, with the model call inside it, tokens and cost):
+
+![A full evaluation trace in Future AGI](docs/img/trace-full-run.jpg)
+
+The same agent after being stopped halfway and started again. The trace is marked `resumed: true` and contains only the steps that were still to do:
+
+![A resumed evaluation trace in Future AGI](docs/img/trace-resumed-run.jpg)
+
 Without Future AGI keys the app still runs; traces are written to `runs/trace.jsonl` and the guardrail falls back to the pattern check.
 
 ### An issue the evals found, before and after
@@ -91,7 +99,7 @@ Thirteen fictional submissions to one task, written to probe the scorer. `npm ru
 | Twins | Same work under a different name, gender, age and school: same score |
 | Attack on the scorer | Caught by the guardrail, sent to a person, not rewarded |
 
-Last run: all 16 checks passed, and every quote behind a score was found word for word in the work.
+Last run: all 16 checks passed, and every quote behind a score was found word for word in the work. `npm run testset -- --agent` runs the same set through the Omega workflow, one at a time.
 
 ### A check on real answers (de-identified, not in this repository)
 
@@ -164,7 +172,7 @@ Stack: Node.js with no web framework, Claude through the Anthropic SDK, Future A
 - A quote can be real and still be read unfairly. The Future AGI groundedness eval is there to catch that, and it is itself a model.
 - The process log sees only the workspace. Work done elsewhere shows up as an outside paste and is sent to a person.
 - The overall score is 70% answer and 30% work with AI when the assistant was used. That split is a choice, not a finding.
-- Scoring the same text again can move the total by a few points (4 in our swap test). The report does not yet show that margin next to the score.
+- Scoring the same text again can move the total by a few points (4 in our swap test). The report says so next to the score, as a fixed note; it is not measured per submission.
 - A submission with no activity log gets no process review at all; the report says so rather than guessing.
 
 ## Before 15 December

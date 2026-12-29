@@ -80,7 +80,7 @@ function render(s) {
         <div class="part"><b>${r.ai_use.used ? r.ai_use.total : '–'}</b><div class="small muted">working with AI</div></div>
         ${s.baseline ? `<div class="part"><b style="color:var(--blue)">${s.baseline.total}</b><div class="small muted">an AI alone, same task</div></div>` : ''}
       </div>
-      <p class="small muted" style="margin:10px 0 0">${esc(o.made_of)}. Totals are added up by code. ${esc(o.decision)}</p>
+      <p class="small muted" style="margin:10px 0 0">${esc(o.made_of)}. Totals are added up by code. Scoring the same work again can move a total by about 4 points, so treat closer scores as a tie. ${esc(o.decision)}</p>
     </div>
   </div>
 
