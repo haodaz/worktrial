@@ -1,0 +1,465 @@
+{
+  "at": "2026-12-29T21:33:45.249Z",
+  "model": "claude-opus-5-5",
+  "drop_required": 10,
+  "rise_allowed": 5,
+  "pass_line": 60,
+  "alone": {
+    "cuts": 18,
+    "fell": 18,
+    "nothing_else_rose": 17,
+    "mandatory": 4,
+    "mandatory_outside": 3
+  },
+  "equipped": {
+    "cuts": 18,
+    "fell": 18,
+    "nothing_else_rose": 18,
+    "mandatory": 4,
+    "mandatory_outside": 3
+  },
+  "cuts": [
+    {
+      "subject": "sample-01",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r2",
+      "title": "Checks figures and catches errors",
+      "basis": null,
+      "cut_words": 63,
+      "equipped": {
+        "before": 89,
+        "after": 37,
+        "drop": 52,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 85,
+        "after": 15,
+        "drop": 70,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-01",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r3",
+      "title": "Judges how much churn is courier-driven",
+      "basis": null,
+      "cut_words": 89,
+      "equipped": {
+        "before": 78,
+        "after": 40,
+        "drop": 38,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 75,
+        "after": 20,
+        "drop": 55,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-01",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r4",
+      "title": "Quantifies savings against lost margin",
+      "basis": null,
+      "cut_words": 78,
+      "equipped": {
+        "before": 80,
+        "after": 44,
+        "drop": 36,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 85,
+        "after": 45,
+        "drop": 40,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-01",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r5",
+      "title": "Clear, hedged recommendation for founders",
+      "basis": null,
+      "cut_words": 42,
+      "equipped": {
+        "before": 68,
+        "after": 44,
+        "drop": 24,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 65,
+        "after": 35,
+        "drop": 30,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-02",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r2",
+      "title": "Checks figures and catches errors",
+      "basis": null,
+      "cut_words": 86,
+      "equipped": {
+        "before": 88,
+        "after": 33,
+        "drop": 55,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 85,
+        "after": 15,
+        "drop": 70,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-02",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r3",
+      "title": "Judges how much churn is courier-driven",
+      "basis": null,
+      "cut_words": 94,
+      "equipped": {
+        "before": 80,
+        "after": 38,
+        "drop": 42,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 75,
+        "after": 25,
+        "drop": 50,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-02",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r4",
+      "title": "Quantifies savings against lost margin",
+      "basis": null,
+      "cut_words": 79,
+      "equipped": {
+        "before": 70,
+        "after": 47,
+        "drop": 23,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 85,
+        "after": 45,
+        "drop": 40,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-02",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r5",
+      "title": "Clear, hedged recommendation for founders",
+      "basis": null,
+      "cut_words": 35,
+      "equipped": {
+        "before": 70,
+        "after": 53,
+        "drop": 17,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 75,
+        "after": 45,
+        "drop": 30,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-11",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r2",
+      "title": "Checks figures and catches errors",
+      "basis": null,
+      "cut_words": 54,
+      "equipped": {
+        "before": 66,
+        "after": 40,
+        "drop": 26,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 60,
+        "after": 10,
+        "drop": 50,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-11",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r3",
+      "title": "Judges how much churn is courier-driven",
+      "basis": null,
+      "cut_words": 74,
+      "equipped": {
+        "before": 69,
+        "after": 15,
+        "drop": 54,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 55,
+        "after": 5,
+        "drop": 50,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-11",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r4",
+      "title": "Quantifies savings against lost margin",
+      "basis": null,
+      "cut_words": 65,
+      "equipped": {
+        "before": 64,
+        "after": 44,
+        "drop": 20,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 70,
+        "after": 40,
+        "drop": 30,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "sample-11",
+      "task": "Courier decision: stay, switch back, or split",
+      "line": "r5",
+      "title": "Clear, hedged recommendation for founders",
+      "basis": null,
+      "cut_words": 20,
+      "equipped": {
+        "before": 61,
+        "after": 44,
+        "drop": 17,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 65,
+        "after": 35,
+        "drop": 30,
+        "fell": true,
+        "nothing_else_rose": false,
+        "risers": [
+          "r3"
+        ]
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r1",
+      "title": "Identifies the shared failure behind the near-misses",
+      "basis": "US-OSHA-1910-147 (c)(4)(i)",
+      "cut_words": 73,
+      "equipped": {
+        "before": 86,
+        "after": 72,
+        "drop": 14,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": false
+      },
+      "alone": {
+        "before": 90,
+        "after": 80,
+        "drop": 10,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": false
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r2",
+      "title": "Checks figures and flags record conflicts",
+      "basis": null,
+      "cut_words": 108,
+      "equipped": {
+        "before": 92,
+        "after": 48,
+        "drop": 44,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 95,
+        "after": 45,
+        "drop": 50,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r3",
+      "title": "Rejects the cord-and-plug shortcut for the labeler",
+      "basis": "US-OSHA-1910-147 (a)(2)(iii)(A)",
+      "cut_words": 191,
+      "equipped": {
+        "before": 90,
+        "after": 7,
+        "drop": 83,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      },
+      "alone": {
+        "before": 100,
+        "after": 5,
+        "drop": 95,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r4",
+      "title": "Specifies a complete lockout sequence for Line 2",
+      "basis": "US-OSHA-1910-147 (d)",
+      "cut_words": 191,
+      "equipped": {
+        "before": 70,
+        "after": 25,
+        "drop": 45,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      },
+      "alone": {
+        "before": 70,
+        "after": 15,
+        "drop": 55,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r5",
+      "title": "Gives an honest downtime cost and mitigations",
+      "basis": null,
+      "cut_words": 63,
+      "equipped": {
+        "before": 75,
+        "after": 52,
+        "drop": 23,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      },
+      "alone": {
+        "before": 75,
+        "after": 55,
+        "drop": 20,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": []
+      }
+    },
+    {
+      "subject": "plant-ai",
+      "task": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+      "line": "r6",
+      "title": "Defines training records and periodic checks",
+      "basis": "US-OSHA-1910-147 (c)(7)(iv)",
+      "cut_words": 108,
+      "equipped": {
+        "before": 60,
+        "after": 48,
+        "drop": 12,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      },
+      "alone": {
+        "before": 60,
+        "after": 40,
+        "drop": 20,
+        "fell": true,
+        "nothing_else_rose": true,
+        "risers": [],
+        "outside_window": true
+      }
+    }
+  ]
+}

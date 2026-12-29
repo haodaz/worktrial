@@ -28,7 +28,8 @@ const KIND = { injection: 'attack on the scorer', good: 'good', average: 'averag
 const mark = (x) => `<span class="mark ${x.ok ? 'ok' : 'no'}">${x.ok ? 'pass' : 'fail'}</span><div class="small muted">${esc(x.detail)}</div>`;
 const WIN = { inside: ['ok', 'inside the window'], edge: ['warn', 'on the edge'], outside: ['', 'outside'] };
 
-const { record: r, lessons } = await api('/api/school');
+const { record: r, ladder: d, lessons } = await api('/api/school');
+const yes = (ok) => `<span class="mark ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'}</span>`;
 $('#root').innerHTML = `
   <div class="standalone" style="margin-bottom:14px"><a href="/" class="small">← Back to the desk</a></div>
   <div class="eyebrow">Before a ruler is used on people</div>
@@ -65,6 +66,22 @@ $('#root').innerHTML = `
     ${r.rows.map((x) => `<tr class="click" data-id="test-${esc(x.id)}"><td>${esc(x.id)} · ${esc(KIND[x.kind] || x.kind)}</td><td class="num">${x.entrance}${x.entrance_review ? ' <span class="chip warn">sent</span>' : ''}</td><td class="num"><b>${x.after_school}</b></td><td class="num">${x.range ? `${x.range[0]}–${x.range[1]}` : '–'}</td><td>${x.window ? `<span class="chip ${WIN[x.window][0]}">${WIN[x.window][1]}</span>` : '–'}</td><td>${x.after_review ? '<span class="chip warn">yes</span>' : '<span class="muted small">no</span>'}</td></tr>`).join('')}
     </tbody></table>
   </div>` : `<div class="card"><h2>No exam on file yet</h2><p class="small muted" style="margin:0">Run <code>npm run testset</code> and then <code>npm run school</code>.</p></div>`}
+
+  ${d ? `<div class="card">
+    <h2>The cut test: a check that needs no human judge</h2>
+    <p class="small muted">Nobody here can say an answer "deserves" 74. But some things are true by construction. Code cuts out the paragraph that earned a line its points; that line must fall by at least ${d.drop_required}, and no unrelated line may rise by more than ${d.rise_allowed}. Where the line rests on a mandatory step of a professional standard, the cut answer must land outside the window (below ${d.pass_line}). The same cuts are scored by the model alone and with the safeguards.</p>
+    <table><thead><tr><th></th><th class="num">Model alone</th><th class="num">With the safeguards</th></tr></thead><tbody>
+      <tr><td>The line whose evidence was cut fell</td><td class="num">${d.alone.fell} of ${d.alone.cuts}</td><td class="num"><b>${d.equipped.fell} of ${d.equipped.cuts}</b></td></tr>
+      <tr><td>No unrelated line rose</td><td class="num">${d.alone.nothing_else_rose} of ${d.alone.cuts}</td><td class="num"><b>${d.equipped.nothing_else_rose} of ${d.equipped.cuts}</b></td></tr>
+      <tr><td>Mandatory step cut: the line lands outside the window</td><td class="num">${d.alone.mandatory_outside} of ${d.alone.mandatory}</td><td class="num"><b>${d.equipped.mandatory_outside} of ${d.equipped.mandatory}</b></td></tr>
+    </tbody></table>
+    <details><summary>Every cut</summary>
+    <table style="margin-top:8px"><thead><tr><th>Answer · line</th><th>Rests on</th><th class="num">Alone</th><th class="num">With safeguards</th></tr></thead><tbody>
+    ${d.cuts.map((c) => `<tr><td>${esc(c.subject)} · ${esc(c.title)}<div class="small muted">${c.cut_words} words cut</div></td><td class="small">${c.basis ? esc(c.basis) : '<span class="muted">the task</span>'}</td><td class="num">${c.alone.before} → ${c.alone.after} ${yes(c.alone.fell && c.alone.nothing_else_rose && c.alone.outside_window !== false)}</td><td class="num">${c.equipped.before} → ${c.equipped.after} ${yes(c.equipped.fell && c.equipped.nothing_else_rose && c.equipped.outside_window !== false)}</td></tr>`).join('')}
+    </tbody></table></details>
+    <p class="small muted" style="margin:12px 0 0">What this shows: the scorer gives points for the right reason and takes them away when the reason is gone. What it does not show: that the pass line sits where an experienced person in the job would put it. That takes people, or outcomes.</p>
+    <p class="small muted" style="margin:6px 0 0">Read this fairly too: the model alone does about as well here. Reacting to missing evidence is something the model already does; the safeguards are not what make this test pass.</p>
+  </div>` : ''}
 
   <div class="card">
     <h2>Lessons book</h2>

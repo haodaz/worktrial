@@ -145,7 +145,7 @@ const routes = {
   // The scorer's own exam record and its lessons book.
   'GET /api/school': () => {
     const read = (f, d) => { try { return JSON.parse(readFileSync(path.join(root, 'data', 'school', f), 'utf8')); } catch { return d; } };
-    return { record: read('record.json', null), lessons: [...read('lessons.json', []), ...loadLessons()] };
+    return { record: read('record.json', null), ladder: read('ladder.json', null), lessons: [...read('lessons.json', []), ...loadLessons()] };
   },
 
   // The know-how library and the map from each safeguard to the rules behind it.

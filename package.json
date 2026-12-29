@@ -16,7 +16,8 @@
     "start": "node src/server.js",
     "evals": "node src/fi-evals.js",
     "swaptest": "node src/swaptest.js",
-    "school": "node src/school.js"
+    "school": "node src/school.js",
+    "ladder": "node src/ladder.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

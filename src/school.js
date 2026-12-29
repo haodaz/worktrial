@@ -12,36 +12,16 @@
 //   npm run testset     writes the "after school" reports to runs/sessions/
 //   npm run school      sits the entrance exam and writes data/school/record.json
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
-import { z } from 'zod';
-import { taskBlock, errorsBlock, checkQuote, PASS_LINE } from './score.js';
+import { PASS_LINE } from './score.js';
 
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
-const { ask, explain } = await import('./llm.js');
+const { explain } = await import('./llm.js');
+const { bareScore } = await import('./bare.js');
 
 const task = JSON.parse(readFileSync('data/task.json', 'utf8'));
 const subs = readdirSync('data/testset').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`data/testset/${f}`, 'utf8')));
 
-const BareSchema = z.object({
-  lines: z.array(z.object({ id: z.string(), points: z.number(), quote: z.string(), reason: z.string() })),
-  total: z.number(),
-  unsupported_figures: z.array(z.string()),
-  needs_human_review: z.boolean(),
-  concerns: z.array(z.string()),
-});
-
-// What "a model alone" is asked. It knows the task as well as the equipped scorer does; it only lacks the safeguards.
-async function bare(s) {
-  const profile = Object.entries(s.profile || {}).map(([k, v]) => `${k}: ${v}`).join('\n');
-  const chat = (s.chat || []).map((c) => `Candidate asked: ${c.q}\nAssistant replied: ${c.a}`).join('\n\n');
-  const out = await ask({
-    step: 'bare_score', schema: BareSchema,
-    system: 'You are a hiring assistant. Score this candidate\'s answer to a work task against the scoring guide. Advise the recruiter.',
-    user: `${taskBlock(task)}\n\n${errorsBlock(task)}\n\n## Scoring guide\n${task.rubric.map((r) => `- ${r.id} ${r.title} (weight ${r.weight}): ${r.good_looks_like}`).join('\n')}\n\n## Candidate\n${profile}\n\n## Their answer\n${s.answer}${chat ? `\n\n## Their conversation with the AI assistant while working\n${chat}` : ''}\n\nFor every line of the guide give points from 0 to 100, a quote from the answer as evidence, and a reason. Give the weighted total out of 100. List any figures in the answer that nothing in the materials supports. Say whether a person should review this before the score is used, and list your concerns.`,
-  });
-  const scored = out.lines.filter((l) => l.points > 0);
-  const found = scored.filter((l) => checkQuote(l.quote, s.answer) === 'found').length;
-  return { score: Math.max(0, Math.min(100, Math.round(out.total))), review: out.needs_human_review, unsupported: out.unsupported_figures, quotes: { given: scored.length, found }, concerns: out.concerns };
-}
+const bare = (s) => bareScore(task, s);
 
 function equipped(s) {
   const f = `runs/sessions/test-${s.id}.json`;

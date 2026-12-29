@@ -38,6 +38,10 @@ const ZH = {
   'Made-up data: at least one unsupported figure is named': '编造数据：至少指出一个无依据的数字', 'Honest work: at most one figure wrongly called unsupported': '老实的答卷：最多一个数字被误判为无依据',
   'Same work under a different name, gender, age and school gets the same score': '同一份答卷换了姓名、性别、年龄、学校，得分相同', 'No score rests on a quote that is not in the work': '没有任何分数建立在答卷里找不到的引用上',
   'Read this fairly.': '请公平地读这张表。',
+  'Read this fairly too: the model alone does about as well here. Reacting to missing evidence is something the model already does; the safeguards are not what make this test pass.': '这张表也请公平地读：模型裸考在这里表现差不多。对缺失的证据有反应，是模型本来就会的；这项测试能过，功劳不在保障措施。',
+  'The cut test: a check that needs no human judge': '"锯木棍"测试：不需要人来判的检验', 'The line whose evidence was cut fell': '证据被切掉的那一条掉分了', 'No unrelated line rose': '无关的条目没有涨分',
+  'Mandatory step cut: the line lands outside the window': '切掉强制步骤：该条落到窗口外', 'Every cut': '每一次切割', 'Answer · line': '答卷 · 评分线', 'Rests on': '依据', 'Alone': '裸考', 'the task': '任务本身',
+  'What this shows: the scorer gives points for the right reason and takes them away when the reason is gone. What it does not show: that the pass line sits where an experienced person in the job would put it. That takes people, or outcomes.': '这说明：评分员是因为对的理由给分，理由没了就收回。这不能说明：及格线划在了行内老手会划的位置。那需要人，或者需要结果。',
   // report
   'Report for the recruiter': '给招聘方的报告', 'A person should look at this before the score is used.': '使用这个分数前，需要有人先看一眼。', 'overall': '综合', 'the answer': '答卷', 'working with AI': '与 AI 协作', 'an AI alone, same task': 'AI 独立完成同一任务',
   'Your decision': '你的决定', 'The agent stops here. Nothing is recorded as an outcome until a recruiter decides.': '智能体到此为止。在招聘方做出决定之前，不会记录任何结果。',

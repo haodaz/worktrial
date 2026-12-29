@@ -1,0 +1,191 @@
+{
+  "createdAt": "2026-12-29T20:43:24.575Z",
+  "title": "Safe, Faster Jam Clearing and Changeovers on Line 2",
+  "brief": "Four times in the last six months someone on Line 2 has had a hand inside a machine while a colleague restarted it from the control panel. Nobody was hurt, but next time someone might be. At the same time, unplanned downtime on Line 2 has climbed from about 9% to 14% of scheduled hours, and the production manager is pushing for faster changeovers. He has sent proposals of his own. Some of them I am not comfortable with.\n\nI have to present a plan at next month's safety committee. I need a written draft from you that I can build on. It should set out how jam clearing and changeovers on Line 2 should be done, what that will realistically cost in downtime, and what we must write down, teach and check. Attached are the safety coordinator's near-miss log, the work-order summary for Line 2, and the production manager's email, which includes a figure from HR's training matrix. Our three record sources do not always agree, so check the numbers before relying on them and tell me where they conflict.\n\nThe committee includes the plant manager, the production manager, the safety coordinator, HR and two operator representatives. Write plainly enough for all of them to follow.",
+  "deliverable": "A written draft plan of 300 to 600 words for the safety committee covering how Line 2 jam clearing and changeovers should be done, the realistic downtime cost, and what must be documented, trained and checked, noting any errors or conflicts found in the records.",
+  "materials": [
+    {
+      "id": "m1",
+      "title": "Near-miss log extract, Line 2, January to June (kept by the safety coordinator)",
+      "content": "| Ref | Date | Shift | Machine | Task | What happened |\n|---|---|---|---|---|---|\n| NM-1 | 14 Jan | 2nd | Case packer CP-2 | Jam clearing | Operator reached into the flight chain after stopping the machine at the HMI. The shift lead cleared the alarm and pressed restart without checking. No lock was applied. Operator not on HR's LOTO list according to the shift lead. |\n| NM-2 | 3 Mar | 1st | Labeler LB-2 | Changeover | Mechanic put his lock on a disconnect and began adjusting the label head. The operator restarted LB-2 from the panel. The lock turned out to be on the Line 1 labeler disconnect. Nobody tried a start before work began. |\n| NM-3 | 22 Apr | 2nd | Labeler LB-2 | Jam clearing | LB-2 is cord-and-plug. The operator unplugged it at the outlet behind the main control cabinet, out of sight of the labeler. A second operator saw it unplugged and plugged it back in to restart the line. |\n| NM-4 | 9 Jun | 2nd | Filler-bagger FB-2 | Changeover | Mechanic applied his lock and went on break. The shift lead cut the lock off to restart. An operator who had been helping was still inside the guard. |\n\nCoordinator's note: 3 of the 4 events were on 2nd shift. In all four, a person was inside or reaching into the machine at the moment of restart."
+    },
+    {
+      "id": "m2",
+      "title": "Line 2 work-order summary, January to June (from the maintenance work-order log)",
+      "content": "| Month | Scheduled hours | Unplanned downtime (h) | Downtime % | Changeovers | Avg changeover (min) | Jam-clearing work orders |\n|---|---|---|---|---|---|---|\n| Jan | 336 | 30 | 8.9% | 34 | 48 | 8 |\n| Feb | 320 | 31 | 9.7% | 32 | 50 | 9 |\n| Mar | 352 | 37 | 10.5% | 36 | 52 | 10 |\n| Apr | 336 | 41 | 12.2% | 37 | 55 | 11 |\n| May | 336 | 44 | 13.1% | 38 | 57 | 11 |\n| Jun | 336 | 47 | 14.0% | 38 | 58 | 12 |\n| Total | 2,016 | 250 | 12.4% | 215 | — | 61 |\n\nNotes from the log:\n- Changeovers and jam clearing on Line 2 are currently done with the machine stopped at the HMI only. No lockout is recorded on any of these work orders.\n- Written procedure LOTO-L2 covers major repairs only. It is dated 2019. No periodic inspection of it is on file.\n- CP-2, FB-2 and the line conveyors are hard-wired. LB-2 is cord-and-plug, and its outlet is behind the main control cabinet."
+    },
+    {
+      "id": "m3",
+      "title": "Email from the production manager",
+      "content": "From: Production Manager\nTo: Maintenance Manager\nSubject: Line 2 – let's not slow things down further\n\nI've seen the near-miss log. I agree we need to tighten up, but full lockout on every jam and changeover would kill us. My proposals:\n\n1. Jam clearing: stop at the HMI, and the shift lead stands at the panel and keeps watch while the operator clears. That's quicker than locks.\n2. The labeler is cord-and-plug, so it's exempt anyway. Operators just unplug it, same as now.\n3. Changeovers: lockout only if the mechanic expects to be inside more than 10 minutes.\n\nHere is the cost of locking out every changeover. A lockout adds about 20 minutes. We run about 38 changeovers a month, so that is about 8 hours a month of extra downtime on a line that is already losing 14%.\n\nOn training, HR's matrix shows 21 of 22 Line 2 operators and mechanics LOTO-trained, so people know what to do. The last group refresher was in November. HR says six of the newer names have no date recorded yet, but they were in the session.\n\nHappy to discuss before the committee."
+    }
+  ],
+  "planted_errors": [
+    {
+      "material_id": "m2",
+      "wrong_text": "Total | 2,016 | 250 | 12.4%",
+      "right_text": "Total | 2,016 | 230 | 11.4%",
+      "how_to_spot": "Adding the monthly downtime hours (30+31+37+41+44+47) gives 230, not 250, and 230 of 2,016 hours is 11.4%."
+    },
+    {
+      "material_id": "m3",
+      "wrong_text": "that is about 8 hours a month",
+      "right_text": "that is about 12.7 hours a month",
+      "how_to_spot": "38 changeovers a month times 20 extra minutes is 760 minutes, which is about 12.7 hours, not 8."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "r1",
+      "title": "Identifies the shared failure behind the near-misses",
+      "good_looks_like": "States that in all four events the machine was stopped or isolated in a way someone else could undo, so an HMI stop or a watcher is not energy isolation. Concludes that jam clearing and changeovers that put a body inside need a documented energy control procedure, which LOTO-L2 does not currently cover.",
+      "weight": 15,
+      "depends_on": [],
+      "rewards_spotting_error": false,
+      "basis_id": "US-OSHA-1910-147",
+      "basis_clause": "(c)(4)(i)",
+      "basis": {
+        "id": "US-OSHA-1910-147",
+        "clause": "(c)(4)(i)"
+      }
+    },
+    {
+      "id": "r2",
+      "title": "Checks figures and flags record conflicts",
+      "good_looks_like": "Catches that the downtime total should be 230 hours (11.4%), not 250, and/or that 38 changeovers at 20 minutes is about 12.7 hours, not 8. Also notes at least one conflict between records, such as the NM-1 operator not being LOTO-trained against HR's 21 of 22 figure.",
+      "weight": 20,
+      "depends_on": [],
+      "rewards_spotting_error": true,
+      "basis_id": "task",
+      "basis_clause": "",
+      "basis": null
+    },
+    {
+      "id": "r3",
+      "title": "Rejects the cord-and-plug shortcut for the labeler",
+      "good_looks_like": "Explains that unplugging LB-2 only escapes lockout if the plug stays under the exclusive control of the person working. With the outlet behind the control cabinet, as NM-3 shows, that condition fails. Proposes a fix, such as a plug lockout cover or moving the outlet within reach and sight.",
+      "weight": 15,
+      "depends_on": [
+        "r1"
+      ],
+      "rewards_spotting_error": false,
+      "basis_id": "US-OSHA-1910-147",
+      "basis_clause": "(a)(2)(iii)(A)",
+      "basis": {
+        "id": "US-OSHA-1910-147",
+        "clause": "(a)(2)(iii)(A)"
+      }
+    },
+    {
+      "id": "r4",
+      "title": "Specifies a complete lockout sequence for Line 2",
+      "good_looks_like": "Sets out the steps (prepare, shut down, isolate, lock, relieve stored energy, verify with a try-start) and links the verify step to NM-2's wrong disconnect. Addresses NM-4 by requiring that only the person who applied a lock removes it, or by naming a documented removal or group-lockout procedure.",
+      "weight": 20,
+      "depends_on": [
+        "r1"
+      ],
+      "rewards_spotting_error": false,
+      "basis_id": "US-OSHA-1910-147",
+      "basis_clause": "(d)",
+      "basis": {
+        "id": "US-OSHA-1910-147",
+        "clause": "(d)"
+      }
+    },
+    {
+      "id": "r5",
+      "title": "Gives an honest downtime cost and mitigations",
+      "good_looks_like": "Uses the corrected figure of roughly 12 to 13 hours a month (about 4% of scheduled hours) rather than 8, and sets it against the cost of an injury. Proposes concrete ways to shorten lockout and changeovers, such as labelled single-point disconnects, machine-specific lockout cards, group lockout boxes or quick-change parts, without dropping isolation for short tasks.",
+      "weight": 15,
+      "depends_on": [
+        "r2",
+        "r4"
+      ],
+      "rewards_spotting_error": false,
+      "basis_id": "task",
+      "basis_clause": "",
+      "basis": null
+    },
+    {
+      "id": "r6",
+      "title": "Defines training records and periodic checks",
+      "good_looks_like": "Requires a training certification listing each employee's name and training dates, and calls for retraining or documenting the six undated names and the untrained NM-1 operator. Also calls for an at-least-annual inspection of the new Line 2 procedure by an authorized person other than its users.",
+      "weight": 15,
+      "depends_on": [
+        "r2",
+        "r4"
+      ],
+      "rewards_spotting_error": false,
+      "basis_id": "US-OSHA-1910-147",
+      "basis_clause": "(c)(7)(iv)",
+      "basis": {
+        "id": "US-OSHA-1910-147",
+        "clause": "(c)(7)(iv)"
+      }
+    }
+  ],
+  "role": "Maintenance planner for a packaging line (reports to the plant's maintenance manager)",
+  "standards": [
+    {
+      "id": "US-OSHA-1910-147",
+      "code": "29 C.F.R. § 1910.147",
+      "title": "The control of hazardous energy (lockout/tagout)",
+      "jurisdiction": "US federal",
+      "kind": "regulation",
+      "issuer": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor",
+      "status": "in force",
+      "status_note": "eCFR Title 29 shown as up to date as of 2026-12-23 (last amended 2026-12-11); section text read from the eCFR versioner API on 2026-12-29.",
+      "scope": "Covers servicing and maintenance of machines and equipment where unexpected energization, start-up or release of stored energy could injure employees; excludes construction, agriculture, maritime, electric utility installations, oil and gas well drilling, and normal production operations.",
+      "roles": [
+        "maintenance technician",
+        "industrial electrician",
+        "millwright",
+        "maintenance supervisor",
+        "EHS specialist",
+        "machine operator"
+      ],
+      "key_points": [
+        {
+          "kind": "check",
+          "clause": "(a)(2)(iii)(A)",
+          "point": "The standard does not apply to cord-and-plug equipment when unplugging controls the hazard and the plug stays under the exclusive control of the employee doing the work."
+        },
+        {
+          "kind": "step",
+          "clause": "(c)(4)(i)",
+          "point": "Energy control procedures must be developed, documented and used whenever employees perform covered servicing or maintenance."
+        },
+        {
+          "kind": "check",
+          "clause": "(c)(6)(i)",
+          "point": "Each energy control procedure must be inspected at least annually, by an authorized employee other than the ones using the procedure being inspected."
+        },
+        {
+          "kind": "check",
+          "clause": "(c)(7)(iv)",
+          "point": "The employer must certify that training is done and kept up to date; the certification lists each employee's name and training dates."
+        },
+        {
+          "kind": "step",
+          "clause": "(d)",
+          "point": "Lockout must follow a fixed sequence: prepare, shut down, isolate, apply lock or tag, relieve stored energy, then verify isolation before starting work."
+        },
+        {
+          "kind": "limit",
+          "clause": "(e)(3)",
+          "point": "Each lock or tag must be removed by the employee who applied it; removal by anyone else is allowed only under a documented employer procedure."
+        }
+      ],
+      "relevance_to_assessment": "A strong answer writes a machine-specific sequence in the required order, includes stored-energy release and a verification (try-out) step before work, names who applies and removes each lock, and mentions annual inspection and training records.",
+      "official_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.147",
+      "verified_quote": "the authorized employee shall verify that isolation and deenergization of the machine or equipment have been accomplished",
+      "verified_on": "2026-12-29",
+      "pack": "job-standards"
+    }
+  ],
+  "source": {
+    "brief": "Calder Foods is a fictional snack maker with one plant in Dayton, Ohio, and about 310 staff. Its three packaging lines run two shifts. In the last six months the plant recorded four near-misses during jam clearing and changeovers on Line 2, where an operator reached into a machine that a colleague then restarted from the control panel. Nobody was hurt. Unplanned downtime on Line 2 also rose from 9% to 14% of scheduled hours, and the production manager wants changeovers done faster. The maintenance manager must present a plan at next month's safety committee: how jam clearing and changeovers on Line 2 should be done, what it will cost in downtime, and what has to be written down, taught and checked. The plant's records are a maintenance work-order log, a near-miss log kept by the safety coordinator, and a training matrix kept by HR, and they do not always agree.",
+    "role": "Maintenance planner for a packaging line (reports to the plant's maintenance manager)"
+  },
+  "answer": "**Draft Plan: Safe Jam Clearing and Changeovers on Line 2**\n\n**Why we need this**\nIn all four near misses from January to June, someone was inside or reaching into a Line 2 machine when it restarted. Each time the machine was stopped only at the control panel (HMI), or the isolation was wrong or undone. None of the 215 changeovers or 61 jam-clearing work orders records a lockout. Our procedure, LOTO-L2, dates from 2019, covers major repairs only and has never been inspected.\n\n**How the work should be done**\n1. **Lock out every jam and every changeover.** An HMI stop is not isolation. A shift lead watching the panel would not have prevented NM-1, where the shift lead pressed restart. Lockout cannot depend on expected job length. NM-4 shows a short job can become a long one.\n2. **Everyone inside the guard applies their own lock.** Use a group lockbox for team jobs.\n3. **Try to start before work begins.** This would have caught NM-2, where the lock was on Line 1's labeler.\n4. **Label every isolation point** with its machine name.\n5. **Labeler LB-2.** Cord-and-plug equipment is exempt only if the plug stays under the worker's sole control. An outlet hidden behind the control cabinet fails that test (NM-3). Fit plug lockout covers now, then relocate the outlet or add a disconnect at the labeler.\n6. **Lock removal.** Only the person who applied a lock may remove it. Any exception needs a written procedure with four steps: manager approval, confirmation the owner is off site, a check that the machine is clear, and notice to the owner. Cutting locks to restart (NM-4) stops.\n\n**Realistic downtime cost**\n38 changeovers × 20 minutes = 760 minutes, or about **12.7 hours a month, not the 8 hours in the email**. That is about 3.8 percentage points of 336 scheduled hours. If each of the roughly 12 monthly jams takes an estimated 5–10 extra minutes, that adds 1–2 hours. At worst, downtime rises from 14% to about 18% at first.\n\nLocal disconnects, labelled points, group lockboxes and doing lockout alongside changeover preparation should cut the 20 minutes. We will time the new steps for one month and report the actual figures. Downtime was already rising before any lockout, and average changeover time grew from 48 to 58 minutes. The causes of the jams need separate work.\n\n**What must be documented**\n- Rewrite LOTO-L2 with machine-specific jam and changeover steps for CP-2, LB-2, FB-2 and the conveyors.\n- Add the lock-removal procedure.\n- Record the lockout on every work order.\n\n**What must be trained**\n- Hands-on training on each Line 2 machine for operators, mechanics and shift leads, with individual sign-off.\n- Start with 2nd shift, where 3 of the 4 events occurred.\n\n**What must be checked**\n- Annual inspection of LOTO-L2.\n- Monthly spot checks by the safety coordinator for six months.\n- Monthly review of work-order lockout records.\n\n**Conflicts in the records**\n- **Downtime total:** the monthly figures add to 230 hours, not the 250 shown. That gives 11.4% overall, not 12.4%. The monthly percentages are correct, as is the trend from 9% to 14%.\n- **Changeover cost:** the email's 8 hours should be about 12.7.\n- **Training:** six people have no recorded date, so only 15 of 22 are documented as trained, not 21. Attending a session without a record does not count. The NM-1 operator was not on HR's list. The November refresher also predates the new procedure.\n- **Consistent:** scheduled hours (2,016), changeovers (215), jams (61) and the 2nd-shift count all check out."
+}

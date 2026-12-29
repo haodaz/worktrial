@@ -148,9 +148,21 @@ Before a ruler is used on people it sits an exam itself. `npm run school` scores
 
 Read this fairly: one run, 13 fictional cases. The model alone ranks good, average and poor work correctly; what it lacks is not knowledge. It was asked for a quote but not told a program would look it up, so it paraphrases, and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close. The page at `/school` shows this table and the **lessons book**: each real mistake the scorer made, the rule added because of it, and what the re-exam showed, including when it showed no gain ([data/school/lessons.json](data/school/lessons.json)).
 
+### The cut test: a check that needs no human judge
+
+Nobody on this project can say an answer "deserves" 74, and no human-scored set exists yet. But some outcomes are true by construction. `npm run ladder` takes honest answers, and code cuts out the paragraph holding the scorer's own checked quote for a line. That line must fall by at least 10 points, and no unrelated line may rise by more than 5. Where the line rests on a mandatory step of a professional standard (the lockout/tagout clauses of OSHA 1910.147 in the plant-maintenance task), the cut answer must land outside the window. The same cuts are scored by the model alone and with the safeguards ([data/school/ladder.json](data/school/ladder.json)).
+
+| 18 cuts across 4 answers | Model alone | With the safeguards |
+|---|---|---|
+| The line whose evidence was cut fell | 18 of 18 | 18 of 18 |
+| No unrelated line rose | 17 of 18 | 18 of 18 |
+| Mandatory step cut: line lands outside the window | 3 of 4 | 3 of 4 |
+
+Two honest readings. First, the scorer gives points for the right reason and takes them back when the reason is gone. Second, **the model alone does about as well**: reacting to missing evidence is something the model already does, so this test is not evidence that the safeguards improve judgement. The one mandatory-step miss (86 to 72, still inside the window) is the same for both; the cut removed one paragraph, and the answer may make the point elsewhere. What none of this shows is whether the pass line sits where an experienced person in the job would put it. That takes people, or outcomes.
+
 ### A recruiter's correction becomes a lesson
 
-On a report that is waiting for a decision, the recruiter can disagree with a line and say what the scorer should have seen. They correct the ruler, not the number: the note is saved as a lesson, handed to the scorer every time that task is scored again, and the answer is read again at once (twice, every quote checked). The lesson is listed in the scorer's record with who taught it.
+On a report that is waiting for a decision, the recruiter can disagree with a line and say what the scorer should have seen. They correct the ruler, not the number: the note is saved as a lesson, handed to the scorer every time that task is scored again, and the answer is read again at once (twice, every quote checked). The lesson is listed in the scorer's record with who taught it. Tried once with a real model call: a line read as 51 (outside the window) was read as 65 after the correction, the answer went from 75 to 76, and every quote was checked again.
 
 ## The test set
 
@@ -208,6 +220,7 @@ cp .env.example .env      # then fill in ANTHROPIC_API_KEY; FI_API_KEY and FI_SE
 npm test                  # offline tests of every rule, no keys needed
 npm run testset           # score the 13 test submissions and check the results
 npm run school            # the scorer's entrance exam: the model alone against the model with the safeguards
+npm run ladder            # the cut test: remove a line's evidence, the line must fall
 npm start                 # the web app: http://localhost:4173  (desk at /, introduction at /about, the scorer's record at /school)
 ```
 
