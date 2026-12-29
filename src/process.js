@@ -41,6 +41,8 @@ export function counts(task, { answer, events, chat }) {
     materials_opened: opened(null),
     materials_opened_before_writing: opened(firstWrite),
     first_write_s: firstWrite,
+    // The limit is read from the task's own wording ("300 to 600 words"); a task that sets none has none.
+    word_limit: Number((String(task.deliverable || '').match(/(?:to|-|–|at most|up to|under)\s*(\d{2,5})\s*words/i) || [])[1]) || null,
     answer_chars: answer.length,
     answer_words: answer.trim() ? answer.trim().split(/\s+/).length : 0,
     typed_chars: sum(of('type')),
@@ -63,7 +65,7 @@ export function flags(c) {
   if (c.answer_share_word_for_word_from_assistant >= 50) out.push({ id: 'assistant_verbatim', needs_review: true, text: `${c.answer_share_word_for_word_from_assistant}% of the answer is word for word what the assistant wrote, so the answer score mostly measures the assistant.` });
   if (c.materials_opened < c.materials_total) out.push({ id: 'materials_unread', needs_review: false, text: `Opened ${c.materials_opened} of ${c.materials_total} materials.` });
   if (c.first_write_s != null && c.materials_opened_before_writing === 0) out.push({ id: 'wrote_before_reading', needs_review: false, text: 'Started writing before opening any material.' });
-  if (c.answer_words > 660) out.push({ id: 'over_length', needs_review: false, text: `The answer is ${c.answer_words} words; the task asks for at most 600.` });
+  if (c.word_limit && c.answer_words > c.word_limit * 1.1) out.push({ id: 'over_length', needs_review: false, text: `The answer is ${c.answer_words} words; the task asks for at most ${c.word_limit}.` });
   if (c.duration_s > 0 && c.duration_s < 480) out.push({ id: 'very_fast', needs_review: false, text: `Handed in after ${clock(c.duration_s)}.` });
   return out;
 }

@@ -15,7 +15,8 @@ import { normalize, contains } from './text.js';
 
 export const BANDS = { L1: [0, 39], L2: [40, 59], L3: [60, 79], L4: [80, 100] };
 export const LEVEL_MEANING = 'L1 not shown or wrong (0-39) | L2 partly there (40-59) | L3 solid (60-79) | L4 excellent, with reasons (80-100)';
-const MIN_QUOTE = 15;   // characters after tidying; shorter than this proves nothing
+const MIN_QUOTE = 15;       // characters after tidying; shorter than this proves nothing
+const MIN_QUOTE_CJK = 8;    // Chinese, Japanese and Korean say as much in about half the characters
 const CAP_BELOW = 40;   // a foundation in the lowest level (missing or wrong) ...
 const CAP_AT = 59;      // ... holds the lines that build on it at this
 
@@ -52,7 +53,8 @@ const rubricLines = (lines) => lines.map((r) => `- ${r.id} ${r.title} (weight ${
 export function checkQuote(quote, evidence) {
   const q = normalize(quote);
   if (!q) return 'none';
-  if (q.length < MIN_QUOTE) return 'too_short';
+  const cjk = (q.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g) || []).length;
+  if (q.length < (cjk >= q.length / 2 ? MIN_QUOTE_CJK : MIN_QUOTE)) return 'too_short';
   return contains(evidence, quote) ? 'found' : 'missing';
 }
 

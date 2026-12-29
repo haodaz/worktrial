@@ -7,10 +7,12 @@ const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Patterns that give away identity without needing the profile.
 const GENERIC = [
-  ['photo', /!\[[^\]]*\]\([^)]*\)/g, '[photo]'],
-  ['photo', /\b[\w-]+\.(?:jpe?g|png|heic|webp)\b/gi, '[photo]'],
+  // Only pictures and links that point at the person. A chart, a screenshot or a source link in the
+  // answer is part of the work and stays (real submissions are full of them).
+  ['photo', /!\[[^\]]*(?:photo|selfie|headshot|portrait|avatar|头像|照片)[^\]]*\]\([^)]*\)/gi, '[photo]'],
+  ['photo', /\b[\w-]*(?:photo|selfie|headshot|portrait|avatar)[\w-]*\.(?:jpe?g|png|heic|webp)\b/gi, '[photo]'],
   ['contact', /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[email]'],
-  ['contact', /https?:\/\/\S+/g, '[link]'],
+  ['contact', /https?:\/\/(?:[\w-]+\.)?(?:linkedin\.com\/in|github\.com|x\.com|twitter\.com|facebook\.com|instagram\.com|weibo\.com|xiaohongshu\.com\/user)\/\S+/gi, '[profile link]'],
   ['contact', /(?<![\d,.£$])\+?\d[\d\s()-]{8,}\d(?![\d%]|[.,]\d)/g, '[phone]'],
   ['age', /\b\d{2}[- ]years?[- ]old\b/gi, '[age]'],
   ['age', /\b(?:aged?|I am|I'm) \d{2}(?: years old)?(?=[\s,.;]|$)(?! (?:%|percent|per cent|parcels|months|weeks|days))/g, '[age]'],

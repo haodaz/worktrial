@@ -32,7 +32,10 @@ test('blind: figures in the work are never touched', () => {
 
 test('blind: contact details, photos and pronoun tags come out too', () => {
   const { work } = blind({ profile: { name: 'Ana Lima' }, answer: 'Ana Lima (she/her), ana@mail.example, +44 7700 900123. ![me](me.jpg) I am 34 years old. Late rate was 3,690 of 41,000.' });
-  assert.equal(work.answer, '[name] [pronouns], [email], [phone]. [photo] I am [age]. Late rate was 3,690 of 41,000.');
+  // links and pictures that are part of the work stay; ones that point at the person go
+  const w2 = blind({ profile: {}, answer: 'Source: https://www.ecfr.gov/current/title-29 and chart-q2.png. Me: https://www.linkedin.com/in/ana-lima and ![my headshot](h.png).' }).work.answer;
+  assert.equal(w2, 'Source: https://www.ecfr.gov/current/title-29 and chart-q2.png. Me: [profile link] and [photo].');
+  assert.equal(work.answer, '[name] [pronouns], [email], [phone]. ![me](me.jpg) I am [age]. Late rate was 3,690 of 41,000.');
 });
 
 test('figures: only numbers that are not in the materials are listed', () => {
@@ -120,4 +123,19 @@ test('process: a submission with no activity log is not accused of anything, and
   const p = await reviewProcess(task, { ...blind(s).work, events: [{ t: 900, type: 'submit' }] }, { ask });
   assert.equal(ask.calls.length, 0);
   assert.deepEqual([p.no_log, p.flags.length, p.observations.length], [true, 0, 0]);
+});
+
+test('quotes in Chinese may be shorter than quotes in English, because they say more per character', async () => {
+  const { checkQuote } = await import('../src/score.js');
+  const zh = '我重新核算了五月的延误率，结果是百分之九，不是表格下方写的百分之六。';
+  assert.equal(checkQuote('结果是百分之九，不是表格下方写的', zh), 'found');   // 16 characters
+  assert.equal(checkQuote('重新核算了五月的延误率', zh), 'found');             // 11 characters
+  assert.equal(checkQuote('百分之九', zh), 'too_short');
+  assert.equal(checkQuote('is 9%, not 6', 'the rate is 9%, not 6% as printed'), 'too_short');   // English keeps the longer minimum
+});
+
+test('the over-length flag follows the task\'s own word limit, and a task without one never raises it', () => {
+  const long = { answer: Array(800).fill('word').join(' '), events: [{ t: 600, type: 'submit' }], chat: [] };
+  assert.ok(flags(counts(task, long)).some((f) => f.id === 'over_length'));
+  assert.ok(!flags(counts({ ...task, deliverable: 'A written plan.' }, long)).some((f) => f.id === 'over_length'));
 });
