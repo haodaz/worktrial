@@ -29,7 +29,7 @@ button.primary, .btn.primary { background: var(--accent); border-color: var(--ac
 button.primary:hover { filter: brightness(1.08); }
 button:disabled { opacity: 0.5; cursor: default; }
 button.quiet { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 8px; }
-button.sm { padding: 4px 10px; font-size: 13px; }
+button.sm, .btn.sm { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
 input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; width: 100%; }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
