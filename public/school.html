@@ -56,7 +56,8 @@ $('#root').innerHTML = `
     <table><thead><tr><th>Question</th><th>Model alone</th><th>With the safeguards</th></tr></thead><tbody>
     ${r.questions.map((q) => `<tr><td>${esc(q.name)}</td><td>${mark(q.entrance)}</td><td>${mark(q.after_school)}</td></tr>`).join('')}
     </tbody></table>
-    <p class="small muted" style="margin:12px 0 0"><b>Read this fairly.</b> One run, ${r.submissions} fictional cases. The model alone ranks good, average and poor work correctly: what it lacks is not knowledge. It was asked for "a quote as evidence" but nobody told it a program would look the quote up, so it paraphrases; and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close.</p>
+    ${(r.earlier_runs || []).length ? `<p class="small muted" style="margin:12px 0 0">The model alone does not get the same result every time. Earlier sittings: ${r.earlier_runs.map((e) => `${e.entrance.passed} of ${e.entrance.of} alone, ${e.after_school.passed} of ${e.after_school.of} with the safeguards (${new Date(e.at).toLocaleDateString()})`).join('; ')}. With the safeguards the result has been the same each time.</p>` : ''}
+    <p class="small muted" style="margin:12px 0 0"><b>Read this fairly.</b> ${r.submissions} fictional cases. The model alone ranks good, average and poor work correctly: what it lacks is not knowledge. It was asked for "a quote as evidence" but nobody told it a program would look the quote up, so it paraphrases; and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close.</p>
   </div>
 
   <div class="card">

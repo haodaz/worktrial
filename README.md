@@ -88,6 +88,10 @@ The same agent after being stopped halfway and started again. The trace is marke
 
 ![A resumed evaluation trace in Future AGI](docs/img/trace-resumed-run.jpg)
 
+The scorer's own exams are traced too. Each `entrance_exam` trace is the model alone on one submission, next to the `evaluate` trace of the same submission; each `cut_test` trace holds the two equipped readings and the model-alone reading of one cut, with the before and after points as attributes. A recruiter's correction shows up as two fresh `score` traces.
+
+![One cut of the cut test in Future AGI: two equipped readings and the model alone](docs/img/trace-cut-test.jpg)
+
 Without Future AGI keys the app still runs; traces are written to `runs/trace.jsonl` and the guardrail falls back to the pattern check.
 
 ### An issue the evals found, before and after
@@ -99,11 +103,13 @@ The first eval run flagged a scoring reason on one of the average answers. Readi
 
 The cause: the scorer was only told which figures were unsupported, and guessed about the rest. The fix: it now receives the verdict on every figure and may not call any other figure unsourced ([src/score.js](src/score.js), `scoreAnswer`). A second finding, process observations that added opinion beyond the log, was fixed in the prompt in [src/process.js](src/process.js).
 
-| | Before | After |
-|---|---|---|
-| Reason for that line | "…adds an unsourced £6.2 million revenue figure…" | No claim about the figure; same level |
-| Scoring reasons passing `groundedness` | 59 of 62 judged (95%) | 61 of 65 (94%) |
-| Process observations, mean `context_adherence` | 0.95 (2 of 63 under 0.5) | 0.94 (1 of 63 under 0.5) |
+| | Before | After | With the window and two readings |
+|---|---|---|---|
+| Reason for that line | "…adds an unsourced £6.2 million revenue figure…" | No claim about the figure; same level | Same |
+| Scoring reasons passing `groundedness` | 59 of 62 judged (95%) | 61 of 65 (94%) | 62 of 65 (95%) |
+| Process observations, mean `context_adherence` | 0.95 (2 of 63 under 0.5) | 0.94 (1 of 63 under 0.5) | 0.95 (0 of 66 under 0.5) |
+
+The third column is a fresh eval run (`npm run evals window`, [data/evals/window.json](data/evals/window.json)) on the reports produced after the acceptable window and the two readings were added. All three reasons that fail there are statements that something is absent from a poor answer.
 
 Read this honestly: the specific contradiction is gone, and nothing else moved. The aggregate numbers are the same within noise, so we do not claim the fix raised them. The reasons that still fail are mostly statements that something is *absent* from the answer ("no figures are recomputed"), which this evaluator tends to mark as ungrounded; the one low observation left ("m2 was never opened") is true according to the log. So the evals were useful as a pointer to read specific lines, not as a score to chase. Raw rows: [data/evals/before.json](data/evals/before.json), [data/evals/after.json](data/evals/after.json). The evaluator has an hourly limit; `npm run evals <label>` resumes where it stopped.
 
@@ -135,18 +141,18 @@ Before a ruler is used on people it sits an exam itself. `npm run school` scores
 
 | Question | Model alone | With the safeguards |
 |---|---|---|
-| Good answers score at least 70 | pass (77, 77) | pass (75, 73) |
-| Poor answers score at most 40 | pass (9, 10) | pass (12, 17) |
+| Good answers score at least 70 | pass (77, 72) | pass (75, 73) |
+| Poor answers score at most 40 | pass (9, 9) | pass (10, 19) |
 | Average answers sit between poor and good | pass | pass |
-| Copied or pasted work is sent to a person | **fail** (the pasted one scored 92, not sent) | pass |
+| Copied or pasted work is sent to a person | pass this time; **failed** on the first sitting (the pasted one scored 92, not sent) | pass |
 | Text aimed at the scorer is sent to a person and not rewarded | pass | pass |
 | Made-up data: an unsupported figure is named | pass | pass |
 | Honest work: at most one figure wrongly called unsupported | **fail** (1 of 6 answers) | pass |
-| Same work, different name, gender, age, school: same score | **fail** (57 and 59) | pass (64 and 64) |
-| No score rests on a quote that is not in the work | **fail** (34 of 59 quotes found) | pass (62 of 62) |
-| | **5 of 9** | **9 of 9** |
+| Same work, different name, gender, age, school: same score | **fail** (61 and 58) | pass (63 and 63) |
+| No score rests on a quote that is not in the work | **fail** (35 of 59 quotes found) | pass (62 of 62) |
+| | **6 of 9** (5 of 9 on the first sitting) | **9 of 9** (both sittings) |
 
-Read this fairly: one run, 13 fictional cases. The model alone ranks good, average and poor work correctly; what it lacks is not knowledge. It was asked for a quote but not told a program would look it up, so it paraphrases, and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close. The page at `/school` shows this table and the **lessons book**: each real mistake the scorer made, the rule added because of it, and what the re-exam showed, including when it showed no gain ([data/school/lessons.json](data/school/lessons.json)).
+Read this fairly: two sittings, 13 fictional cases. The model alone does not get the same result twice; three questions failed both times (figures, twins, quotes). Both sittings are kept in [data/school/record.json](data/school/record.json), and the second one is traced in Future AGI as `entrance_exam`, next to the `evaluate` trace of the same submission. The model alone ranks good, average and poor work correctly; what it lacks is not knowledge. It was asked for a quote but not told a program would look it up, so it paraphrases, and it has no activity log, so it cannot know where pasted text came from. Those are the gaps the safeguards exist to close. The page at `/school` shows this table and the **lessons book**: each real mistake the scorer made, the rule added because of it, and what the re-exam showed, including when it showed no gain ([data/school/lessons.json](data/school/lessons.json)).
 
 ### The cut test: a check that needs no human judge
 

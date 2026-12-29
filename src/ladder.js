@@ -19,6 +19,12 @@ try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { explain } = await import('./llm.js');
 const { scoreAnswer } = await import('./score.js');
 const { bareScore } = await import('./bare.js');
+const { span, setTraceFile } = await import('./trace.js');
+const { startTracing, stopTracing } = await import('./futureagi.js');
+setTraceFile('runs/trace.jsonl');
+
+// npm run ladder -- plant-ai   runs only the named answers (traced, printed, not saved)
+const only = process.argv.slice(2);
 
 const DROP = 10;   // points a line must lose when its evidence is cut
 const RISE = 5;    // points an unrelated line may gain before it counts as a fault
@@ -36,7 +42,7 @@ const subjects = [
     return { key: `sample-${id}`, task: sample, answer: r.blinded_answer, figures: r.figures, original: r.result };
   }),
   { key: 'plant-ai', task: plant, answer: plant.answer, figures: [], original: null },
-];
+].filter((s) => !only.length || only.includes(s.key));
 
 const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 async function pool(items, size, fn) {
@@ -55,6 +61,7 @@ function judge(before, after, target, touched, mandatory) {
 }
 
 try {
+  if (await startTracing()) console.log('Tracing to Future AGI is on.');
   const cuts = [];
   for (const s of subjects) {
     console.log(`\n${s.key}: reading the whole answer first...`);
@@ -62,7 +69,7 @@ try {
     const paras = paragraphs(s.answer);
     const basis = Object.fromEntries(s.task.rubric.map((r) => [r.id, r.basis || null]));
     const targets = original.lines.filter((l) => l.status === 'scored' && l.quote && l.points >= PASS_LINE).map((l) => ({ line: l, at: paras.findIndex((p) => contains(p, l.quote)) })).filter((t) => t.at >= 0);
-    const done = await pool(targets, 3, async ({ line, at }) => {
+    const done = await pool(targets, 3, ({ line, at }) => span('cut_test', { kind: 'run', subject: s.key, line: line.id, cut: line.title }, async (rec) => {
       const cut = paras.filter((_, i) => i !== at).join('\n\n');
       // lines whose own evidence sat in the same paragraph, or that build on the target, may fall too
       const touched = original.lines.filter((l) => (l.quote && contains(paras[at], l.quote)) || (l.depends_on || []).includes(line.id)).map((l) => l.id);
@@ -71,8 +78,9 @@ try {
       const row = { subject: s.key, task: s.task.title, line: line.id, title: line.title, basis: b ? `${b.id} ${b.clause}` : null, cut_words: paras[at].split(/\s+/).length,
         equipped: judge(pts(original), pts(eq), line.id, touched, Boolean(b)), alone: judge(pts(alone), pts(br), line.id, touched, Boolean(b)) };
       process.stdout.write(`  cut ${line.id} ${line.title}: equipped ${row.equipped.before} -> ${row.equipped.after}, alone ${row.alone.before} -> ${row.alone.after}\n`);
+      rec.equipped = `${row.equipped.before} -> ${row.equipped.after}`; rec.alone = `${row.alone.before} -> ${row.alone.after}`; rec.line_fell = row.equipped.fell;
       return row;
-    });
+    }));
     cuts.push(...done);
   }
   const tally = (who) => {
@@ -81,9 +89,11 @@ try {
       mandatory: m.length, mandatory_outside: m.filter((c) => c[who].outside_window).length };
   };
   const out = { at: new Date().toISOString(), model: process.env.WORKTRIAL_MODEL || 'claude-opus-5-5', drop_required: DROP, rise_allowed: RISE, pass_line: PASS_LINE, alone: tally('alone'), equipped: tally('equipped'), cuts };
-  writeFileSync('data/school/ladder.json', `${JSON.stringify(out, null, 2)}\n`);
+  if (!only.length) writeFileSync('data/school/ladder.json', `${JSON.stringify(out, null, 2)}\n`);
   for (const who of ['alone', 'equipped']) { const t = out[who]; console.log(`\n${who}: line fell in ${t.fell} of ${t.cuts} cuts; nothing unrelated rose in ${t.nothing_else_rose} of ${t.cuts}; mandatory step cut -> outside the window in ${t.mandatory_outside} of ${t.mandatory}`); }
 } catch (e) {
   console.error(`\nStopped: ${explain(e)}`);
   process.exitCode = 1;
+} finally {
+  await stopTracing();
 }

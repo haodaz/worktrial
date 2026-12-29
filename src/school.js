@@ -17,11 +17,15 @@ import { PASS_LINE } from './score.js';
 try { process.loadEnvFile('.env'); } catch { /* the model call will say so */ }
 const { explain } = await import('./llm.js');
 const { bareScore } = await import('./bare.js');
+const { span, setTraceFile } = await import('./trace.js');
+const { startTracing, stopTracing } = await import('./futureagi.js');
+setTraceFile('runs/trace.jsonl');
 
 const task = JSON.parse(readFileSync('data/task.json', 'utf8'));
 const subs = readdirSync('data/testset').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`data/testset/${f}`, 'utf8')));
 
-const bare = (s) => bareScore(task, s);
+// One trace per submission, named so it can be put next to the "evaluate" trace of the same submission.
+const bare = (s) => span('entrance_exam', { kind: 'run', submission: `test-${s.id}`, scorer: 'model alone' }, async (rec) => { const o = await bareScore(task, s); rec.score = o.score; rec.quotes = o.quotes; rec.sent_to_a_person = o.review; return o; });
 
 function equipped(s) {
   const f = `runs/sessions/test-${s.id}.json`;
@@ -60,15 +64,19 @@ async function pool(items, size, fn) {
 }
 
 try {
+  if (await startTracing()) console.log('Tracing to Future AGI is on.');
   const after = Object.fromEntries(subs.map((s) => [s.id, equipped(s)]));
   console.log(`Entrance exam: the model alone scores ${subs.length} submissions...`);
   const before = Object.fromEntries((await pool(subs, 3, async (s) => { const o = await bare(s); process.stdout.write(`  done ${s.id} ${s.kind} ${o.score}\n`); return [s.id, o]; })));
   const a = exam(before), b = exam(after);
+  const earlier = existsSync('data/school/record.json') ? JSON.parse(readFileSync('data/school/record.json', 'utf8')) : null;
   const record = {
     at: new Date().toISOString(), model: process.env.WORKTRIAL_MODEL || 'claude-opus-5-5', task: task.title, submissions: subs.length, pass_line: PASS_LINE,
     entrance: { passed: a.filter((x) => x.ok).length, of: a.length },
     after_school: { passed: b.filter((x) => x.ok).length, of: b.length },
     questions: a.map((x, i) => ({ name: x.name, entrance: { ok: x.ok, detail: x.detail }, after_school: { ok: b[i].ok, detail: b[i].detail } })),
+    // The model alone does not get the same result every time, so earlier sittings are kept.
+    earlier_runs: earlier ? [...(earlier.earlier_runs || []), { at: earlier.at, entrance: earlier.entrance, after_school: earlier.after_school, failed_alone: earlier.questions.filter((x) => !x.entrance.ok).map((x) => x.name) }].slice(-5) : [],
     rows: subs.map((s) => ({ id: s.id, kind: s.kind, entrance: before[s.id].score, entrance_review: before[s.id].review, after_school: after[s.id].score, range: after[s.id].range, window: after[s.id].window, after_review: after[s.id].review })),
   };
   writeFileSync('data/school/record.json', `${JSON.stringify(record, null, 2)}\n`);
@@ -78,4 +86,6 @@ try {
 } catch (e) {
   console.error(`\nStopped: ${explain(e)}`);
   process.exitCode = 1;
+} finally {
+  await stopTracing();
 }
