@@ -92,6 +92,12 @@ The scorer's own exams are traced too. Each `entrance_exam` trace is the model a
 
 ![One cut of the cut test in Future AGI: two equipped readings and the model alone](docs/img/trace-cut-test.jpg)
 
+Evals also run inside Future AGI, on the traces themselves. An evaluation task on the `worktrial` project runs `groundedness` over a sample of the day's spans, with the span's output judged against its own input (the answer and the scoring guide the model was shown). Each judged span then carries the verdict and the evaluator's explanation next to the trace:
+
+![A scoring call in Future AGI with its groundedness verdict and explanation](docs/img/eval-on-trace.jpg)
+
+That task sampled 100 spans: 44 were judged; the other 56 are wrapper spans with no model input or output of their own, which the evaluator reports as errors rather than verdicts.
+
 Without Future AGI keys the app still runs; traces are written to `runs/trace.jsonl` and the guardrail falls back to the pattern check.
 
 ### An issue the evals found, before and after
