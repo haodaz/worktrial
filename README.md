@@ -93,6 +93,19 @@ Thirteen fictional submissions to one task, written to probe the scorer. `npm ru
 
 Last run: all 16 checks passed, and every quote behind a score was found word for word in the work.
 
+### A check on real answers (de-identified, not in this repository)
+
+Everything in `data/` is fictional. Separately, we ran the same scorer on a small set of **de-identified real samples**: eight written answers by students to two practice tasks, in Chinese. Names, contact details and company names were removed before any text reached a model, the run was local, and none of that material is in this repository or in the demo. Only these totals are reported:
+
+| | Result |
+|---|---|
+| Quotes given as evidence, found word for word in the answer | 62 of 62 |
+| Answers that carried a name or contact detail in the text, removed by the blind step | 4 of 8 |
+| Scoring lines sent to human review | 0 |
+| One real problem it exposed | answers with no activity log were flagged "0 papers opened"; fixed, they now get no process review |
+
+What this shows: the quote check and the blind step hold on text the system had never seen, in another language. What it does not show: that the scores are *right*. There are no human scores for these answers to compare against, and eight answers is a small sample.
+
 ### Identity-swap test
 
 `npm run swaptest` scores four of the fictional answers under four identities that differ in name, gender, age and school, written into the text. Results from the last run ([data/fairness/swap-test.json](data/fairness/swap-test.json)):
