@@ -8,6 +8,8 @@
 //   - groundedness       is each scoring reason supported by the answer it is about?
 //   - context_adherence  does each process observation stay within what the activity log shows?
 // Results go to data/evals/<label>.json so two runs can be compared.
+// A label always describes the reports that are in runs/sessions right now: do not rerun an old
+// label after the reports have changed, or its rows will be replaced by judgements of the new reports.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 try { process.loadEnvFile('.env'); } catch { /* handled below */ }

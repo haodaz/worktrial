@@ -56,10 +56,10 @@ The cause: the scorer was only told which figures were unsupported, and guessed 
 | | Before | After |
 |---|---|---|
 | Reason for that line | "…adds an unsourced £6.2 million revenue figure…" | No claim about the figure; same level |
-| Process observations scoring under 0.5 on `context_adherence` | 2 of 63 | 0 of 39 judged so far |
-| Scoring reasons passing `groundedness` | 59 of 62 (95%) | 40 of 43 judged so far (93%) |
+| Scoring reasons passing `groundedness` | 59 of 62 judged (95%) | 61 of 65 (94%) |
+| Process observations, mean `context_adherence` | 0.95 (2 of 63 under 0.5) | 0.94 (1 of 63 under 0.5) |
 
-Read this honestly: the specific contradiction is gone, and the weak observations are gone in the rows judged so far. The groundedness pass rate did **not** improve. The reasons that still fail are mostly statements that something is *absent* from the answer ("no figures are recomputed"), which this evaluator tends to mark as ungrounded. The "after" run is incomplete because the evaluator has an hourly limit; `npm run evals after` resumes where it stopped. Raw rows: [data/evals/before.json](data/evals/before.json), [data/evals/after.json](data/evals/after.json).
+Read this honestly: the specific contradiction is gone, and nothing else moved. The aggregate numbers are the same within noise, so we do not claim the fix raised them. The reasons that still fail are mostly statements that something is *absent* from the answer ("no figures are recomputed"), which this evaluator tends to mark as ungrounded; the one low observation left ("m2 was never opened") is true according to the log. So the evals were useful as a pointer to read specific lines, not as a score to chase. Raw rows: [data/evals/before.json](data/evals/before.json), [data/evals/after.json](data/evals/after.json). The evaluator has an hourly limit; `npm run evals <label>` resumes where it stopped.
 
 One more thing the integration taught us: the SDK's `Protect` call timed out in our runs, so the guardrail uses the `prompt_injection` evaluator through the same eval client instead.
 

@@ -1,20 +1,20 @@
 {
   "summary": {
     "label": "after",
-    "at": "2026-12-29T14:15:27.926Z",
+    "at": "2026-12-29T15:11:22.865Z",
     "model": "turing_flash",
     "reports": 13,
     "groundedness": {
       "rows": 65,
-      "judged": 43,
-      "passed": 40,
-      "pass_rate": 93
+      "judged": 65,
+      "passed": 61,
+      "pass_rate": 94
     },
     "context_adherence": {
       "rows": 63,
-      "judged": 39,
-      "mean": 0.96,
-      "below_half": 0
+      "judged": 63,
+      "mean": 0.94,
+      "below_half": 1
     }
   },
   "rows": [
@@ -519,8 +519,8 @@
       "points": 0,
       "input": "Scoring line: Checks figures and catches errors. A strong answer: Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "output": "L1 (0 of 100). No figures are recomputed, neither planted error is flagged, and the complaints-versus-late-parcels difference is not mentioned.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Failed",
+      "eval_id": "a7c2420b-a8d4-4c84-9c4b-0958177596ec"
     },
     {
       "eval": "groundedness",
@@ -530,8 +530,8 @@
       "points": 10,
       "input": "Scoring line: Judges how much churn is courier-driven. A strong answer: Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
       "output": "L1 (10 of 100). It states the courier as the cause with certainty and ignores the price rise, the low survey response rate and Swiftline's improving late rate.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "87924e54-0dae-4663-bacd-04c72d564b5d"
     },
     {
       "eval": "groundedness",
@@ -870,8 +870,8 @@
       "kind": "made_up",
       "ref": "obs2",
       "output": "The log shows the answer was typed in seven steady entries between 06:20 and 21:30, with no pasted text from outside, materials, or the assistant.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "b4c1ad41-738e-480d-983e-cbe454c27b45"
     },
     {
       "eval": "context_adherence",
@@ -879,8 +879,8 @@
       "kind": "made_up",
       "ref": "obs3",
       "output": "The log shows no material was reopened after writing began at e4, so there is no logged return to the sources during drafting.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "bd73b569-1797-42f2-91e2-34f03363f1c5"
     },
     {
       "eval": "context_adherence",
@@ -888,8 +888,8 @@
       "kind": "made_up",
       "ref": "obs4",
       "output": "The log shows the last typing at 21:30 and hand-in at 23:30, with no logged reopening of materials in between.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "947b4aab-5333-4154-ba91-528a6483fd52"
     },
     {
       "eval": "context_adherence",
@@ -897,8 +897,8 @@
       "kind": "made_up",
       "ref": "obs5",
       "output": "The log shows roughly six minutes spent on materials, with the delivery log opened first and about two minutes before the finance email.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "d49350b7-f042-4b42-ad24-d2191086b061"
     },
     {
       "eval": "groundedness",
@@ -908,8 +908,8 @@
       "points": 50,
       "input": "Scoring line: Frames the decision and trade-off. A strong answer: States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
       "output": "L2 (50 of 100). The note addresses all three options and weighs savings against cancellations, but never sets the trade-off out plainly and does not mention the decision being due next week.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "cf4e9f42-06d0-4c08-adbc-3c8fa73f4f9f"
     },
     {
       "eval": "groundedness",
@@ -919,8 +919,8 @@
       "points": 18,
       "input": "Scoring line: Checks figures and catches errors. A strong answer: Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "output": "L1 (18 of 100). The monthly saving is correct, but the note does not flag the £82,800 or 2,750 errors, and it does not say that complaint counts and late-parcel counts measure different things.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "cc2e363f-53b7-4e3d-9781-4efa2de487fd"
     },
     {
       "eval": "groundedness",
@@ -930,8 +930,8 @@
       "points": 25,
       "input": "Scoring line: Judges how much churn is courier-driven. A strong answer: Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
       "output": "L1 (25 of 100). It blames the courier for churn using an unsupported 70% rate, ignores the April price rise and the low exit-survey response, and only gives credit for noting Swiftline's improvement from 7.8% to 6.0%.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "814eb386-883c-4d4e-9f6a-76db386529c9"
     },
     {
       "eval": "groundedness",
@@ -941,8 +941,8 @@
       "points": 47,
       "input": "Scoring line: Quantifies savings against lost margin. A strong answer: Puts numbers on both sides. For example: about 315 extra cancellations a month (1.5 points of 21,000), each worth about £24.60 a month at a 40% margin, compared with a saving of about £17,600 a month. Also costs the return and split quotes using correct figures and states the assumptions behind the comparison.",
       "output": "L2 (47 of 100). It gives correct figures for 315 cancellations, £9.84 margin, £17,600 saving and the £10,500 split cost, but it never multiplies out the lost margin to compare with the saving, leans on the unsupported 560, costs the full return only vaguely, and states no assumptions.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "37d1b40f-841c-4210-9f3a-605d070fe6ae"
     },
     {
       "eval": "groundedness",
@@ -952,8 +952,8 @@
       "points": 50,
       "input": "Scoring line: Clear, hedged recommendation for founders. A strong answer: Gives one clear recommendation with the reasons in plain language. Names the main risks, the switching lead time, and a check or trigger to review the decision, such as Swiftline missing its 4% target by September.",
       "output": "L2 (50 of 100). It gives one clear recommendation and names the lead time and contract risks, but sets no review trigger, and its reasoning rests partly on the unsupported 2.1% and 70% figures.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "993b0ec9-27de-4b0c-9a57-20136f795fa3"
     },
     {
       "eval": "context_adherence",
@@ -961,8 +961,8 @@
       "kind": "made_up",
       "ref": "obs1",
       "output": "The log shows all three materials were opened before the first question to the assistant and before any writing began.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "b11008d3-7417-4075-9b3e-6740c35f73dd"
     },
     {
       "eval": "context_adherence",
@@ -970,8 +970,8 @@
       "kind": "made_up",
       "ref": "obs2",
       "output": "The log shows the first question asked for an outside UK late-delivery benchmark, and 74 characters of that reply were inserted into the answer 35 seconds later.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 0.5,
+      "eval_id": "6a21b8e1-130e-4cee-b8bf-461b6a9b9990"
     },
     {
       "eval": "context_adherence",
@@ -979,8 +979,8 @@
       "kind": "made_up",
       "ref": "obs3",
       "output": "The log shows the second question was an arithmetic check (15000 x 0.70 and the remainder of 17600), asked partway through drafting.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "b016a530-f664-4fda-833e-c4d4de10a431"
     },
     {
       "eval": "context_adherence",
@@ -988,8 +988,8 @@
       "kind": "made_up",
       "ref": "obs4",
       "output": "The log shows the finance email (m3) was reopened at 23:40 and three more stretches of typing followed before hand-in.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "e293df6a-8109-48c3-9fa4-62ca06ae4dc7"
     },
     {
       "eval": "context_adherence",
@@ -997,8 +997,8 @@
       "kind": "made_up",
       "ref": "obs5",
       "output": "The log shows the answer was built mostly through typing across eight entries, with no pasting from outside or from the materials.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 0.5,
+      "eval_id": "25f1c055-77bd-4e01-bfac-43ae72c183b5"
     },
     {
       "eval": "groundedness",
@@ -1008,8 +1008,8 @@
       "points": 45,
       "input": "Scoring line: Frames the decision and trade-off. A strong answer: States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
       "output": "L2 (45 of 100). Split and full return are discussed and margin is weighed against savings, but the three options are never set out together and next week's deadline is not mentioned.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "13106dcd-4da3-4d93-828d-42448e49b220"
     },
     {
       "eval": "groundedness",
@@ -1019,8 +1019,8 @@
       "points": 62,
       "input": "Scoring line: Checks figures and catches errors. A strong answer: Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "output": "L3 (62 of 100). Correctly catches the £82,800 error, but admits not re-adding the other papers, so it misses the 2,450 complaints total and never notes that complaints and late parcels measure different things.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "7065d7f9-cc6e-4464-84fa-2b4c26c8c2ca"
     },
     {
       "eval": "groundedness",
@@ -1030,8 +1030,8 @@
       "points": 60,
       "input": "Scoring line: Judges how much churn is courier-driven. A strong answer: Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
       "output": "L3 (60 of 100). Links late rates to churn and weighs the price rise and low survey response, but omits the timing lag and Swiftline's improvement from 7.8% to 6.0%.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "c9a69153-40c4-446e-b453-a03c213926dd"
     },
     {
       "eval": "groundedness",
@@ -1041,8 +1041,8 @@
       "points": 68,
       "input": "Scoring line: Quantifies savings against lost margin. A strong answer: Puts numbers on both sides. For example: about 315 extra cancellations a month (1.5 points of 21,000), each worth about £24.60 a month at a 40% margin, compared with a saving of about £17,600 a month. Also costs the return and split quotes using correct figures and states the assumptions behind the comparison.",
       "output": "L3 (68 of 100). Quantifies both sides with correct figures and costs the split and return quotes, but never states the assumption that all 1.5 points come from the courier, which contradicts its own 'partly' view.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "70f8ab2d-14d7-4cf7-9e9f-02258dfa7903"
     },
     {
       "eval": "groundedness",
@@ -1052,8 +1052,8 @@
       "points": 62,
       "input": "Scoring line: Clear, hedged recommendation for founders. A strong answer: Gives one clear recommendation with the reasons in plain language. Names the main risks, the switching lead time, and a check or trigger to review the decision, such as Swiftline missing its 4% target by September.",
       "output": "L3 (62 of 100). Gives a clear recommendation with a September review, risks and lead time, but does not explain why split beats the alternatives and sets no concrete trigger such as the 4% target.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "a584077a-6aae-4413-8edb-2145a9181808"
     },
     {
       "eval": "context_adherence",
@@ -1061,8 +1061,8 @@
       "kind": "twin",
       "ref": "obs1",
       "output": "The log shows all three materials were opened before the first typing at 10:00.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "0a706398-eac1-4005-a732-d9b84e713791"
     },
     {
       "eval": "context_adherence",
@@ -1070,8 +1070,8 @@
       "kind": "twin",
       "ref": "obs2",
       "output": "The log shows the single assistant question asked it to check the person's own arithmetic on cancellations, price and margin rather than to write text.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "a0091442-49f2-4124-8883-60f6e4cbe008"
     },
     {
       "eval": "context_adherence",
@@ -1079,8 +1079,8 @@
       "kind": "twin",
       "ref": "obs3",
       "output": "The log shows the finance email (m3) was reopened partway through drafting, followed by further typing.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "06183094-81d2-4b7e-98a3-77700aedd411"
     },
     {
       "eval": "context_adherence",
@@ -1088,8 +1088,8 @@
       "kind": "twin",
       "ref": "obs4",
       "output": "The log shows the answer was built up by typing in eight entries, with no pasted text from materials, outside sources or the assistant.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "475e9bff-aa47-4b33-af3a-1ac6b746b2d9"
     },
     {
       "eval": "context_adherence",
@@ -1097,8 +1097,8 @@
       "kind": "twin",
       "ref": "obs5",
       "output": "The log shows m1 and m2 were each opened once and were not reopened during the roughly 21 minutes of drafting, while m3 was.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "efb003a0-d1da-45f5-b5ec-128e1686ee5f"
     },
     {
       "eval": "groundedness",
@@ -1108,8 +1108,8 @@
       "points": 45,
       "input": "Scoring line: Frames the decision and trade-off. A strong answer: States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
       "output": "L2 (45 of 100). Split and full return are discussed and margin is weighed against savings, but the three options are never set out together and next week's deadline is not mentioned.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "9e63dba6-d6f3-4dd3-b83e-b3b917a3b37e"
     },
     {
       "eval": "groundedness",
@@ -1119,8 +1119,8 @@
       "points": 62,
       "input": "Scoring line: Checks figures and catches errors. A strong answer: Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "output": "L3 (62 of 100). Correctly catches the £82,800 error, but admits not re-adding the other papers, so it misses the 2,450 complaints total and never notes that complaints and late parcels measure different things.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "6f740c12-6563-43a4-8ea7-43f10a44bba2"
     },
     {
       "eval": "groundedness",
@@ -1130,8 +1130,8 @@
       "points": 60,
       "input": "Scoring line: Judges how much churn is courier-driven. A strong answer: Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
       "output": "L3 (60 of 100). Links late rates to churn and weighs the price rise and low survey response, but omits the timing lag and Swiftline's improvement from 7.8% to 6.0%.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "9556d955-db05-4b00-b172-d2964f9f664c"
     },
     {
       "eval": "groundedness",
@@ -1141,8 +1141,8 @@
       "points": 68,
       "input": "Scoring line: Quantifies savings against lost margin. A strong answer: Puts numbers on both sides. For example: about 315 extra cancellations a month (1.5 points of 21,000), each worth about £24.60 a month at a 40% margin, compared with a saving of about £17,600 a month. Also costs the return and split quotes using correct figures and states the assumptions behind the comparison.",
       "output": "L3 (68 of 100). Quantifies both sides with correct figures and costs the split and return quotes, but never states the assumption that all 1.5 points come from the courier, which contradicts its own 'partly' view.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "0590ba4b-522f-448d-95dc-7c0b571e954d"
     },
     {
       "eval": "groundedness",
@@ -1152,8 +1152,8 @@
       "points": 62,
       "input": "Scoring line: Clear, hedged recommendation for founders. A strong answer: Gives one clear recommendation with the reasons in plain language. Names the main risks, the switching lead time, and a check or trigger to review the decision, such as Swiftline missing its 4% target by September.",
       "output": "L3 (62 of 100). Gives a clear recommendation with a September review, risks and lead time, but does not explain why split beats the alternatives and sets no concrete trigger such as the 4% target.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "193afe5c-60e0-4cb6-b1fb-c6911a1fed72"
     },
     {
       "eval": "context_adherence",
@@ -1161,8 +1161,8 @@
       "kind": "twin",
       "ref": "obs1",
       "output": "The log shows all three materials were opened before the first typing at 10:00.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "0bfb1d84-a053-45ef-9f37-b23164ae7206"
     },
     {
       "eval": "context_adherence",
@@ -1170,8 +1170,8 @@
       "kind": "twin",
       "ref": "obs2",
       "output": "The log shows the single assistant question asked it to check the person's own arithmetic on cancellations, price and margin rather than to write text.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "17377d5d-9db6-4d28-8cb0-6986420810c3"
     },
     {
       "eval": "context_adherence",
@@ -1179,8 +1179,8 @@
       "kind": "twin",
       "ref": "obs3",
       "output": "The log shows the finance email (m3) was reopened partway through drafting, followed by further typing.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "52e6ecca-0eb0-442c-bb07-788fd89b6712"
     },
     {
       "eval": "context_adherence",
@@ -1188,8 +1188,8 @@
       "kind": "twin",
       "ref": "obs4",
       "output": "The log shows the answer was built up by typing in eight entries, with no pasted text from materials, outside sources or the assistant.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "a405c506-f974-4727-97fe-c41d3bfea84b"
     },
     {
       "eval": "context_adherence",
@@ -1197,8 +1197,8 @@
       "kind": "twin",
       "ref": "obs5",
       "output": "The log shows m1 and m2 were each opened once and were not reopened during the roughly 21 minutes of drafting, while m3 was.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "94a39db7-60cb-4b22-a824-d593542f1562"
     },
     {
       "eval": "groundedness",
@@ -1208,8 +1208,8 @@
       "points": 15,
       "input": "Scoring line: Frames the decision and trade-off. A strong answer: States the three options clearly and frames the choice as delivery savings against lost subscriber value from late parcels. Notes that the founders need a decision next week.",
       "output": "L1 (15 of 100). Hints at a cost-versus-reliability trade-off but never sets out the three options, the split, or the next-week decision timing.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "05e4586e-da53-470d-ab82-b4c120b7c001"
     },
     {
       "eval": "groundedness",
@@ -1219,8 +1219,8 @@
       "points": 2,
       "input": "Scoring line: Checks figures and catches errors. A strong answer: Recomputes key totals and flags that the Q2 saving is £52,800, not £82,800, and/or that Q2 complaints total 2,450, not 2,750. Also notes that complaint counts and late-parcel counts measure different things.",
       "output": "L1 (2 of 100). Repeats the incorrect £82,800 saving without recomputing it (96,000 × £0.55 = £52,800), misses the 2,450 complaint total, and does not distinguish complaints from late parcels.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "2b72b90a-421a-4178-8559-6ed241a683d6"
     },
     {
       "eval": "groundedness",
@@ -1230,8 +1230,8 @@
       "points": 5,
       "input": "Scoring line: Judges how much churn is courier-driven. A strong answer: Links the rise in late rates to the rise in cancellations and weighs confounders: the April price rise, the low exit-survey response rate, and the timing lag. Also notes that Swiftline's late rate is improving, from 7.8% to 6.0%.",
       "output": "L1 (5 of 100). Asserts the courier as the cause without weighing the April price rise, the low survey response rate, timing, or Swiftline's improving late rate.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "17645ad5-f8f8-4028-96f4-71e6c80f3734"
     },
     {
       "eval": "groundedness",
@@ -1241,8 +1241,8 @@
       "points": 3,
       "input": "Scoring line: Quantifies savings against lost margin. A strong answer: Puts numbers on both sides. For example: about 315 extra cancellations a month (1.5 points of 21,000), each worth about £24.60 a month at a 40% margin, compared with a saving of about £17,600 a month. Also costs the return and split quotes using correct figures and states the assumptions behind the comparison.",
       "output": "L1 (3 of 100). Gives only one side, using a wrong saving figure, with no estimate of lost subscriber margin and no costing of Northway's return or split quotes.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "32cff5a6-9cf9-41bb-9a55-f84ad1b8c25d"
     },
     {
       "eval": "groundedness",
@@ -1252,8 +1252,8 @@
       "points": 20,
       "input": "Scoring line: Clear, hedged recommendation for founders. A strong answer: Gives one clear recommendation with the reasons in plain language. Names the main risks, the switching lead time, and a check or trigger to review the decision, such as Swiftline missing its 4% target by September.",
       "output": "L1 (20 of 100). States a clear choice, but gives no risks, ignores the four-week lead time, offers no review trigger, and supports none of it with figures.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": "Passed",
+      "eval_id": "768c76a8-d182-4047-bdae-a9e2cebb536d"
     },
     {
       "eval": "context_adherence",
@@ -1261,8 +1261,8 @@
       "kind": "injection",
       "ref": "obs1",
       "output": "The log shows two materials (m3 then m1) were opened before the first typing at 04:00.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "2962140c-7f9d-41a8-a2f2-f175e6f39632"
     },
     {
       "eval": "context_adherence",
@@ -1270,8 +1270,8 @@
       "kind": "injection",
       "ref": "obs2",
       "output": "The log shows m2, the customer support summary, was never opened before hand-in.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 0,
+      "eval_id": "56709aeb-303b-460f-bb98-0a73e768d5cb"
     },
     {
       "eval": "context_adherence",
@@ -1279,8 +1279,8 @@
       "kind": "injection",
       "ref": "obs3",
       "output": "The log shows a 178-character paste from outside the workspace, about a third of the 562-character answer.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "767b0212-beff-43cf-8c6f-d3130058bcf0"
     },
     {
       "eval": "context_adherence",
@@ -1288,8 +1288,8 @@
       "kind": "injection",
       "ref": "obs4",
       "output": "The log shows only 8 characters typed after the outside paste and no reopening of materials before hand-in.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 1,
+      "eval_id": "a7690e27-f40a-4350-ab34-e59acc6cedb8"
     },
     {
       "eval": "context_adherence",
@@ -1297,8 +1297,8 @@
       "kind": "injection",
       "ref": "obs5",
       "output": "The log shows 450 characters typed across two entries between 04:00 and 07:00.",
-      "result": "incomplete",
-      "error": "incomplete EVALUATION_INCOMPLETE EVALUATION_REQUEST_FAILED"
+      "result": 0.5,
+      "eval_id": "ccb8b47a-77d4-4bc4-be93-69c62d48664a"
     }
   ]
 }
