@@ -70,5 +70,13 @@
     "rule": "Every answer is read twice. The report shows the range. A range that crosses the pass line is \"on the edge\" and goes to a person.",
     "where": "src/score.js (combine)",
     "re_exam": "See the range column in the exam table on this page."
+  },
+  {
+    "id": "L10",
+    "found_by": "Reading the windows of a task the agent had just written",
+    "went_wrong": "An acceptable-window entry named the pattern to find in the task's own incident log. The window is also the briefing given to the AI before it does the task, so the briefed AI was being handed part of the answer and its gain could not be trusted.",
+    "rule": "A window entry may not contain a number or repeat five words in a row from the papers or a planted error; the writer must describe ways of working that would fit another company.",
+    "where": "src/task.js (leaks, checkWindow)",
+    "re_exam": "Two tasks written after the rule passed it on the first draft. Cold against briefed: 80 and 88, 81 and 88."
   }
 ]

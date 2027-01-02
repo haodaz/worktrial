@@ -164,6 +164,15 @@ A model knows the whole internet and has never done a day of this job. For every
 
 On the sample task: cold 87 (readings 85 and 88), briefed 90 (readings 89 and 91). A gain of 3 points, about the size of the ruler's own error: on this task the briefing helped a little, not a lot. `node src/cli.js baseline` reproduces it.
 
+On tasks the agent writes itself the gain is larger. The first live task after this feature went in showed cold 84, briefed 91, but reading its windows showed why that number could not be trusted: one entry said which pattern to find in the incident log, which is the task's answer, and the window is the briefing. Code now rejects a window entry that contains a number or repeats five words in a row from the papers or a planted error, and the writer is told to describe ways of working that would fit another company. Two tasks written after that rule, both accepted on the first draft:
+
+| Task (written live from a brief in `data/briefs/`) | AI, cold | Same AI, briefed |
+|---|---|---|
+| Plant maintenance, lockout/tagout | 80 (readings 79 and 81) | 88 (88 and 88) |
+| Battery supply split | 81 (80 and 82) | 88 (88 and 88) |
+
+Seven and eight points, with readings that do not overlap. Two tasks, one run each: enough to say the job's know-how is worth something to a model that has never done the job, not enough to put a firm number on it.
+
 ## The scorer goes to school first
 
 Before a ruler is used on people it sits an exam itself. `npm run school` scores the 13 test submissions with **the model alone** (one prompt, name and background visible, its own arithmetic, nobody checking its quotes) and puts that next to the same model **inside the safeguards**. Same submissions, same guide, same nine questions. Nothing about the model changes in between: what it "learned" is material and checks in this repository.
