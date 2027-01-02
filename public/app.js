@@ -45,7 +45,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 if (!embedded && !document.querySelector('[data-own-lang]')) {
   const b = document.createElement('button');
   b.textContent = lang() === 'zh' ? 'English' : '中文'; b.className = 'sm'; b.setAttribute('data-keep', '');
-  b.style.cssText = 'position:fixed;top:12px;right:14px;z-index:30;background:rgba(255,253,248,.92)';
+  // bottom left: the top right corner belongs to each page's own buttons (it used to sit on top of "Hand in")
+  b.style.cssText = 'position:fixed;bottom:12px;left:14px;z-index:30;background:rgba(255,253,248,.92)';
   b.onclick = () => setLang(lang() === 'zh' ? 'en' : 'zh');
   addEventListener('DOMContentLoaded', () => document.body.appendChild(b));
   if (document.readyState !== 'loading') document.body.appendChild(b);

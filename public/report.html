@@ -151,9 +151,18 @@ function render(s) {
   </div>`;
 }
 
+let waiting = false;
 async function load() {
   let s;
-  try { s = await api(`/api/sessions/${id}`); } catch (e) { $('#root').innerHTML = `<p>${esc(e.message)} <a href="/">Back</a></p>`; return; }
+  try { s = await api(`/api/sessions/${id}`); waiting = false; } catch (e) {
+    // The server not answering is not the end: if it was stopped halfway it picks the run up again when
+    // it comes back. Keep what is on screen, say so, and keep asking.
+    if (e instanceof TypeError) {
+      if (!waiting) { waiting = true; $('#root').insertAdjacentHTML('beforeend', '<p class="note" id="down" style="text-align:center;margin-top:14px">The server is not answering. Finished steps are saved; this page carries on when it is back.</p>'); }
+      setTimeout(load, 1500); return;
+    }
+    $('#root').innerHTML = `<p>${esc(e.message)} <a href="/">Back</a></p>`; return;
+  }
   if (s.status === 'done' || s.status === 'awaiting_decision') {
     render(s);
     document.querySelectorAll('[data-fix]').forEach((btn) => { btn.onclick = async () => {
