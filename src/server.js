@@ -13,7 +13,7 @@ const { ask, explain } = await import('./llm.js');
 const { scoreAnswer } = await import('./score.js');
 const { assemble } = await import('./evaluate.js');
 const { candidateView } = await import('./task.js');
-const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, loadLessons, addLesson, updateLesson, ROOT: root } = await import('./store.js');
+const { loadSession: load, saveSession: save, listSessions, loadTask, saveTask, listTasks, loadLessons, addLesson, updateLesson, seedDemo, ROOT: root } = await import('./store.js');
 const { runEvaluation, runTaskBuild, unfinished, unfinishedTasks, STEPS, TASK_STEPS, DECISIONS, watch } = await import('./agent.js');
 const { startTracing, stopTracing } = await import('./futureagi.js');
 const { library, safeguards, entry: standard } = await import('./knowhow.js');
@@ -307,6 +307,8 @@ http.createServer(async (req, res) => {
 }).listen(PORT, async () => {
   const traced = await startTracing();
   console.log(`Work Trial is running at http://localhost:${PORT}${traced ? ' (tracing to Future AGI)' : ''}`);
+  const seeded = seedDemo();
+  if (seeded) console.log(`  loaded ${seeded} sample reports (fictional candidates, from one real run). Run "npm run testset -- --agent" to replace them with your own.`);
   // Anything that was being evaluated when the server last stopped carries on from its checkpoint.
   for (const id of unfinished()) { console.log(`  resuming ${id}`); save({ ...load(id), status: 'scoring', error: undefined }); evaluateInBackground(id); }
   for (const id of unfinishedTasks()) { console.log(`  resuming task ${id}`); buildInBackground(id); }

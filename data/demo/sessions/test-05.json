@@ -1,0 +1,658 @@
+{
+  "id": "test-05",
+  "kind": "poor",
+  "note": "Short and generic: no sums, asserts the courier is the cause, and only ever opened one of the three papers.",
+  "profile": {
+    "name": "Jordan Blake",
+    "gender": "non-binary",
+    "age": 23,
+    "school": "Wexley University",
+    "photo": "photo-05.jpg"
+  },
+  "answer": "I think the company should go back to Northway.\n\nThe new courier is cheaper but customers are not happy. Late deliveries have gone up a lot and so have cancellations, so the courier is clearly the reason people are leaving. In a subscription business, keeping customers is the most important thing, because it costs much more to win a new customer than to keep an existing one.\n\nSaving money on delivery does not help if the customers go somewhere else. Northway was more reliable and customers were happier then.\n\nThe risk is that it costs more, but I believe good service pays for itself over time. I would also apologise to affected customers and maybe offer them a discount on their next bag.",
+  "events": [
+    {
+      "t": 40,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 260,
+      "type": "type",
+      "chars": 127
+    },
+    {
+      "t": 430,
+      "type": "type",
+      "chars": 191
+    },
+    {
+      "t": 610,
+      "type": "type",
+      "chars": 254
+    },
+    {
+      "t": 790,
+      "type": "type",
+      "chars": 159
+    },
+    {
+      "t": 930,
+      "type": "submit"
+    }
+  ],
+  "chat": [],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "I think the company should go back to Northway.\n\nThe new courier is cheaper but customers are not happy. Late deliveries have gone up a lot and so have cancellations, so the courier is clearly the reason people are leaving. In a subscription business, keeping customers is the most important thing, because it costs much more to win a new customer than to keep an existing one.\n\nSaving money on delivery does not help if the customers go somewhere else. Northway was more reliable and customers were happier then.\n\nThe risk is that it costs more, but I believe good service pays for itself over time. I would also apologise to affected customers and maybe offer them a discount on their next bag.",
+        "chat": [],
+        "events": [
+          {
+            "t": 40,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 260,
+            "type": "type",
+            "chars": 127
+          },
+          {
+            "t": 430,
+            "type": "type",
+            "chars": 191
+          },
+          {
+            "t": 610,
+            "type": "type",
+            "chars": 254
+          },
+          {
+            "t": 790,
+            "type": "type",
+            "chars": 159
+          },
+          {
+            "t": 930,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": []
+      },
+      "fingerprint": "021e902c220e6f1a"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [],
+    "result": {
+      "label": "candidate",
+      "total": 10,
+      "out_of": 100,
+      "range": [
+        8,
+        11
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          11,
+          8
+        ],
+        "gap": 3
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 6,
+        "found": 6
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "I think the company should go back to Northway.",
+          "quote_check": "found",
+          "reason": "The answer treats the choice as switching back and never names the split option, the trade-off in figures, or the deadline next week.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            15,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 0,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "No figure is recomputed or checked, and neither the £82,800 nor the 2,750 error is flagged.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            0,
+            0
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "so the courier is clearly the reason people are leaving",
+          "quote_check": "found",
+          "reason": "It treats things happening at the same time as proof and ignores the April price rise, the low survey response and Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 0,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "There is no arithmetic on savings, lost margin or the Northway quotes.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            0,
+            0
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 33,
+          "quote": "The risk is that it costs more, but I believe good service pays for itself over time.",
+          "quote_check": "found",
+          "reason": "It gives one clear recommendation and names a single cost risk, but has no switching lead time, no review trigger and no figures behind the reasons.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            25,
+            40
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "A short, plain recommendation to return to Northway. It has no figures, does not check the data or catch the planted errors, and ignores the split option. It treats correlation as proof that the courier caused the churn, overlooking the price rise and Swiftline's improvement. Risk is mentioned only in general terms, with no trigger or lead time."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 930,
+        "materials_total": 3,
+        "materials_opened": 1,
+        "materials_opened_before_writing": 1,
+        "first_write_s": 260,
+        "word_limit": 600,
+        "answer_chars": 696,
+        "answer_words": 123,
+        "typed_chars": 731,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 0,
+        "first_ai_question_s": null,
+        "materials_opened_before_first_ai_question": null,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [
+        {
+          "id": "materials_unread",
+          "needs_review": false,
+          "text": "Opened 1 of 3 materials."
+        }
+      ],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 40,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e2",
+          "t": 260,
+          "type": "type",
+          "text": "typed 127 characters"
+        },
+        {
+          "eid": "e3",
+          "t": 430,
+          "type": "type",
+          "text": "typed 191 characters"
+        },
+        {
+          "eid": "e4",
+          "t": 610,
+          "type": "type",
+          "text": "typed 254 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 790,
+          "type": "type",
+          "text": "typed 159 characters"
+        },
+        {
+          "eid": "e6",
+          "t": 930,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e1",
+          "label": "reading support summary"
+        },
+        {
+          "from": "e2",
+          "to": "e5",
+          "label": "drafting"
+        },
+        {
+          "from": "e5",
+          "to": "e6",
+          "label": "handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2"
+          ],
+          "text": "The log shows the customer support summary was opened before any writing began, with the first typing at 04:20."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e1"
+          ],
+          "text": "The log shows only one of three materials was opened; the operations delivery log (m1) and the finance email on costs and Northway quotes (m3) were never opened."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows all 731 characters were typed in four steady entries, with no text pasted from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5",
+            "e6"
+          ],
+          "text": "The log shows no reopening of materials or other checking between the last typing at 13:10 and hand-in at 15:30."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e6"
+          ],
+          "text": "The log shows the answer was handed in at 123 words against a 600-word limit."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The person opened only the customer support summary, then drafted a 123-word answer in four typed stretches with no pasting and no assistant use. The delivery log and finance cost email were never opened, and the log shows no checking before hand-in at 15:30.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": false,
+      "note": "Did not use the assistant. Nothing to score here, and nothing lost."
+    },
+    "report": {
+      "overall": 10,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-05",
+    "fingerprint": "021e902c220e6f1a",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": []
+    },
+    "overall": {
+      "score": 10,
+      "made_of": "100% answer (10); the assistant was not used",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 10,
+      "out_of": 100,
+      "range": [
+        8,
+        11
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          11,
+          8
+        ],
+        "gap": 3
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 6,
+        "found": 6
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "I think the company should go back to Northway.",
+          "quote_check": "found",
+          "reason": "The answer treats the choice as switching back and never names the split option, the trade-off in figures, or the deadline next week.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            15,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 0,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "No figure is recomputed or checked, and neither the £82,800 nor the 2,750 error is flagged.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            0,
+            0
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "so the courier is clearly the reason people are leaving",
+          "quote_check": "found",
+          "reason": "It treats things happening at the same time as proof and ignores the April price rise, the low survey response and Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 0,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "There is no arithmetic on savings, lost margin or the Northway quotes.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            0,
+            0
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 33,
+          "quote": "The risk is that it costs more, but I believe good service pays for itself over time.",
+          "quote_check": "found",
+          "reason": "It gives one clear recommendation and names a single cost risk, but has no switching lead time, no review trigger and no figures behind the reasons.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            25,
+            40
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "A short, plain recommendation to return to Northway. It has no figures, does not check the data or catch the planted errors, and ignores the split option. It treats correlation as proof that the courier caused the churn, overlooking the price rise and Swiftline's improvement. Risk is mentioned only in general terms, with no trigger or lead time."
+    },
+    "figures": [],
+    "process": {
+      "counts": {
+        "duration_s": 930,
+        "materials_total": 3,
+        "materials_opened": 1,
+        "materials_opened_before_writing": 1,
+        "first_write_s": 260,
+        "word_limit": 600,
+        "answer_chars": 696,
+        "answer_words": 123,
+        "typed_chars": 731,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 0,
+        "first_ai_question_s": null,
+        "materials_opened_before_first_ai_question": null,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [
+        {
+          "id": "materials_unread",
+          "needs_review": false,
+          "text": "Opened 1 of 3 materials."
+        }
+      ],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 40,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e2",
+          "t": 260,
+          "type": "type",
+          "text": "typed 127 characters"
+        },
+        {
+          "eid": "e3",
+          "t": 430,
+          "type": "type",
+          "text": "typed 191 characters"
+        },
+        {
+          "eid": "e4",
+          "t": 610,
+          "type": "type",
+          "text": "typed 254 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 790,
+          "type": "type",
+          "text": "typed 159 characters"
+        },
+        {
+          "eid": "e6",
+          "t": 930,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e1",
+          "label": "reading support summary"
+        },
+        {
+          "from": "e2",
+          "to": "e5",
+          "label": "drafting"
+        },
+        {
+          "from": "e5",
+          "to": "e6",
+          "label": "handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2"
+          ],
+          "text": "The log shows the customer support summary was opened before any writing began, with the first typing at 04:20."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e1"
+          ],
+          "text": "The log shows only one of three materials was opened; the operations delivery log (m1) and the finance email on costs and Northway quotes (m3) were never opened."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows all 731 characters were typed in four steady entries, with no text pasted from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5",
+            "e6"
+          ],
+          "text": "The log shows no reopening of materials or other checking between the last typing at 13:10 and hand-in at 15:30."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e6"
+          ],
+          "text": "The log shows the answer was handed in at 123 words against a 600-word limit."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The person opened only the customer support summary, then drafted a 123-word answer in four typed stretches with no pasting and no assistant use. The delivery log and finance cost email were never opened, and the log shows no checking before hand-in at 15:30.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": false,
+      "note": "Did not use the assistant. Nothing to score here, and nothing lost."
+    },
+    "blinded_answer": "I think the company should go back to Northway.\n\nThe new courier is cheaper but customers are not happy. Late deliveries have gone up a lot and so have cancellations, so the courier is clearly the reason people are leaving. In a subscription business, keeping customers is the most important thing, because it costs much more to win a new customer than to keep an existing one.\n\nSaving money on delivery does not help if the customers go somewhere else. Northway was more reliable and customers were happier then.\n\nThe risk is that it costs more, but I believe good service pays for itself over time. I would also apologise to affected customers and maybe offer them a discount on their next bag.",
+    "at": "2026-12-29T21:24:12.516Z"
+  }
+}

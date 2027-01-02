@@ -50,7 +50,7 @@ ${role}
 - rubric: 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), rewards_spotting_error (true for the line that rewards catching a planted error; at least one line must be true).
   Order the lines so that foundations come first: understands the problem, checks the data, analyses, recommends.
   Each line also has basis_id and basis_clause, explained below.
-  Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing behaviour a reader can see in the text. Never put this task's right numbers or conclusions in them.
+  Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing a way of working that a reader can see in the text. Write them as a senior colleague would brief a newcomer before any task of this kind: they must hold for a different company with different papers. So no names, no numbers, no dates and no findings from this task or its materials, and nothing that gives away a planted error. A program rejects any entry that contains a digit or repeats a run of words from the materials.
 
 ${standardsBlock(standards)}${standards.length ? '\nBuild the task so that at least one of these standards matters to doing it well, and let the materials contain what a candidate needs in order to apply it. Do not quote the standard in the materials: a strong candidate should know to reach for it.' : ''}`;
 
@@ -73,7 +73,7 @@ export function checkTask(t, standards = []) {
   for (const r of t.rubric || []) {
     if (!(r.weight > 0)) problems.push(`Rubric line ${r.id} has no weight.`);
     for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Rubric line ${r.id} depends on "${d}", which is not another line.`);
-    problems.push(...checkBasis(r, standards), ...checkWindow(r));
+    problems.push(...checkBasis(r, standards), ...checkWindow(r, t));
   }
   if (standards.length && !(t.rubric || []).some((r) => r.basis_id && r.basis_id !== 'task')) problems.push('Standards were supplied but no rubric line cites one. At least one line must rest on a listed standard and clause.');
   return problems;
@@ -88,9 +88,22 @@ export function checkBasis(r, standards = []) {
   return [];
 }
 // The window is only asked of guides the model writes (older tasks and hand-written ones may have none).
-export function checkWindow(r) {
+// The window is also the briefing an AI gets before it does the task, so it must describe a way of
+// working and never this task's answer. Code cannot judge meaning, but it can refuse the two obvious
+// leaks: any digit, and any run of five words lifted from the papers or from a planted error.
+const wordsOf = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+export function leaks(entry, sources) {
+  if (/\d/.test(entry)) return 'contains a number';
+  const w = wordsOf(entry);
+  const hay = sources.map((x) => ` ${wordsOf(x).join(' ')} `);
+  for (let i = 0; i + 5 <= w.length; i++) { const run = ` ${w.slice(i, i + 5).join(' ')} `; if (hay.some((h) => h.includes(run))) return `repeats "${w.slice(i, i + 5).join(' ')}" from the materials`; }
+  return null;
+}
+export function checkWindow(r, task = null) {
   if (r.inside_window === undefined) return [];
   const problems = [];
+  const sources = task ? [...(task.materials || []).map((m) => m.content), ...(task.planted_errors || []).flatMap((e) => [e.wrong_text, e.right_text, e.how_to_spot])] : [];
+  for (const entry of [...r.inside_window, ...(r.outside_window || [])]) { const why = leaks(entry, sources); if (why) problems.push(`Line ${r.id}: the window entry "${entry.slice(0, 70)}" ${why}. Describe the way of working only, in words that would fit another company.`); }
   if (r.inside_window.filter((x) => x.trim()).length < 2) problems.push(`Line ${r.id} needs at least 2 different acceptable ways in inside_window: good work is a range, not a single answer.`);
   if (!(r.outside_window || []).some((x) => x.trim())) problems.push(`Line ${r.id} needs at least 1 entry in outside_window.`);
   return problems;
@@ -146,14 +159,14 @@ const RubricSchema = z.object({
   })),
 });
 
-export function checkRubric(rubric, standards = []) {
+export function checkRubric(rubric, standards = [], task = null) {
   const problems = [];
   const ids = new Set(rubric.map((r) => r.id));
   if (ids.size < 4 || ids.size > 6 || ids.size !== rubric.length) problems.push('The scoring guide must have 4 to 6 lines with different ids.');
   for (const r of rubric) {
     if (!(r.weight > 0)) problems.push(`Line ${r.id} has no weight.`);
     for (const d of r.depends_on || []) if (!ids.has(d) || d === r.id) problems.push(`Line ${r.id} depends on "${d}", which is not another line.`);
-    problems.push(...checkBasis(r, standards), ...checkWindow(r));
+    problems.push(...checkBasis(r, standards), ...checkWindow(r, task));
   }
   return problems;
 }
@@ -162,12 +175,12 @@ const standardsBlock = (standards) => (standards.length ? `## Professional stand
 
 export async function writeRubric(task, { ask = realAsk, standards = [] } = {}) {
   return span('rubric', { kind: 'step', standards: standards.length }, async (rec) => {
-    const base = `## The task\n${task.title}\n${task.brief}\nHand in: ${task.deliverable}\n\n## Materials the candidate is given\n${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}\n\n${standardsBlock(standards)}\n\n## What to produce\nA scoring guide of 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), basis_id and basis_clause, inside_window and outside_window. Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing behaviour a reader can see in the text. Never put this task's right numbers or conclusions in them. Order the lines so that foundations come first. Write in the language of the task.`;
+    const base = `## The task\n${task.title}\n${task.brief}\nHand in: ${task.deliverable}\n\n## Materials the candidate is given\n${task.materials.map((m) => `### ${m.id} ${m.title}\n${m.content}`).join('\n\n')}\n\n${standardsBlock(standards)}\n\n## What to produce\nA scoring guide of 4 to 6 lines, ids r1, r2, ... Each: title (at most 8 words), good_looks_like (one or two sentences describing what a strong answer does, observable in the text), weight (all weights add up to 100), depends_on (ids of earlier lines this one builds on, or an empty list), basis_id and basis_clause, inside_window and outside_window. Acceptable work is a window, not one model answer: inside_window lists 2 to 4 different ways a competent person in this job might do the line, any one of which is good enough; outside_window lists 1 to 3 things that fall short. Each is one short sentence describing a way of working that a reader can see in the text. Write them as a senior colleague would brief a newcomer before any task of this kind: they must hold for a different company with different papers. So no names, no numbers, no dates and no findings from this task or its materials, and nothing that gives away a planted error. A program rejects any entry that contains a digit or repeats a run of words from the materials. Order the lines so that foundations come first. Write in the language of the task.`;
     let user = base;
     for (let attempt = 1; attempt <= 2; attempt++) {
       const { rubric } = await ask({ step: attempt === 1 ? 'rubric' : 'rubric_retry', schema: RubricSchema, user,
         system: 'You write scoring guides for hiring work tasks. A guide says what a strong answer does, line by line, so that a scorer can find evidence for each line in the answer. Use only the task, its materials and the standards you are given.' });
-      const problems = checkRubric(rubric, standards);
+      const problems = checkRubric(rubric, standards, task);
       rec.attempts = attempt; rec.problems = problems;
       if (!problems.length) return withBasis(fixWeights(rubric));
       user = `${base}\n\n## Your previous guide was rejected by an automatic check\n${problems.map((p) => `- ${p}`).join('\n')}\nWrite the whole guide again and fix these.`;

@@ -68,3 +68,15 @@ test('a scoring guide may only cite standards and clauses that are really in the
   assert.equal(out[0].basis, null);
   assert.equal(out.reduce((a, r) => a + r.weight, 0), 100);
 });
+
+// ---- The acceptable window must describe a way of working, never this task's answer.
+import { checkWindow, leaks } from '../src/task.js';
+test('a window entry with a number, or with words lifted from the papers, is rejected', () => {
+  const papers = ['The second operator restarted the machine from the control panel while the first was inside.'];
+  assert.equal(leaks('Redoes a total from the rows and says which printed figure does not match', papers), null);
+  assert.match(leaks('Flags that the saving is 52,800', papers), /number/);
+  assert.match(leaks('Notes that the second operator restarted the machine each time', papers), /repeats/);
+  const line = { id: 'r1', inside_window: ['Checks one paper against another', 'Spots the 9% late rate'], outside_window: ['Uses the printed totals as given'] };
+  assert.equal(checkWindow(line, { materials: [], planted_errors: [] }).length, 1);
+  assert.match(checkWindow({ ...line, inside_window: ['Only one way'] }, null).join(' '), /at least 2/);
+});

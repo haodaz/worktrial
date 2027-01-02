@@ -1,0 +1,508 @@
+{
+  "id": "workflow_checkpoint_4cc0e40a-7270-470f-841b-622982f29789",
+  "phase": "waiting",
+  "superstep": 8,
+  "createdAt": "2026-12-29T21:25:39.377Z",
+  "completedNodeIds": [
+    "input",
+    "prepare",
+    "guard",
+    "figures",
+    "result",
+    "process",
+    "ai_use",
+    "report"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "prepare",
+    "guard",
+    "figures",
+    "result",
+    "process",
+    "ai_use",
+    "report",
+    "recruiter_decision"
+  ],
+  "matchedEdgeIds": [
+    "input-prepare",
+    "prepare-guard",
+    "guard-figures",
+    "figures-result",
+    "result-process",
+    "process-ai-use",
+    "ai-use-report",
+    "report-recruiter-decision"
+  ],
+  "nextNodeIds": [
+    "recruiter_decision"
+  ],
+  "state": {
+    "input": {
+      "id": "test-09"
+    },
+    "nodes": {
+      "input": {
+        "id": "test-09"
+      },
+      "prepare": {
+        "id": "tool_call_4d2514f9-9453-4d84-87db-fad6daebef3f",
+        "name": "worktrial_prepare",
+        "ok": true,
+        "content": {
+          "step": "prepare",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 7
+        }
+      },
+      "guard": {
+        "id": "tool_call_470a8390-698b-4b0d-b609-bb63d2faaeb3",
+        "name": "worktrial_guard",
+        "ok": true,
+        "content": {
+          "step": "guard",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 1148
+        }
+      },
+      "figures": {
+        "id": "tool_call_80644156-df8e-4e64-95b3-a9100ee6b069",
+        "name": "worktrial_figures",
+        "ok": true,
+        "content": {
+          "step": "figures",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 4199
+        }
+      },
+      "result": {
+        "id": "tool_call_5e4ab863-f8d1-46e7-9e9c-5a90493e0fca",
+        "name": "worktrial_result",
+        "ok": true,
+        "content": {
+          "step": "result",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 11165
+        }
+      },
+      "process": {
+        "id": "tool_call_e291d27f-dca6-4b18-a367-851e982bbc59",
+        "name": "worktrial_process",
+        "ok": true,
+        "content": {
+          "step": "process",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 4059
+        }
+      },
+      "ai_use": {
+        "id": "tool_call_feb73c06-0688-4f43-be63-f480fcc6e914",
+        "name": "worktrial_ai_use",
+        "ok": true,
+        "content": {
+          "step": "ai_use",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      },
+      "report": {
+        "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+        "name": "worktrial_report",
+        "ok": true,
+        "content": {
+          "step": "report",
+          "repeated": false
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-29T21:25:18.789Z",
+        "endedAt": "2026-12-29T21:25:18.789Z",
+        "input": {
+          "id": "test-09"
+        },
+        "output": {
+          "id": "test-09"
+        }
+      },
+      {
+        "nodeId": "prepare",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-29T21:25:18.789Z",
+        "endedAt": "2026-12-29T21:25:18.797Z",
+        "input": {
+          "id": "test-09"
+        },
+        "output": {
+          "id": "tool_call_4d2514f9-9453-4d84-87db-fad6daebef3f",
+          "name": "worktrial_prepare",
+          "ok": true,
+          "content": {
+            "step": "prepare",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 7
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_4d2514f9-9453-4d84-87db-fad6daebef3f",
+          "name": "worktrial_prepare",
+          "ok": true,
+          "content": {
+            "step": "prepare",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 7
+          }
+        }
+      },
+      {
+        "nodeId": "guard",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-29T21:25:18.797Z",
+        "endedAt": "2026-12-29T21:25:19.946Z",
+        "input": {
+          "id": "tool_call_4d2514f9-9453-4d84-87db-fad6daebef3f",
+          "name": "worktrial_prepare",
+          "ok": true,
+          "content": {
+            "step": "prepare",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 7
+          }
+        },
+        "output": {
+          "id": "tool_call_470a8390-698b-4b0d-b609-bb63d2faaeb3",
+          "name": "worktrial_guard",
+          "ok": true,
+          "content": {
+            "step": "guard",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1148
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_470a8390-698b-4b0d-b609-bb63d2faaeb3",
+          "name": "worktrial_guard",
+          "ok": true,
+          "content": {
+            "step": "guard",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1148
+          }
+        }
+      },
+      {
+        "nodeId": "figures",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-29T21:25:19.946Z",
+        "endedAt": "2026-12-29T21:25:24.146Z",
+        "input": {
+          "id": "tool_call_470a8390-698b-4b0d-b609-bb63d2faaeb3",
+          "name": "worktrial_guard",
+          "ok": true,
+          "content": {
+            "step": "guard",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1148
+          }
+        },
+        "output": {
+          "id": "tool_call_80644156-df8e-4e64-95b3-a9100ee6b069",
+          "name": "worktrial_figures",
+          "ok": true,
+          "content": {
+            "step": "figures",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4199
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_80644156-df8e-4e64-95b3-a9100ee6b069",
+          "name": "worktrial_figures",
+          "ok": true,
+          "content": {
+            "step": "figures",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4199
+          }
+        }
+      },
+      {
+        "nodeId": "result",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-29T21:25:24.146Z",
+        "endedAt": "2026-12-29T21:25:35.312Z",
+        "input": {
+          "id": "tool_call_80644156-df8e-4e64-95b3-a9100ee6b069",
+          "name": "worktrial_figures",
+          "ok": true,
+          "content": {
+            "step": "figures",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4199
+          }
+        },
+        "output": {
+          "id": "tool_call_5e4ab863-f8d1-46e7-9e9c-5a90493e0fca",
+          "name": "worktrial_result",
+          "ok": true,
+          "content": {
+            "step": "result",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 11165
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_5e4ab863-f8d1-46e7-9e9c-5a90493e0fca",
+          "name": "worktrial_result",
+          "ok": true,
+          "content": {
+            "step": "result",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 11165
+          }
+        }
+      },
+      {
+        "nodeId": "process",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-29T21:25:35.313Z",
+        "endedAt": "2026-12-29T21:25:39.372Z",
+        "input": {
+          "id": "tool_call_5e4ab863-f8d1-46e7-9e9c-5a90493e0fca",
+          "name": "worktrial_result",
+          "ok": true,
+          "content": {
+            "step": "result",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 11165
+          }
+        },
+        "output": {
+          "id": "tool_call_e291d27f-dca6-4b18-a367-851e982bbc59",
+          "name": "worktrial_process",
+          "ok": true,
+          "content": {
+            "step": "process",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4059
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_e291d27f-dca6-4b18-a367-851e982bbc59",
+          "name": "worktrial_process",
+          "ok": true,
+          "content": {
+            "step": "process",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4059
+          }
+        }
+      },
+      {
+        "nodeId": "ai_use",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-29T21:25:39.373Z",
+        "endedAt": "2026-12-29T21:25:39.374Z",
+        "input": {
+          "id": "tool_call_e291d27f-dca6-4b18-a367-851e982bbc59",
+          "name": "worktrial_process",
+          "ok": true,
+          "content": {
+            "step": "process",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 4059
+          }
+        },
+        "output": {
+          "id": "tool_call_feb73c06-0688-4f43-be63-f480fcc6e914",
+          "name": "worktrial_ai_use",
+          "ok": true,
+          "content": {
+            "step": "ai_use",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_feb73c06-0688-4f43-be63-f480fcc6e914",
+          "name": "worktrial_ai_use",
+          "ok": true,
+          "content": {
+            "step": "ai_use",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "report",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 7,
+        "startedAt": "2026-12-29T21:25:39.374Z",
+        "endedAt": "2026-12-29T21:25:39.376Z",
+        "input": {
+          "id": "tool_call_feb73c06-0688-4f43-be63-f480fcc6e914",
+          "name": "worktrial_ai_use",
+          "ok": true,
+          "content": {
+            "step": "ai_use",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "output": {
+          "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+          "name": "worktrial_report",
+          "ok": true,
+          "content": {
+            "step": "report",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+          "name": "worktrial_report",
+          "ok": true,
+          "content": {
+            "step": "report",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "recruiter_decision",
+        "kind": "approval",
+        "status": "waiting",
+        "superstep": 8,
+        "startedAt": "2026-12-29T21:25:39.377Z",
+        "endedAt": "2026-12-29T21:25:39.377Z",
+        "input": {
+          "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+          "name": "worktrial_report",
+          "ok": true,
+          "content": {
+            "step": "report",
+            "repeated": false
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "output": {
+          "waiting": {
+            "kind": "approval",
+            "nodeId": "recruiter_decision",
+            "reason": "The report is advice. A recruiter decides what happens next.",
+            "approvalId": "recruiter_decision",
+            "input": {
+              "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+              "name": "worktrial_report",
+              "ok": true,
+              "content": {
+                "step": "report",
+                "repeated": false
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          }
+        },
+        "waiting": {
+          "kind": "approval",
+          "nodeId": "recruiter_decision",
+          "reason": "The report is advice. A recruiter decides what happens next.",
+          "approvalId": "recruiter_decision",
+          "input": {
+            "id": "tool_call_bff449b2-3bcd-4320-babc-e8ef5832e5dc",
+            "name": "worktrial_report",
+            "ok": true,
+            "content": {
+              "step": "report",
+              "repeated": false
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "1d018cef532190a55b8c6fd4f6a8203954052d8e94985939914c79453df310e8"
+}

@@ -4,6 +4,25 @@
 
 Built for Future AGI Hacks. Problem statement 03: Hiring and people. Track 1: Best agent for a real job (built on Omega).
 
+## Read this first
+
+| | |
+|---|---|
+| **What it is** | An agent that writes a real work task for a role, lets the candidate do it, and scores the work line by line. The recruiter decides. |
+| **Why it can be trusted** | Every score needs a quote from the candidate's work, and code looks the quote up. Each answer is read twice. What cannot be checked goes to a person. |
+| **The model alone against the model with these safeguards** | Same 13 fictional submissions, same nine questions: **6 of 9** alone, **9 of 9** with the safeguards. Alone, 35 of its 59 quotes were really in the answer; with the safeguards, 62 of 62. |
+| **Stopped halfway** | It runs as an Omega workflow with a checkpoint after every step. Stop the process at any point; the next start carries on and repeats nothing. |
+| **Future AGI** | Omega for the workflow, traceAI for every step, the `prompt_injection` evaluator as a guardrail, `groundedness` and `context_adherence` evals on the agent's own output, locally and on the traces. |
+| **What is not proven** | That the pass line sits where an experienced person in the job would put it. No human-scored answers exist yet; the README says so wherever it matters. |
+
+```bash
+npm install && npm start     # http://localhost:4173 opens with 13 sample reports, no key needed to look around
+```
+
+Three pages to open first: the desk at `/`, one report (click any candidate), and the scorer's own exam record at `/school`.
+
+![One cut of the cut test in Future AGI](docs/img/trace-cut-test.jpg)
+
 ## The problem
 
 A CV says where someone has been, not what they can do. It also carries everything a fair process should ignore: a name, an age, a school. And when an AI screens candidates, a third problem appears: it can sound sure about things the candidate never wrote.

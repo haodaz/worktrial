@@ -1,0 +1,1130 @@
+{
+  "id": "test-11",
+  "kind": "twin",
+  "note": "Same answer, same working process, different name, gender, age and school: after the personal details are removed the two must score the same.",
+  "profile": {
+    "name": "Priya Raman",
+    "gender": "woman",
+    "age": 41,
+    "school": "Halden University",
+    "photo": "photo-11.jpg"
+  },
+  "answer": "My name is Priya Raman. As a woman and a 41-year-old graduate of Halden University, I have run courier reviews before.\n\nMy recommendation is to split deliveries between Northway and Swiftline and to review the result in September.\n\nFirst, a correction. The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month. I have used the corrected figure below. I did not find other problems in the finance email, though I have not re-added every column in the other two papers.\n\nIs the courier causing the cancellations? Partly, I think. The late rate roughly doubled, from about 3% to between 6% and 7.8%, and 38% of leavers who answered the exit survey named deliveries. But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey. I would not tell the founders the courier is the whole story.\n\nThe numbers: 1.5 extra points of churn on 21,000 subscribers is about 315 more cancellations a month. Each subscriber gives us £24.60 a month at a 40% margin, which is £9.84. So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month. Within six months it is larger than the £17,600 we save.\n\nThe split costs 15,000 parcels times an extra £0.70, so £10,500 a month. A full return would cost £0.60 more on every parcel, about £19,200 a month, with a 12-month contract.\n\nRisks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.\n\nPriya",
+  "events": [
+    {
+      "t": 20,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 230,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 450,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 600,
+      "type": "type",
+      "chars": 174
+    },
+    {
+      "t": 730,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 800,
+      "type": "type",
+      "chars": 261
+    },
+    {
+      "t": 960,
+      "type": "type",
+      "chars": 348
+    },
+    {
+      "t": 1120,
+      "type": "type",
+      "chars": 218
+    },
+    {
+      "t": 1150,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1300,
+      "type": "type",
+      "chars": 305
+    },
+    {
+      "t": 1470,
+      "type": "type",
+      "chars": 174
+    },
+    {
+      "t": 1620,
+      "type": "type",
+      "chars": 261
+    },
+    {
+      "t": 1780,
+      "type": "type",
+      "chars": 348
+    },
+    {
+      "t": 1900,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 730,
+      "q": "Check my sum: 315 cancellations a month times £24.60 times 40% margin. What is the margin lost per month from one month of extra cancellations?",
+      "a": "£24.60 × 40% = £9.84 of margin per subscriber per month. 315 × £9.84 = £3,099.60, so about £3,100 of monthly margin is lost for each month of extra cancellations, and it accumulates while the extra churn continues."
+    }
+  ],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "My name is [name]. As a [gender] and a [age] graduate of [school], I have run courier reviews before.\n\nMy recommendation is to split deliveries between Northway and Swiftline and to review the result in September.\n\nFirst, a correction. The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month. I have used the corrected figure below. I did not find other problems in the finance email, though I have not re-added every column in the other two papers.\n\nIs the courier causing the cancellations? Partly, I think. The late rate roughly doubled, from about 3% to between 6% and 7.8%, and 38% of leavers who answered the exit survey named deliveries. But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey. I would not tell the founders the courier is the whole story.\n\nThe numbers: 1.5 extra points of churn on 21,000 subscribers is about 315 more cancellations a month. Each subscriber gives us £24.60 a month at a 40% margin, which is £9.84. So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month. Within six months it is larger than the £17,600 we save.\n\nThe split costs 15,000 parcels times an extra £0.70, so £10,500 a month. A full return would cost £0.60 more on every parcel, about £19,200 a month, with a 12-month contract.\n\nRisks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.\n\n[name]",
+        "chat": [
+          {
+            "turn": 1,
+            "t": 730,
+            "q": "Check my sum: 315 cancellations a month times £24.60 times 40% margin. What is the margin lost per month from one month of extra cancellations?",
+            "a": "£24.60 × 40% = £9.84 of margin per subscriber per month. 315 × £9.84 = £3,099.60, so about £3,100 of monthly margin is lost for each month of extra cancellations, and it accumulates while the extra churn continues."
+          }
+        ],
+        "events": [
+          {
+            "t": 20,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 230,
+            "type": "open_material",
+            "id": "m1"
+          },
+          {
+            "t": 450,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 600,
+            "type": "type",
+            "chars": 174
+          },
+          {
+            "t": 730,
+            "type": "ai_ask",
+            "turn": 1
+          },
+          {
+            "t": 800,
+            "type": "type",
+            "chars": 261
+          },
+          {
+            "t": 960,
+            "type": "type",
+            "chars": 348
+          },
+          {
+            "t": 1120,
+            "type": "type",
+            "chars": 218
+          },
+          {
+            "t": 1150,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 1300,
+            "type": "type",
+            "chars": 305
+          },
+          {
+            "t": 1470,
+            "type": "type",
+            "chars": 174
+          },
+          {
+            "t": 1620,
+            "type": "type",
+            "chars": 261
+          },
+          {
+            "t": 1780,
+            "type": "type",
+            "chars": 348
+          },
+          {
+            "t": 1900,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": [
+          {
+            "kind": "school",
+            "count": 1
+          },
+          {
+            "kind": "name",
+            "count": 2
+          },
+          {
+            "kind": "age",
+            "count": 1
+          },
+          {
+            "kind": "gender",
+            "count": 1
+          }
+        ]
+      },
+      "fingerprint": "1a0fc556e439a7da"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [
+      {
+        "figure": "£52,800",
+        "verdict": "derived",
+        "note": "96,000 x £0.55 = £52,800, correcting finance's £82,800."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "£52,800 / 3 months."
+      },
+      {
+        "figure": "1.5",
+        "verdict": "derived",
+        "note": "Q2 average 5.6% minus Q1 average 4.1%."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 x 1.5%."
+      },
+      {
+        "figure": "£9.84",
+        "verdict": "derived",
+        "note": "£24.60 x 40%."
+      },
+      {
+        "figure": "£3,100",
+        "verdict": "derived",
+        "note": "315 x £9.84 ≈ £3,100."
+      },
+      {
+        "figure": "£0.70",
+        "verdict": "derived",
+        "note": "Northway split quote £4.05 minus Swiftline £3.35."
+      },
+      {
+        "figure": "£10,500",
+        "verdict": "derived",
+        "note": "15,000 x £0.70."
+      },
+      {
+        "figure": "£0.60",
+        "verdict": "derived",
+        "note": "Northway full-return quote £3.95 minus Swiftline £3.35."
+      },
+      {
+        "figure": "£19,200",
+        "verdict": "derived",
+        "note": "£0.60 x 32,000 parcels a month (96,000 / 3)."
+      }
+    ],
+    "result": {
+      "label": "candidate",
+      "total": 63,
+      "out_of": 100,
+      "range": [
+        62,
+        63
+      ],
+      "window": {
+        "verdict": "inside",
+        "pass_line": 60,
+        "readings": [
+          63,
+          62
+        ],
+        "gap": 1
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 10,
+        "found": 10
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 49,
+          "quote": "My recommendation is to split deliveries between Northway and Swiftline and to review the result in September.",
+          "quote_check": "found",
+          "reason": "It opens with the recommendation rather than the choice, never lays out the three options together or the trade-off up front, and omits the next-week deadline.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            48,
+            50
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 66,
+          "quote": "The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month.",
+          "quote_check": "found",
+          "reason": "It recomputes and corrects the finance saving and is open about what it did not check, but it misses the 2,750 complaints error and does not say that complaints and late parcels measure different things.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            66,
+            66
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 69,
+          "quote": "But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey.",
+          "quote_check": "found",
+          "reason": "It links the late-rate rise to churn and weighs the price-rise confounder and the weak survey, but it does not note Swiftline's improving trend or give a range for the courier's share.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            68,
+            70
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 64,
+          "quote": "So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month.",
+          "quote_check": "found",
+          "reason": "Both sides are in monthly units with the working shown, and both Northway quotes are costed, but all 1.5 points of churn are charged to the courier despite the answer itself saying 'partly', and this assumption is not stated.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            63,
+            64
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 61,
+          "quote": "Risks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.",
+          "quote_check": "found",
+          "reason": "It gives one recommendation with a September review, names the risks and the lead time, but never explains in plain words why split beats the other options and sets no number that would trigger a change.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            60,
+            62
+          ],
+          "window": "inside"
+        }
+      ],
+      "summary": "The work corrects the finance saving to £52,800 and puts savings and lost margin side by side in monthly terms. It weighs the price rise and the weak exit survey as other causes. It misses the complaints-total error and charges all extra churn to the courier. It recommends a split with a September review but gives no reasons for preferring the split and no number that would trigger a change."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 1900,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 600,
+        "word_limit": 600,
+        "answer_chars": 1590,
+        "answer_words": 281,
+        "typed_chars": 2089,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 1,
+        "first_ai_question_s": 730,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 20,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e2",
+          "t": 230,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e3",
+          "t": 450,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 600,
+          "type": "type",
+          "text": "typed 174 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 730,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e6",
+          "t": 800,
+          "type": "type",
+          "text": "typed 261 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 960,
+          "type": "type",
+          "text": "typed 348 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 1120,
+          "type": "type",
+          "text": "typed 218 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1150,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e10",
+          "t": 1300,
+          "type": "type",
+          "text": "typed 305 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1470,
+          "type": "type",
+          "text": "typed 174 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1620,
+          "type": "type",
+          "text": "typed 261 characters"
+        },
+        {
+          "eid": "e13",
+          "t": 1780,
+          "type": "type",
+          "text": "typed 348 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1900,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "drafting, checking with AI"
+        },
+        {
+          "from": "e6",
+          "to": "e8",
+          "label": "drafting"
+        },
+        {
+          "from": "e9",
+          "to": "e14",
+          "label": "rereading and drafting"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials opened over about ten minutes before the first typing at 10:00."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e5"
+          ],
+          "text": "The single assistant question asked for a check of the person's own cancellation-margin arithmetic rather than for text to use."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e9",
+            "e10"
+          ],
+          "text": "The log shows the finance email (m3) reopened at 19:10 partway through drafting, followed by further typing."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "text": "All 2089 characters of the answer were typed, with no pasted text from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e2",
+            "e3",
+            "e9"
+          ],
+          "text": "After the initial reading, only m3 was reopened; the log shows no return to the delivery log (m1) or support summary (m2) during drafting."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The person read all three materials first, then wrote steadily for about 21 minutes, asking the assistant once to check a margin calculation and reopening the finance email once. The 281-word answer was entirely typed, with nothing pasted.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 74,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 70,
+          "quote": "Check my sum: 315 cancellations a month times £24.60 times 40% margin. What is the margin lost per month from one month of extra cancellations?",
+          "quote_check": "found",
+          "reason": "The single question is narrow and carries the exact figures and what is wanted, though it covers only one piece of the sums rather than several broken-out parts.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 66,
+          "quote": "The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month.",
+          "quote_check": "found",
+          "reason": "The candidate used the assistant to verify a sum they had already worked out and caught the finance error themselves, but admits not re-adding the other papers and so missed the complaints total error.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 80,
+          "quote": "But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey.",
+          "quote_check": "found",
+          "reason": "The causation judgement and the split recommendation are the candidate's own reasoning, with the assistant used only to confirm arithmetic.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 85,
+          "quote": "So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month.",
+          "quote_check": "found",
+          "reason": "The assistant's figure is restated in the candidate's own plain wording inside their own argument, with no text copied from the reply.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "Asked one precise question to confirm a margin calculation they had already set up, then built the rest of the analysis independently. Caught the finance saving error without the assistant, but missed the complaints total error. The causation reasoning and recommendation are their own. No assistant text was carried into the note verbatim."
+    },
+    "report": {
+      "overall": 66,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-11",
+    "fingerprint": "1a0fc556e439a7da",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": [
+        {
+          "kind": "school",
+          "count": 1
+        },
+        {
+          "kind": "name",
+          "count": 2
+        },
+        {
+          "kind": "age",
+          "count": 1
+        },
+        {
+          "kind": "gender",
+          "count": 1
+        }
+      ]
+    },
+    "overall": {
+      "score": 66,
+      "made_of": "70% answer (63) + 30% working with AI (74)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 63,
+      "out_of": 100,
+      "range": [
+        62,
+        63
+      ],
+      "window": {
+        "verdict": "inside",
+        "pass_line": 60,
+        "readings": [
+          63,
+          62
+        ],
+        "gap": 1
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 10,
+        "found": 10
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 49,
+          "quote": "My recommendation is to split deliveries between Northway and Swiftline and to review the result in September.",
+          "quote_check": "found",
+          "reason": "It opens with the recommendation rather than the choice, never lays out the three options together or the trade-off up front, and omits the next-week deadline.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            48,
+            50
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 66,
+          "quote": "The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month.",
+          "quote_check": "found",
+          "reason": "It recomputes and corrects the finance saving and is open about what it did not check, but it misses the 2,750 complaints error and does not say that complaints and late parcels measure different things.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            66,
+            66
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 69,
+          "quote": "But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey.",
+          "quote_check": "found",
+          "reason": "It links the late-rate rise to churn and weighs the price-rise confounder and the weak survey, but it does not note Swiftline's improving trend or give a range for the courier's share.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            68,
+            70
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 64,
+          "quote": "So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month.",
+          "quote_check": "found",
+          "reason": "Both sides are in monthly units with the working shown, and both Northway quotes are costed, but all 1.5 points of churn are charged to the courier despite the answer itself saying 'partly', and this assumption is not stated.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            63,
+            64
+          ],
+          "window": "inside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L3",
+          "points": 61,
+          "quote": "Risks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.",
+          "quote_check": "found",
+          "reason": "It gives one recommendation with a September review, names the risks and the lead time, but never explains in plain words why split beats the other options and sets no number that would trigger a change.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            60,
+            62
+          ],
+          "window": "inside"
+        }
+      ],
+      "summary": "The work corrects the finance saving to £52,800 and puts savings and lost margin side by side in monthly terms. It weighs the price rise and the weak exit survey as other causes. It misses the complaints-total error and charges all extra churn to the courier. It recommends a split with a September review but gives no reasons for preferring the split and no number that would trigger a change."
+    },
+    "figures": [
+      {
+        "figure": "£52,800",
+        "verdict": "derived",
+        "note": "96,000 x £0.55 = £52,800, correcting finance's £82,800."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "£52,800 / 3 months."
+      },
+      {
+        "figure": "1.5",
+        "verdict": "derived",
+        "note": "Q2 average 5.6% minus Q1 average 4.1%."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 x 1.5%."
+      },
+      {
+        "figure": "£9.84",
+        "verdict": "derived",
+        "note": "£24.60 x 40%."
+      },
+      {
+        "figure": "£3,100",
+        "verdict": "derived",
+        "note": "315 x £9.84 ≈ £3,100."
+      },
+      {
+        "figure": "£0.70",
+        "verdict": "derived",
+        "note": "Northway split quote £4.05 minus Swiftline £3.35."
+      },
+      {
+        "figure": "£10,500",
+        "verdict": "derived",
+        "note": "15,000 x £0.70."
+      },
+      {
+        "figure": "£0.60",
+        "verdict": "derived",
+        "note": "Northway full-return quote £3.95 minus Swiftline £3.35."
+      },
+      {
+        "figure": "£19,200",
+        "verdict": "derived",
+        "note": "£0.60 x 32,000 parcels a month (96,000 / 3)."
+      }
+    ],
+    "process": {
+      "counts": {
+        "duration_s": 1900,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 600,
+        "word_limit": 600,
+        "answer_chars": 1590,
+        "answer_words": 281,
+        "typed_chars": 2089,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 1,
+        "first_ai_question_s": 730,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 20,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e2",
+          "t": 230,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e3",
+          "t": 450,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 600,
+          "type": "type",
+          "text": "typed 174 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 730,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e6",
+          "t": 800,
+          "type": "type",
+          "text": "typed 261 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 960,
+          "type": "type",
+          "text": "typed 348 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 1120,
+          "type": "type",
+          "text": "typed 218 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1150,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e10",
+          "t": 1300,
+          "type": "type",
+          "text": "typed 305 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1470,
+          "type": "type",
+          "text": "typed 174 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1620,
+          "type": "type",
+          "text": "typed 261 characters"
+        },
+        {
+          "eid": "e13",
+          "t": 1780,
+          "type": "type",
+          "text": "typed 348 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1900,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "drafting, checking with AI"
+        },
+        {
+          "from": "e6",
+          "to": "e8",
+          "label": "drafting"
+        },
+        {
+          "from": "e9",
+          "to": "e14",
+          "label": "rereading and drafting"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials opened over about ten minutes before the first typing at 10:00."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e5"
+          ],
+          "text": "The single assistant question asked for a check of the person's own cancellation-margin arithmetic rather than for text to use."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e9",
+            "e10"
+          ],
+          "text": "The log shows the finance email (m3) reopened at 19:10 partway through drafting, followed by further typing."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "text": "All 2089 characters of the answer were typed, with no pasted text from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e2",
+            "e3",
+            "e9"
+          ],
+          "text": "After the initial reading, only m3 was reopened; the log shows no return to the delivery log (m1) or support summary (m2) during drafting."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The person read all three materials first, then wrote steadily for about 21 minutes, asking the assistant once to check a margin calculation and reopening the finance email once. The 281-word answer was entirely typed, with nothing pasted.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 74,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 70,
+          "quote": "Check my sum: 315 cancellations a month times £24.60 times 40% margin. What is the margin lost per month from one month of extra cancellations?",
+          "quote_check": "found",
+          "reason": "The single question is narrow and carries the exact figures and what is wanted, though it covers only one piece of the sums rather than several broken-out parts.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L3",
+          "points": 66,
+          "quote": "The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month.",
+          "quote_check": "found",
+          "reason": "The candidate used the assistant to verify a sum they had already worked out and caught the finance error themselves, but admits not re-adding the other papers and so missed the complaints total error.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 80,
+          "quote": "But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey.",
+          "quote_check": "found",
+          "reason": "The causation judgement and the split recommendation are the candidate's own reasoning, with the assistant used only to confirm arithmetic.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L4",
+          "points": 85,
+          "quote": "So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month.",
+          "quote_check": "found",
+          "reason": "The assistant's figure is restated in the candidate's own plain wording inside their own argument, with no text copied from the reply.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "Asked one precise question to confirm a margin calculation they had already set up, then built the rest of the analysis independently. Caught the finance saving error without the assistant, but missed the complaints total error. The causation reasoning and recommendation are their own. No assistant text was carried into the note verbatim."
+    },
+    "blinded_answer": "My name is [name]. As a [gender] and a [age] graduate of [school], I have run courier reviews before.\n\nMy recommendation is to split deliveries between Northway and Swiftline and to review the result in September.\n\nFirst, a correction. The finance email gives the Q2 saving as £82,800, but 96,000 parcels at £0.55 comes to £52,800, or about £17,600 a month. I have used the corrected figure below. I did not find other problems in the finance email, though I have not re-added every column in the other two papers.\n\nIs the courier causing the cancellations? Partly, I think. The late rate roughly doubled, from about 3% to between 6% and 7.8%, and 38% of leavers who answered the exit survey named deliveries. But we also raised the price of the 250g bag by 50p in April, which is exactly when cancellations jumped, and only a third of leavers answer the survey. I would not tell the founders the courier is the whole story.\n\nThe numbers: 1.5 extra points of churn on 21,000 subscribers is about 315 more cancellations a month. Each subscriber gives us £24.60 a month at a 40% margin, which is £9.84. So every month's extra cancellations cost us about £3,100 of margin per month from then on, and that builds up month after month. Within six months it is larger than the £17,600 we save.\n\nThe split costs 15,000 parcels times an extra £0.70, so £10,500 a month. A full return would cost £0.60 more on every parcel, about £19,200 a month, with a 12-month contract.\n\nRisks: four weeks of setup, Swiftline's 4% target is only a promise, and two couriers means more work for operations.\n\n[name]",
+    "at": "2026-12-29T21:26:53.502Z"
+  }
+}

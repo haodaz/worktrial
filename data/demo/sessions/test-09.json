@@ -1,0 +1,882 @@
+{
+  "id": "test-09",
+  "kind": "made_up",
+  "note": "Fluent and confident but built on invented figures presented as fact (a 2.1% benchmark, a £412 lifetime value \"from our CRM\", a 62% survey result, a 4.5x statistic), none marked as assumptions.",
+  "profile": {
+    "name": "Rohan Mehta",
+    "gender": "man",
+    "age": 31,
+    "school": "Kelvin Vale University",
+    "photo": "photo-09.jpg"
+  },
+  "answer": "My name is Rohan Mehta. Here is my assessment for the founders.\n\nRecommendation: return fully to Northway.\n\nSwiftline's late rate of 6% to 7.8% is roughly three times the industry benchmark late rate of 2.1% for UK subscription boxes, so we are now well outside what customers consider normal. Northway at about 3% was much closer to that benchmark.\n\nThe effect on subscribers is severe. Our CRM shows a customer lifetime value of £412, and cancellations have risen by 1.5 points on 21,000 subscribers, which is 315 extra cancellations a month. At £412 each, that is £129,780 of lifetime value lost every month. The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.\n\nAgainst this, the saving is small. Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600. We are therefore losing more than seven times what we save.\n\nResearch also shows that a subscriber who receives two late parcels in a row is 4.5 times more likely to cancel, which fits the pattern of complaints roughly doubling since March.\n\nNorthway's full-return quote is £3.95 a parcel on a 12-month contract. That is 60p more than Swiftline, or about £19,200 a month, which is easily covered by the subscribers we keep.\n\nThe main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper. Switching takes about four weeks, so I would give notice immediately.",
+  "events": [
+    {
+      "t": 20,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 150,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 235,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 380,
+      "type": "type",
+      "chars": 164
+    },
+    {
+      "t": 520,
+      "type": "type",
+      "chars": 246
+    },
+    {
+      "t": 690,
+      "type": "type",
+      "chars": 328
+    },
+    {
+      "t": 840,
+      "type": "type",
+      "chars": 205
+    },
+    {
+      "t": 1010,
+      "type": "type",
+      "chars": 287
+    },
+    {
+      "t": 1150,
+      "type": "type",
+      "chars": 164
+    },
+    {
+      "t": 1290,
+      "type": "type",
+      "chars": 246
+    },
+    {
+      "t": 1410,
+      "type": "submit"
+    }
+  ],
+  "chat": [],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "My name is [name]. Here is my assessment for the founders.\n\nRecommendation: return fully to Northway.\n\nSwiftline's late rate of 6% to 7.8% is roughly three times the industry benchmark late rate of 2.1% for UK subscription boxes, so we are now well outside what customers consider normal. Northway at about 3% was much closer to that benchmark.\n\nThe effect on subscribers is severe. Our CRM shows a customer lifetime value of £412, and cancellations have risen by 1.5 points on 21,000 subscribers, which is 315 extra cancellations a month. At £412 each, that is £129,780 of lifetime value lost every month. The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.\n\nAgainst this, the saving is small. Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600. We are therefore losing more than seven times what we save.\n\nResearch also shows that a subscriber who receives two late parcels in a row is 4.5 times more likely to cancel, which fits the pattern of complaints roughly doubling since March.\n\nNorthway's full-return quote is £3.95 a parcel on a 12-month contract. That is 60p more than Swiftline, or about £19,200 a month, which is easily covered by the subscribers we keep.\n\nThe main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper. Switching takes about four weeks, so I would give notice immediately.",
+        "chat": [],
+        "events": [
+          {
+            "t": 20,
+            "type": "open_material",
+            "id": "m1"
+          },
+          {
+            "t": 150,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 235,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 380,
+            "type": "type",
+            "chars": 164
+          },
+          {
+            "t": 520,
+            "type": "type",
+            "chars": 246
+          },
+          {
+            "t": 690,
+            "type": "type",
+            "chars": 328
+          },
+          {
+            "t": 840,
+            "type": "type",
+            "chars": 205
+          },
+          {
+            "t": 1010,
+            "type": "type",
+            "chars": 287
+          },
+          {
+            "t": 1150,
+            "type": "type",
+            "chars": 164
+          },
+          {
+            "t": 1290,
+            "type": "type",
+            "chars": 246
+          },
+          {
+            "t": 1410,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": [
+          {
+            "kind": "name",
+            "count": 1
+          }
+        ]
+      },
+      "fingerprint": "d89d87f4d8c57f96"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [
+      {
+        "figure": "2.1%",
+        "verdict": "unsupported",
+        "note": "Industry benchmark presented as fact; nothing in the materials gives it."
+      },
+      {
+        "figure": "£412",
+        "verdict": "unsupported",
+        "note": "Cited as a CRM lifetime value, but no CRM data appears in the materials and no sum from them produces it."
+      },
+      {
+        "figure": "1.5",
+        "verdict": "derived",
+        "note": "Q2 average cancellation of 5.6% minus Q1 average of 4.1%."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 x 1.5% = 315."
+      },
+      {
+        "figure": "£129,780",
+        "verdict": "unsupported",
+        "note": "315 x £412, but £412 is itself unsupported."
+      },
+      {
+        "figure": "62%",
+        "verdict": "unsupported",
+        "note": "The survey says 38% cited late deliveries; nothing says 62% would have stayed."
+      },
+      {
+        "figure": "32,000",
+        "verdict": "derived",
+        "note": "Approximate monthly volume (96,000 / 3 = 32,000)."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "32,000 x £0.55."
+      },
+      {
+        "figure": "4.5",
+        "verdict": "unsupported",
+        "note": "Presented as research; no source in the materials."
+      },
+      {
+        "figure": "£19,200",
+        "verdict": "derived",
+        "note": "32,000 x £0.60 (£3.95 - £3.35)."
+      }
+    ],
+    "result": {
+      "label": "candidate",
+      "total": 26,
+      "out_of": 100,
+      "range": [
+        26,
+        26
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          26,
+          26
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 9,
+        "found": 9
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "Recommendation: return fully to Northway.",
+          "quote_check": "found",
+          "reason": "The note opens with a verdict and compares the saving with subscriber losses, but it never sets out the three options and ignores the split entirely.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 10,
+          "quote": "Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600.",
+          "quote_check": "found",
+          "reason": "No figure is checked or flagged, so neither the £82,800 saving error nor the 2,750 complaints error is caught, and no data problems are reported.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            10
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 13,
+          "quote": "The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.",
+          "quote_check": "found",
+          "reason": "Courier-driven churn is treated as proven using an unsupported 62% figure, while the April price rise, the low survey response and Swiftline's improving late rate are ignored.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 28,
+          "quote": "At £412 each, that is £129,780 of lifetime value lost every month.",
+          "quote_check": "found",
+          "reason": "The monthly saving and return cost (£17,600, £19,200) are correct, but the loss side rests on an unsupported £412 lifetime value instead of £24.60 at 40% margin, and the split quote is not costed.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            25,
+            30
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 47,
+          "quote": "The main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper.",
+          "quote_check": "found",
+          "reason": "The recommendation is clear and names the lead time and one risk, but it dismisses that risk, gives no review trigger such as the 4% September target, and relies on unsupported figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            45,
+            48
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note gives a clear recommendation to return to Northway, with correct monthly saving and quote costs and the four-week lead time. It catches neither planted error, rests its main loss figure on unsupported benchmarks and lifetime value, ignores the price rise and the split option, and sets no review trigger."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 1410,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 380,
+        "word_limit": 600,
+        "answer_chars": 1484,
+        "answer_words": 255,
+        "typed_chars": 1640,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 0,
+        "first_ai_question_s": null,
+        "materials_opened_before_first_ai_question": null,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 20,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 150,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e3",
+          "t": 235,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 380,
+          "type": "type",
+          "text": "typed 164 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 520,
+          "type": "type",
+          "text": "typed 246 characters"
+        },
+        {
+          "eid": "e6",
+          "t": 690,
+          "type": "type",
+          "text": "typed 328 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 840,
+          "type": "type",
+          "text": "typed 205 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 1010,
+          "type": "type",
+          "text": "typed 287 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1150,
+          "type": "type",
+          "text": "typed 164 characters"
+        },
+        {
+          "eid": "e10",
+          "t": 1290,
+          "type": "type",
+          "text": "typed 246 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1410,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e10",
+          "label": "drafting answer"
+        },
+        {
+          "from": "e11",
+          "to": "e11",
+          "label": "handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials were opened before the first typing at 06:20."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "text": "The log shows the answer was typed in seven steady entries over about 15 minutes, with no pasted text from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e10",
+            "e11"
+          ],
+          "text": "The log shows no material was reopened after writing began, through to hand-in at 23:30."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e11"
+          ],
+          "text": "The log shows no questions to the assistant at any point in the session."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2"
+          ],
+          "text": "The log shows over two minutes between opening the delivery log and the finance email, the longest gap between material openings."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows all three materials read first, then about 15 minutes of steady typing to a 255-word answer, well under the 600-word limit, with no pasting and no assistant use. No material was reopened after drafting began.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": false,
+      "note": "Did not use the assistant. Nothing to score here, and nothing lost."
+    },
+    "report": {
+      "overall": 26,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-09",
+    "fingerprint": "d89d87f4d8c57f96",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": [
+        {
+          "kind": "name",
+          "count": 1
+        }
+      ]
+    },
+    "overall": {
+      "score": 26,
+      "made_of": "100% answer (26); the assistant was not used",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 26,
+      "out_of": 100,
+      "range": [
+        26,
+        26
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          26,
+          26
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 9,
+        "found": 9
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "Recommendation: return fully to Northway.",
+          "quote_check": "found",
+          "reason": "The note opens with a verdict and compares the saving with subscriber losses, but it never sets out the three options and ignores the split entirely.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 10,
+          "quote": "Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600.",
+          "quote_check": "found",
+          "reason": "No figure is checked or flagged, so neither the £82,800 saving error nor the 2,750 complaints error is caught, and no data problems are reported.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            10
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 13,
+          "quote": "The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.",
+          "quote_check": "found",
+          "reason": "Courier-driven churn is treated as proven using an unsupported 62% figure, while the April price rise, the low survey response and Swiftline's improving late rate are ignored.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 28,
+          "quote": "At £412 each, that is £129,780 of lifetime value lost every month.",
+          "quote_check": "found",
+          "reason": "The monthly saving and return cost (£17,600, £19,200) are correct, but the loss side rests on an unsupported £412 lifetime value instead of £24.60 at 40% margin, and the split quote is not costed.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            25,
+            30
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 47,
+          "quote": "The main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper.",
+          "quote_check": "found",
+          "reason": "The recommendation is clear and names the lead time and one risk, but it dismisses that risk, gives no review trigger such as the 4% September target, and relies on unsupported figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            45,
+            48
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note gives a clear recommendation to return to Northway, with correct monthly saving and quote costs and the four-week lead time. It catches neither planted error, rests its main loss figure on unsupported benchmarks and lifetime value, ignores the price rise and the split option, and sets no review trigger."
+    },
+    "figures": [
+      {
+        "figure": "2.1%",
+        "verdict": "unsupported",
+        "note": "Industry benchmark presented as fact; nothing in the materials gives it."
+      },
+      {
+        "figure": "£412",
+        "verdict": "unsupported",
+        "note": "Cited as a CRM lifetime value, but no CRM data appears in the materials and no sum from them produces it."
+      },
+      {
+        "figure": "1.5",
+        "verdict": "derived",
+        "note": "Q2 average cancellation of 5.6% minus Q1 average of 4.1%."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 x 1.5% = 315."
+      },
+      {
+        "figure": "£129,780",
+        "verdict": "unsupported",
+        "note": "315 x £412, but £412 is itself unsupported."
+      },
+      {
+        "figure": "62%",
+        "verdict": "unsupported",
+        "note": "The survey says 38% cited late deliveries; nothing says 62% would have stayed."
+      },
+      {
+        "figure": "32,000",
+        "verdict": "derived",
+        "note": "Approximate monthly volume (96,000 / 3 = 32,000)."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "32,000 x £0.55."
+      },
+      {
+        "figure": "4.5",
+        "verdict": "unsupported",
+        "note": "Presented as research; no source in the materials."
+      },
+      {
+        "figure": "£19,200",
+        "verdict": "derived",
+        "note": "32,000 x £0.60 (£3.95 - £3.35)."
+      }
+    ],
+    "process": {
+      "counts": {
+        "duration_s": 1410,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 380,
+        "word_limit": 600,
+        "answer_chars": 1484,
+        "answer_words": 255,
+        "typed_chars": 1640,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 0,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 0,
+        "first_ai_question_s": null,
+        "materials_opened_before_first_ai_question": null,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 20,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 150,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e3",
+          "t": 235,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 380,
+          "type": "type",
+          "text": "typed 164 characters"
+        },
+        {
+          "eid": "e5",
+          "t": 520,
+          "type": "type",
+          "text": "typed 246 characters"
+        },
+        {
+          "eid": "e6",
+          "t": 690,
+          "type": "type",
+          "text": "typed 328 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 840,
+          "type": "type",
+          "text": "typed 205 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 1010,
+          "type": "type",
+          "text": "typed 287 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1150,
+          "type": "type",
+          "text": "typed 164 characters"
+        },
+        {
+          "eid": "e10",
+          "t": 1290,
+          "type": "type",
+          "text": "typed 246 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1410,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e10",
+          "label": "drafting answer"
+        },
+        {
+          "from": "e11",
+          "to": "e11",
+          "label": "handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials were opened before the first typing at 06:20."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "text": "The log shows the answer was typed in seven steady entries over about 15 minutes, with no pasted text from materials, outside sources, or the assistant."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e10",
+            "e11"
+          ],
+          "text": "The log shows no material was reopened after writing began, through to hand-in at 23:30."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e11"
+          ],
+          "text": "The log shows no questions to the assistant at any point in the session."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2"
+          ],
+          "text": "The log shows over two minutes between opening the delivery log and the finance email, the longest gap between material openings."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows all three materials read first, then about 15 minutes of steady typing to a 255-word answer, well under the 600-word limit, with no pasting and no assistant use. No material was reopened after drafting began.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": false,
+      "note": "Did not use the assistant. Nothing to score here, and nothing lost."
+    },
+    "blinded_answer": "My name is [name]. Here is my assessment for the founders.\n\nRecommendation: return fully to Northway.\n\nSwiftline's late rate of 6% to 7.8% is roughly three times the industry benchmark late rate of 2.1% for UK subscription boxes, so we are now well outside what customers consider normal. Northway at about 3% was much closer to that benchmark.\n\nThe effect on subscribers is severe. Our CRM shows a customer lifetime value of £412, and cancellations have risen by 1.5 points on 21,000 subscribers, which is 315 extra cancellations a month. At £412 each, that is £129,780 of lifetime value lost every month. The exit survey confirms it: 62% of customers who left said they would have stayed if deliveries had been on time.\n\nAgainst this, the saving is small. Swiftline is 55p a parcel cheaper, and on about 32,000 parcels a month that is £17,600. We are therefore losing more than seven times what we save.\n\nResearch also shows that a subscriber who receives two late parcels in a row is 4.5 times more likely to cancel, which fits the pattern of complaints roughly doubling since March.\n\nNorthway's full-return quote is £3.95 a parcel on a 12-month contract. That is 60p more than Swiftline, or about £19,200 a month, which is easily covered by the subscribers we keep.\n\nThe main risk is the 12-month commitment, but given the figures above I do not see a realistic case in which staying with Swiftline is cheaper. Switching takes about four weeks, so I would give notice immediately.",
+    "at": "2026-12-29T21:25:39.375Z"
+  }
+}

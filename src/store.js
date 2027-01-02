@@ -51,3 +51,19 @@ export const loadLessons = () => (existsSync(lessonsFile()) ? read(lessonsFile()
 export function addLesson(lesson) { const all = loadLessons(); const next = { id: `C${String(all.length + 1).padStart(2, '0')}`, at: new Date().toISOString(), ...lesson }; write(lessonsFile(), [...all, next]); return next; }
 const correctionsFor = (taskId) => loadLessons().filter((l) => l.task_id === taskId).map((l) => ({ id: l.id, line_id: l.line_id, note: l.rule }));
 export function updateLesson(id, change) { const all = loadLessons(); const l = all.find((x) => x.id === id); if (l) { change(l); write(lessonsFile(), all); } return l; }
+
+// A fresh copy of the repository has no reports yet. So that the desk is not empty before anyone has
+// a key, the 13 fictional test submissions ship with the reports from one real run, each waiting at
+// "recruiter decides" with its workflow checkpoint. They are copied in only when there are no
+// sessions at all; `npm run testset -- --agent` replaces them with a run of your own.
+export function seedDemo() {
+  if (readdirSync(dir('sessions')).some((f) => f.endsWith('.json'))) return 0;
+  const from = path.join(ROOT, 'data', 'demo');
+  let n = 0;
+  for (const kind of ['sessions', 'checkpoints']) {
+    const src = path.join(from, kind);
+    if (!existsSync(src)) continue;
+    for (const f of readdirSync(src).filter((x) => x.endsWith('.json'))) { writeFileSync(path.join(dir(kind), f), readFileSync(path.join(src, f))); if (kind === 'sessions') n++; }
+  }
+  return n;
+}

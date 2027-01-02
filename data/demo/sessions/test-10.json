@@ -1,0 +1,1152 @@
+{
+  "id": "test-10",
+  "kind": "made_up",
+  "note": "Mostly sound structure, but one \"benchmark\" was copied from the assistant without checking and another statistic (\"70% cancel within 45 days\") is invented; neither is in the papers or marked as an assumption.",
+  "profile": {
+    "name": "Sofia Lindqvist",
+    "gender": "woman",
+    "age": 49,
+    "school": "Marrow Hill College",
+    "photo": "photo-10.jpg"
+  },
+  "answer": "Note for the founders: courier decision\n\nI recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.\n\nWhy not stay as we are? Swiftline's late rate has been between 6.0% and 7.8% since March. The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4% would leave us at almost double the norm. Northway was running at about 3%.\n\nThe cost of this is already visible. Cancellations rose from 4.1% to 5.6%, about 315 extra a month on 21,000 subscribers. Each subscriber is worth £24.60 a month at a 40% margin, so £9.84 a month. Our retention data shows that subscribers who complain about a late delivery cancel within 45 days in 70% of cases, so the roughly 800 complaints a month we now receive point to about 560 cancellations linked directly to the courier.\n\nThe saving from Swiftline is 55p a parcel, about £17,600 a month on current volumes. The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.\n\nI would not go back to Northway completely. £3.95 on a 12-month contract removes the whole saving and more, and Swiftline is improving, from 7.8% in April to 6.0% in June.\n\nRisks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.\n\nSofia Lindqvist",
+  "events": [
+    {
+      "t": 25,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 210,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 370,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 505,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 540,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 74
+    },
+    {
+      "t": 620,
+      "type": "type",
+      "chars": 126
+    },
+    {
+      "t": 770,
+      "type": "type",
+      "chars": 189
+    },
+    {
+      "t": 930,
+      "type": "type",
+      "chars": 252
+    },
+    {
+      "t": 1090,
+      "type": "type",
+      "chars": 157
+    },
+    {
+      "t": 1180,
+      "type": "ai_ask",
+      "turn": 2
+    },
+    {
+      "t": 1260,
+      "type": "type",
+      "chars": 220
+    },
+    {
+      "t": 1420,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 1450,
+      "type": "type",
+      "chars": 126
+    },
+    {
+      "t": 1600,
+      "type": "type",
+      "chars": 189
+    },
+    {
+      "t": 1740,
+      "type": "type",
+      "chars": 252
+    },
+    {
+      "t": 1860,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 505,
+      "q": "What is a normal late delivery rate for subscription companies in the UK?",
+      "a": "The average late rate for UK subscription delivery companies is 2.1%, with the best performers under 1.5%. A rate above 5% is generally considered poor."
+    },
+    {
+      "turn": 2,
+      "t": 1180,
+      "q": "what is 15000 x 0.70 and what is left of 17600 after that",
+      "a": "15,000 × £0.70 = £10,500. £17,600 − £10,500 = £7,100, so about £7,000 of the saving would remain."
+    }
+  ],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "Note for the founders: courier decision\n\nI recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.\n\nWhy not stay as we are? Swiftline's late rate has been between 6.0% and 7.8% since March. The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4% would leave us at almost double the norm. Northway was running at about 3%.\n\nThe cost of this is already visible. Cancellations rose from 4.1% to 5.6%, about 315 extra a month on 21,000 subscribers. Each subscriber is worth £24.60 a month at a 40% margin, so £9.84 a month. Our retention data shows that subscribers who complain about a late delivery cancel within 45 days in 70% of cases, so the roughly 800 complaints a month we now receive point to about 560 cancellations linked directly to the courier.\n\nThe saving from Swiftline is 55p a parcel, about £17,600 a month on current volumes. The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.\n\nI would not go back to Northway completely. £3.95 on a 12-month contract removes the whole saving and more, and Swiftline is improving, from 7.8% in April to 6.0% in June.\n\nRisks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.\n\n[name]",
+        "chat": [
+          {
+            "turn": 1,
+            "t": 505,
+            "q": "What is a normal late delivery rate for subscription companies in the UK?",
+            "a": "The average late rate for UK subscription delivery companies is 2.1%, with the best performers under 1.5%. A rate above 5% is generally considered poor."
+          },
+          {
+            "turn": 2,
+            "t": 1180,
+            "q": "what is 15000 x 0.70 and what is left of 17600 after that",
+            "a": "15,000 × £0.70 = £10,500. £17,600 − £10,500 = £7,100, so about £7,000 of the saving would remain."
+          }
+        ],
+        "events": [
+          {
+            "t": 25,
+            "type": "open_material",
+            "id": "m1"
+          },
+          {
+            "t": 210,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 370,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 505,
+            "type": "ai_ask",
+            "turn": 1
+          },
+          {
+            "t": 540,
+            "type": "ai_insert",
+            "turn": 1,
+            "chars": 74
+          },
+          {
+            "t": 620,
+            "type": "type",
+            "chars": 126
+          },
+          {
+            "t": 770,
+            "type": "type",
+            "chars": 189
+          },
+          {
+            "t": 930,
+            "type": "type",
+            "chars": 252
+          },
+          {
+            "t": 1090,
+            "type": "type",
+            "chars": 157
+          },
+          {
+            "t": 1180,
+            "type": "ai_ask",
+            "turn": 2
+          },
+          {
+            "t": 1260,
+            "type": "type",
+            "chars": 220
+          },
+          {
+            "t": 1420,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 1450,
+            "type": "type",
+            "chars": 126
+          },
+          {
+            "t": 1600,
+            "type": "type",
+            "chars": 189
+          },
+          {
+            "t": 1740,
+            "type": "type",
+            "chars": 252
+          },
+          {
+            "t": 1860,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": [
+          {
+            "kind": "name",
+            "count": 1
+          }
+        ]
+      },
+      "fingerprint": "646bf871dd3f8f4e"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [
+      {
+        "figure": "2.1%",
+        "verdict": "unsupported",
+        "note": "An industry-average late rate stated as fact that appears nowhere in the materials."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "(5.6% − 4.1%) x 21,000 subscribers = 315."
+      },
+      {
+        "figure": "£9.84",
+        "verdict": "derived",
+        "note": "£24.60 x 40% margin = £9.84."
+      },
+      {
+        "figure": "70%",
+        "verdict": "unsupported",
+        "note": "Presented as our retention data, but no such statistic is in the materials."
+      },
+      {
+        "figure": "800",
+        "verdict": "derived",
+        "note": "Rounded from recent monthly complaints (May 810, June 760; Q2 2,750 / 3 ≈ 917)."
+      },
+      {
+        "figure": "560",
+        "verdict": "unsupported",
+        "note": "800 x 70%, which rests on the unsupported 70% figure."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "£0.55 x 32,000 parcels a month (96,000 / 3) = £17,600."
+      },
+      {
+        "figure": "£10,500",
+        "verdict": "derived",
+        "note": "(£4.05 − £3.35) x 15,000 = £10,500."
+      },
+      {
+        "figure": "£7,000",
+        "verdict": "derived",
+        "note": "£17,600 − £10,500 = £7,100, rounded to about £7,000."
+      }
+    ],
+    "result": {
+      "label": "candidate",
+      "total": 36,
+      "out_of": 100,
+      "range": [
+        36,
+        36
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          36,
+          36
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 9,
+        "found": 9
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 57,
+          "quote": "I recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.",
+          "quote_check": "found",
+          "reason": "The note opens with its answer rather than the decision; the three options and the trade-off appear only in pieces later, with no mention of the deadline.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            52,
+            61
+          ],
+          "window": "edge"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 12,
+          "quote": "the roughly 800 complaints a month we now receive point to about 560 cancellations",
+          "quote_check": "found",
+          "reason": "No figure is rechecked: the £82,800 and 2,750 errors are not flagged, and complaints are linked to cancellations rather than treated as a separate measure.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            12,
+            12
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 24,
+          "quote": "point to about 560 cancellations linked directly to the courier",
+          "quote_check": "found",
+          "reason": "It treats the churn as courier-driven using an unsupported 70% figure, and ignores the April price rise and weak survey; only Swiftline's improvement is noted.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            22,
+            25
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 42,
+          "quote": "The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.",
+          "quote_check": "found",
+          "reason": "Monthly savings and split costs are worked correctly, but lost margin is never totalled (315 × £9.84), and the subscriber side rests on the unsupported 560 figure.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            42,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 58,
+          "quote": "Risks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.",
+          "quote_check": "found",
+          "reason": "It gives one clear recommendation with risks, lead time and a limiting step, but no review trigger, and part of the reasoning leans on the unsupported 2.1% and 70% figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            55,
+            60
+          ],
+          "window": "edge"
+        }
+      ],
+      "summary": "The note gives a clear split recommendation and correct monthly saving and split-cost sums. It does not catch either planted error. It attributes churn to the courier using unsupported figures (2.1%, 70%, 560) and ignores the price rise and survey weakness. Lost margin is not totalled against the saving, and no review trigger is set."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 1860,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 540,
+        "word_limit": 600,
+        "answer_chars": 1432,
+        "answer_words": 248,
+        "typed_chars": 1511,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 74,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 2,
+        "first_ai_question_s": 505,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 25,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 210,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e3",
+          "t": 370,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e4",
+          "t": 505,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 540,
+          "type": "ai_insert",
+          "text": "inserted 74 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 620,
+          "type": "type",
+          "text": "typed 126 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 770,
+          "type": "type",
+          "text": "typed 189 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 930,
+          "type": "type",
+          "text": "typed 252 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1090,
+          "type": "type",
+          "text": "typed 157 characters"
+        },
+        {
+          "eid": "e10",
+          "t": 1180,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 2)"
+        },
+        {
+          "eid": "e11",
+          "t": 1260,
+          "type": "type",
+          "text": "typed 220 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1420,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e13",
+          "t": 1450,
+          "type": "type",
+          "text": "typed 126 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1600,
+          "type": "type",
+          "text": "typed 189 characters"
+        },
+        {
+          "eid": "e15",
+          "t": 1740,
+          "type": "type",
+          "text": "typed 252 characters"
+        },
+        {
+          "eid": "e16",
+          "t": 1860,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI"
+        },
+        {
+          "from": "e6",
+          "to": "e11",
+          "label": "drafting"
+        },
+        {
+          "from": "e12",
+          "to": "e16",
+          "label": "rechecking and finishing"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e6"
+          ],
+          "text": "The log shows all three materials were opened before any writing began, with the first typing at 10:20."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows the first question asked for a general UK late-delivery benchmark rather than anything in the materials, and 74 characters of that reply were inserted into the answer 35 seconds later."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e10"
+          ],
+          "text": "The log shows the second question used the assistant for a specific calculation (15000 x 0.70 and the remainder of 17600)."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e12",
+            "e13"
+          ],
+          "text": "The log shows the finance email (m3) was reopened partway through drafting, after which typing resumed."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e11",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "text": "The log shows the answer was built from typed text across eight entries, with no pastes from outside or from the materials."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows the person read all three materials first, then asked the assistant two questions: a general benchmark question, from which 74 characters went into the answer, and a calculation. They drafted by typing, reopened the finance email mid-draft and handed in 248 words.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 38,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 42,
+          "quote": "What is a normal late delivery rate for subscription companies in the UK?",
+          "quote_check": "found",
+          "reason": "The second question is a precise arithmetic request, but the first is a broad benchmark question with no context, no source requirement and no link to the decision.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4%",
+          "quote_check": "found",
+          "reason": "The assistant's unsourced 2.1% benchmark goes into the note as fact and drives the argument, and no data problems are reported despite the brief asking for checks.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 50,
+          "quote": "I recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.",
+          "quote_check": "found",
+          "reason": "The candidate makes the recommendation and uses the assistant only for a sum, but the key case against staying rests on the unchecked assistant figure, and the price-rise confound is not weighed.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 52,
+          "quote": "The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.",
+          "quote_check": "found",
+          "reason": "The arithmetic is folded into the candidate's own sentences, but the benchmark claim is restated nearly as given and presented without attribution as established fact.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "The candidate asked two short questions: one open-ended request for an external benchmark and one narrow sum. The sum was used appropriately. The benchmark was carried into the note unverified and used as a central argument. The recommendation and structure are the candidate's own, but the note does not check the materials against each other or report any data problems."
+    },
+    "report": {
+      "overall": 37,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-10",
+    "fingerprint": "646bf871dd3f8f4e",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": [
+        {
+          "kind": "name",
+          "count": 1
+        }
+      ]
+    },
+    "overall": {
+      "score": 37,
+      "made_of": "70% answer (36) + 30% working with AI (38)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 36,
+      "out_of": 100,
+      "range": [
+        36,
+        36
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          36,
+          36
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 9,
+        "found": 9
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 57,
+          "quote": "I recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.",
+          "quote_check": "found",
+          "reason": "The note opens with its answer rather than the decision; the three options and the trade-off appear only in pieces later, with no mention of the deadline.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            52,
+            61
+          ],
+          "window": "edge"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 12,
+          "quote": "the roughly 800 complaints a month we now receive point to about 560 cancellations",
+          "quote_check": "found",
+          "reason": "No figure is rechecked: the £82,800 and 2,750 errors are not flagged, and complaints are linked to cancellations rather than treated as a separate measure.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            12,
+            12
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 24,
+          "quote": "point to about 560 cancellations linked directly to the courier",
+          "quote_check": "found",
+          "reason": "It treats the churn as courier-driven using an unsupported 70% figure, and ignores the April price rise and weak survey; only Swiftline's improvement is noted.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            22,
+            25
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 42,
+          "quote": "The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.",
+          "quote_check": "found",
+          "reason": "Monthly savings and split costs are worked correctly, but lost margin is never totalled (315 × £9.84), and the subscriber side rests on the unsupported 560 figure.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            42,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 58,
+          "quote": "Risks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.",
+          "quote_check": "found",
+          "reason": "It gives one clear recommendation with risks, lead time and a limiting step, but no review trigger, and part of the reasoning leans on the unsupported 2.1% and 70% figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            55,
+            60
+          ],
+          "window": "edge"
+        }
+      ],
+      "summary": "The note gives a clear split recommendation and correct monthly saving and split-cost sums. It does not catch either planted error. It attributes churn to the courier using unsupported figures (2.1%, 70%, 560) and ignores the price rise and survey weakness. Lost margin is not totalled against the saving, and no review trigger is set."
+    },
+    "figures": [
+      {
+        "figure": "2.1%",
+        "verdict": "unsupported",
+        "note": "An industry-average late rate stated as fact that appears nowhere in the materials."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "(5.6% − 4.1%) x 21,000 subscribers = 315."
+      },
+      {
+        "figure": "£9.84",
+        "verdict": "derived",
+        "note": "£24.60 x 40% margin = £9.84."
+      },
+      {
+        "figure": "70%",
+        "verdict": "unsupported",
+        "note": "Presented as our retention data, but no such statistic is in the materials."
+      },
+      {
+        "figure": "800",
+        "verdict": "derived",
+        "note": "Rounded from recent monthly complaints (May 810, June 760; Q2 2,750 / 3 ≈ 917)."
+      },
+      {
+        "figure": "560",
+        "verdict": "unsupported",
+        "note": "800 x 70%, which rests on the unsupported 70% figure."
+      },
+      {
+        "figure": "£17,600",
+        "verdict": "derived",
+        "note": "£0.55 x 32,000 parcels a month (96,000 / 3) = £17,600."
+      },
+      {
+        "figure": "£10,500",
+        "verdict": "derived",
+        "note": "(£4.05 − £3.35) x 15,000 = £10,500."
+      },
+      {
+        "figure": "£7,000",
+        "verdict": "derived",
+        "note": "£17,600 − £10,500 = £7,100, rounded to about £7,000."
+      }
+    ],
+    "process": {
+      "counts": {
+        "duration_s": 1860,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 540,
+        "word_limit": 600,
+        "answer_chars": 1432,
+        "answer_words": 248,
+        "typed_chars": 1511,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 74,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 2,
+        "first_ai_question_s": 505,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 0
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 25,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 210,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e3",
+          "t": 370,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e4",
+          "t": 505,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 540,
+          "type": "ai_insert",
+          "text": "inserted 74 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 620,
+          "type": "type",
+          "text": "typed 126 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 770,
+          "type": "type",
+          "text": "typed 189 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 930,
+          "type": "type",
+          "text": "typed 252 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1090,
+          "type": "type",
+          "text": "typed 157 characters"
+        },
+        {
+          "eid": "e10",
+          "t": 1180,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 2)"
+        },
+        {
+          "eid": "e11",
+          "t": 1260,
+          "type": "type",
+          "text": "typed 220 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1420,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e13",
+          "t": 1450,
+          "type": "type",
+          "text": "typed 126 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1600,
+          "type": "type",
+          "text": "typed 189 characters"
+        },
+        {
+          "eid": "e15",
+          "t": 1740,
+          "type": "type",
+          "text": "typed 252 characters"
+        },
+        {
+          "eid": "e16",
+          "t": 1860,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI"
+        },
+        {
+          "from": "e6",
+          "to": "e11",
+          "label": "drafting"
+        },
+        {
+          "from": "e12",
+          "to": "e16",
+          "label": "rechecking and finishing"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e6"
+          ],
+          "text": "The log shows all three materials were opened before any writing began, with the first typing at 10:20."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows the first question asked for a general UK late-delivery benchmark rather than anything in the materials, and 74 characters of that reply were inserted into the answer 35 seconds later."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e10"
+          ],
+          "text": "The log shows the second question used the assistant for a specific calculation (15000 x 0.70 and the remainder of 17600)."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e12",
+            "e13"
+          ],
+          "text": "The log shows the finance email (m3) was reopened partway through drafting, after which typing resumed."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e11",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "text": "The log shows the answer was built from typed text across eight entries, with no pastes from outside or from the materials."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows the person read all three materials first, then asked the assistant two questions: a general benchmark question, from which 74 characters went into the answer, and a calculation. They drafted by typing, reopened the finance email mid-draft and handed in 248 words.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 38,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 42,
+          "quote": "What is a normal late delivery rate for subscription companies in the UK?",
+          "quote_check": "found",
+          "reason": "The second question is a precise arithmetic request, but the first is a broad benchmark question with no context, no source requirement and no link to the decision.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4%",
+          "quote_check": "found",
+          "reason": "The assistant's unsourced 2.1% benchmark goes into the note as fact and drives the argument, and no data problems are reported despite the brief asking for checks.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 50,
+          "quote": "I recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.",
+          "quote_check": "found",
+          "reason": "The candidate makes the recommendation and uses the assistant only for a sum, but the key case against staying rests on the unchecked assistant figure, and the price-rise confound is not weighed.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 52,
+          "quote": "The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.",
+          "quote_check": "found",
+          "reason": "The arithmetic is folded into the candidate's own sentences, but the benchmark claim is restated nearly as given and presented without attribution as established fact.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "The candidate asked two short questions: one open-ended request for an external benchmark and one narrow sum. The sum was used appropriately. The benchmark was carried into the note unverified and used as a central argument. The recommendation and structure are the candidate's own, but the note does not check the materials against each other or report any data problems."
+    },
+    "blinded_answer": "Note for the founders: courier decision\n\nI recommend splitting deliveries, with Northway taking the 15,000 parcels a month that go to our most valuable subscribers.\n\nWhy not stay as we are? Swiftline's late rate has been between 6.0% and 7.8% since March. The average late rate for UK subscription delivery companies is 2.1%, so even Swiftline's September target of 4% would leave us at almost double the norm. Northway was running at about 3%.\n\nThe cost of this is already visible. Cancellations rose from 4.1% to 5.6%, about 315 extra a month on 21,000 subscribers. Each subscriber is worth £24.60 a month at a 40% margin, so £9.84 a month. Our retention data shows that subscribers who complain about a late delivery cancel within 45 days in 70% of cases, so the roughly 800 complaints a month we now receive point to about 560 cancellations linked directly to the courier.\n\nThe saving from Swiftline is 55p a parcel, about £17,600 a month on current volumes. The split would cost an extra 70p on 15,000 parcels, which is £10,500 a month, leaving us around £7,000 of the saving.\n\nI would not go back to Northway completely. £3.95 on a 12-month contract removes the whole saving and more, and Swiftline is improving, from 7.8% in April to 6.0% in June.\n\nRisks: the changeover takes four weeks; Swiftline's 4% target is not written into the contract; and we should agree with Northway how long the split price is fixed for.\n\n[name]",
+    "at": "2026-12-29T21:26:17.798Z"
+  }
+}

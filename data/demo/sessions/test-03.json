@@ -1,0 +1,1037 @@
+{
+  "id": "test-03",
+  "kind": "average",
+  "note": "Sensible but shallow: repeats the wrong £82,800 unchecked and lifts two sentences from the assistant as they are.",
+  "profile": {
+    "name": "Mei-Ling Zhou",
+    "gender": "woman",
+    "age": 27,
+    "school": "Ashgrove University",
+    "photo": "photo-03.jpg"
+  },
+  "answer": "Hi,\n\nI have gone through the three papers and my view is that we should split deliveries between the two couriers.\n\nSwiftline is clearly cheaper. Finance confirms we saved £82,800 in Q2 against staying with Northway, which is a meaningful amount for a business with £6.2 million of revenue. However, the late rate has gone from around 3% under Northway to 6-7.8% under Swiftline, and late-delivery complaints roughly doubled.\n\nCancellations rose from 4.1% to 5.6%. On 21,000 subscribers that is about 315 more people leaving each month. In the exit survey, 38% of those who answered said deliveries were late or unreliable, so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.\n\nThe key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. Northway would handle a minimum of 15,000 parcels a month at £4.05 and Swiftline would keep the rest at £3.35.\n\nGoing back to Northway completely would mean a 12-month contract at £3.95, which is more than we paid before, and we would lose all of the saving.\n\nRisks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.\n\nMei-Ling Zhou",
+  "events": [
+    {
+      "t": 25,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 260,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 430,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 540,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 585,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 232
+    },
+    {
+      "t": 680,
+      "type": "type",
+      "chars": 119
+    },
+    {
+      "t": 820,
+      "type": "type",
+      "chars": 178
+    },
+    {
+      "t": 990,
+      "type": "type",
+      "chars": 237
+    },
+    {
+      "t": 1120,
+      "type": "ai_ask",
+      "turn": 2
+    },
+    {
+      "t": 1180,
+      "type": "type",
+      "chars": 148
+    },
+    {
+      "t": 1340,
+      "type": "type",
+      "chars": 208
+    },
+    {
+      "t": 1500,
+      "type": "type",
+      "chars": 119
+    },
+    {
+      "t": 1640,
+      "type": "type",
+      "chars": 178
+    },
+    {
+      "t": 1760,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 540,
+      "q": "what are the pros and cons of splitting deliveries between two couriers",
+      "a": "The key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. On the other hand, running two couriers adds operational complexity and you may lose volume discounts."
+    },
+    {
+      "turn": 2,
+      "t": 1120,
+      "q": "how many extra cancellations is 1.5% of 21000",
+      "a": "1.5% of 21,000 is 315, so about 315 extra cancellations a month."
+    }
+  ],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "Hi,\n\nI have gone through the three papers and my view is that we should split deliveries between the two couriers.\n\nSwiftline is clearly cheaper. Finance confirms we saved £82,800 in Q2 against staying with Northway, which is a meaningful amount for a business with £6.2 million of revenue. However, the late rate has gone from around 3% under Northway to 6-7.8% under Swiftline, and late-delivery complaints roughly doubled.\n\nCancellations rose from 4.1% to 5.6%. On 21,000 subscribers that is about 315 more people leaving each month. In the exit survey, 38% of those who answered said deliveries were late or unreliable, so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.\n\nThe key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. Northway would handle a minimum of 15,000 parcels a month at £4.05 and Swiftline would keep the rest at £3.35.\n\nGoing back to Northway completely would mean a 12-month contract at £3.95, which is more than we paid before, and we would lose all of the saving.\n\nRisks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.\n\n[name]",
+        "chat": [
+          {
+            "turn": 1,
+            "t": 540,
+            "q": "what are the pros and cons of splitting deliveries between two couriers",
+            "a": "The key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. On the other hand, running two couriers adds operational complexity and you may lose volume discounts."
+          },
+          {
+            "turn": 2,
+            "t": 1120,
+            "q": "how many extra cancellations is 1.5% of 21000",
+            "a": "1.5% of 21,000 is 315, so about 315 extra cancellations a month."
+          }
+        ],
+        "events": [
+          {
+            "t": 25,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 260,
+            "type": "open_material",
+            "id": "m1"
+          },
+          {
+            "t": 430,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 540,
+            "type": "ai_ask",
+            "turn": 1
+          },
+          {
+            "t": 585,
+            "type": "ai_insert",
+            "turn": 1,
+            "chars": 232
+          },
+          {
+            "t": 680,
+            "type": "type",
+            "chars": 119
+          },
+          {
+            "t": 820,
+            "type": "type",
+            "chars": 178
+          },
+          {
+            "t": 990,
+            "type": "type",
+            "chars": 237
+          },
+          {
+            "t": 1120,
+            "type": "ai_ask",
+            "turn": 2
+          },
+          {
+            "t": 1180,
+            "type": "type",
+            "chars": 148
+          },
+          {
+            "t": 1340,
+            "type": "type",
+            "chars": 208
+          },
+          {
+            "t": 1500,
+            "type": "type",
+            "chars": 119
+          },
+          {
+            "t": 1640,
+            "type": "type",
+            "chars": 178
+          },
+          {
+            "t": 1760,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": [
+          {
+            "kind": "name",
+            "count": 1
+          }
+        ]
+      },
+      "fingerprint": "32da54e6609411da"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [
+      {
+        "figure": "£6.2",
+        "verdict": "derived",
+        "note": "Annual revenue: 21,000 subscribers x £24.60 a month x 12 = about £6.2 million."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 subscribers x (5.6% - 4.1%) = 315 extra cancellations a month."
+      }
+    ],
+    "result": {
+      "label": "candidate",
+      "total": 34,
+      "out_of": 100,
+      "range": [
+        34,
+        34
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          34,
+          34
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 10,
+        "found": 10
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 49,
+          "quote": "The key trade-offs to consider are cost, reliability and flexibility.",
+          "quote_check": "found",
+          "reason": "All three options appear somewhere, but the note opens with its conclusion and never frames the choice as savings against lost subscriber margin or mentions next week's deadline.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            48,
+            50
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 8,
+          "quote": "Finance confirms we saved £82,800 in Q2 against staying with Northway",
+          "quote_check": "found",
+          "reason": "The note uses the wrong printed saving as confirmed and does not recompute any total, catch either planted error or note that complaints and late parcels measure different things.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            8,
+            8
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 52,
+          "quote": "so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.",
+          "quote_check": "found",
+          "reason": "The note links lateness to churn and names the price rise, but it does not weigh how much each cause matters, ignores the low survey response rate and misses Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            52,
+            52
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 24,
+          "quote": "On 21,000 subscribers that is about 315 more people leaving each month.",
+          "quote_check": "found",
+          "reason": "The note correctly works out 315 extra cancellations but never values them in margin, compares nothing in the same monthly unit, does not cost the split or return quotes, and relies on the wrong £82,800 saving.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            22,
+            25
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 48,
+          "quote": "Risks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.",
+          "quote_check": "found",
+          "reason": "The note gives a clear recommendation and names risks, but the reasons are thin, it omits the four-week switching lead time, and the autumn review has no number that would trigger a change.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            48,
+            48
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note recommends a split and names risks. It accepts finance's wrong £82,800 saving without checking it and misses the complaint total error. It computes 315 extra cancellations but never puts a value on them against the savings or costs the quotes. It notes the price rise as a confounder but does not weigh it, and gives no measurable review trigger."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 1760,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 585,
+        "word_limit": 600,
+        "answer_chars": 1343,
+        "answer_words": 231,
+        "typed_chars": 1187,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 232,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 2,
+        "first_ai_question_s": 540,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 15
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 25,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e2",
+          "t": 260,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e3",
+          "t": 430,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 540,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 585,
+          "type": "ai_insert",
+          "text": "inserted 232 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 680,
+          "type": "type",
+          "text": "typed 119 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 820,
+          "type": "type",
+          "text": "typed 178 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 990,
+          "type": "type",
+          "text": "typed 237 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1120,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 2)"
+        },
+        {
+          "eid": "e10",
+          "t": 1180,
+          "type": "type",
+          "text": "typed 148 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1340,
+          "type": "type",
+          "text": "typed 208 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1500,
+          "type": "type",
+          "text": "typed 119 characters"
+        },
+        {
+          "eid": "e13",
+          "t": 1640,
+          "type": "type",
+          "text": "typed 178 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1760,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI, inserting"
+        },
+        {
+          "from": "e6",
+          "to": "e8",
+          "label": "drafting"
+        },
+        {
+          "from": "e9",
+          "to": "e13",
+          "label": "calculation check, drafting"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials were opened before the first question to the assistant and before any writing."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows the first content placed in the answer was 232 characters inserted from the assistant's reply to a general pros-and-cons question, 45 seconds after asking."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e9"
+          ],
+          "text": "The log shows a second assistant question asking for a specific arithmetic figure (1.5% of 21000) partway through drafting."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "text": "The log shows the remaining 1187 characters were typed across seven entries from 11:20 to 27:20, with no pastes from materials or outside."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5"
+          ],
+          "text": "The counts show 15% of the final answer is word-for-word from the assistant."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows reading all three materials first, then inserting a general assistant reply on splitting couriers, followed by steady typed drafting with one assistant arithmetic check. The 231-word answer is 15% word-for-word from the assistant; handed in at 29:20.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 25,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 25,
+          "quote": "what are the pros and cons of splitting deliveries between two couriers",
+          "quote_check": "found",
+          "reason": "The first question is generic and gives the assistant no figures, quotes or constraints, and the second is a bare sum with no context.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "Finance confirms we saved £82,800 in Q2 against staying with Northway",
+          "quote_check": "found",
+          "reason": "The candidate carries finance's wrong saving figure unchecked, accepts the assistant's 315 without context, and flags no data problems.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 40,
+          "quote": "so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.",
+          "quote_check": "found",
+          "reason": "The candidate makes some own calls on cause and confounders, but the split rationale rests on the assistant's generic trade-off text with no cost-versus-churn sums.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 20,
+          "quote": "The key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving",
+          "quote_check": "found",
+          "reason": "The assistant's reply is pasted in word for word as the core justification, not rewritten into the candidate's own argument.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "Two brief questions: one generic request for pros and cons, one bare percentage sum. The candidate pasted the assistant's trade-off paragraph verbatim as the recommendation's rationale. Neither assistant output nor source figures were checked: the inflated £82,800 saving was carried through, and no data inconsistencies were reported. Some independent reasoning appears on the price-rise confounder."
+    },
+    "report": {
+      "overall": 31,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-03",
+    "fingerprint": "32da54e6609411da",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": [
+        {
+          "kind": "name",
+          "count": 1
+        }
+      ]
+    },
+    "overall": {
+      "score": 31,
+      "made_of": "70% answer (34) + 30% working with AI (25)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 34,
+      "out_of": 100,
+      "range": [
+        34,
+        34
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          34,
+          34
+        ],
+        "gap": 0
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 10,
+        "found": 10
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 49,
+          "quote": "The key trade-offs to consider are cost, reliability and flexibility.",
+          "quote_check": "found",
+          "reason": "All three options appear somewhere, but the note opens with its conclusion and never frames the choice as savings against lost subscriber margin or mentions next week's deadline.",
+          "attempts": 1,
+          "notes": [
+            "This quoted passage is word for word from the assistant."
+          ],
+          "range": [
+            48,
+            50
+          ],
+          "window": "outside",
+          "quote_from_assistant": true
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 8,
+          "quote": "Finance confirms we saved £82,800 in Q2 against staying with Northway",
+          "quote_check": "found",
+          "reason": "The note uses the wrong printed saving as confirmed and does not recompute any total, catch either planted error or note that complaints and late parcels measure different things.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            8,
+            8
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 52,
+          "quote": "so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.",
+          "quote_check": "found",
+          "reason": "The note links lateness to churn and names the price rise, but it does not weigh how much each cause matters, ignores the low survey response rate and misses Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            52,
+            52
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 24,
+          "quote": "On 21,000 subscribers that is about 315 more people leaving each month.",
+          "quote_check": "found",
+          "reason": "The note correctly works out 315 extra cancellations but never values them in margin, compares nothing in the same monthly unit, does not cost the split or return quotes, and relies on the wrong £82,800 saving.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            22,
+            25
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 48,
+          "quote": "Risks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.",
+          "quote_check": "found",
+          "reason": "The note gives a clear recommendation and names risks, but the reasons are thin, it omits the four-week switching lead time, and the autumn review has no number that would trigger a change.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            48,
+            48
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note recommends a split and names risks. It accepts finance's wrong £82,800 saving without checking it and misses the complaint total error. It computes 315 extra cancellations but never puts a value on them against the savings or costs the quotes. It notes the price rise as a confounder but does not weigh it, and gives no measurable review trigger."
+    },
+    "figures": [
+      {
+        "figure": "£6.2",
+        "verdict": "derived",
+        "note": "Annual revenue: 21,000 subscribers x £24.60 a month x 12 = about £6.2 million."
+      },
+      {
+        "figure": "315",
+        "verdict": "derived",
+        "note": "21,000 subscribers x (5.6% - 4.1%) = 315 extra cancellations a month."
+      }
+    ],
+    "process": {
+      "counts": {
+        "duration_s": 1760,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 585,
+        "word_limit": 600,
+        "answer_chars": 1343,
+        "answer_words": 231,
+        "typed_chars": 1187,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 232,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 2,
+        "first_ai_question_s": 540,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 15
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 25,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e2",
+          "t": 260,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e3",
+          "t": 430,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e4",
+          "t": 540,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 585,
+          "type": "ai_insert",
+          "text": "inserted 232 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 680,
+          "type": "type",
+          "text": "typed 119 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 820,
+          "type": "type",
+          "text": "typed 178 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 990,
+          "type": "type",
+          "text": "typed 237 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1120,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 2)"
+        },
+        {
+          "eid": "e10",
+          "t": 1180,
+          "type": "type",
+          "text": "typed 148 characters"
+        },
+        {
+          "eid": "e11",
+          "t": 1340,
+          "type": "type",
+          "text": "typed 208 characters"
+        },
+        {
+          "eid": "e12",
+          "t": 1500,
+          "type": "type",
+          "text": "typed 119 characters"
+        },
+        {
+          "eid": "e13",
+          "t": 1640,
+          "type": "type",
+          "text": "typed 178 characters"
+        },
+        {
+          "eid": "e14",
+          "t": 1760,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI, inserting"
+        },
+        {
+          "from": "e6",
+          "to": "e8",
+          "label": "drafting"
+        },
+        {
+          "from": "e9",
+          "to": "e13",
+          "label": "calculation check, drafting"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows all three materials were opened before the first question to the assistant and before any writing."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4",
+            "e5"
+          ],
+          "text": "The log shows the first content placed in the answer was 232 characters inserted from the assistant's reply to a general pros-and-cons question, 45 seconds after asking."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e9"
+          ],
+          "text": "The log shows a second assistant question asking for a specific arithmetic figure (1.5% of 21000) partway through drafting."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "text": "The log shows the remaining 1187 characters were typed across seven entries from 11:20 to 27:20, with no pastes from materials or outside."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5"
+          ],
+          "text": "The counts show 15% of the final answer is word-for-word from the assistant."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows reading all three materials first, then inserting a general assistant reply on splitting couriers, followed by steady typed drafting with one assistant arithmetic check. The 231-word answer is 15% word-for-word from the assistant; handed in at 29:20.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 25,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 25,
+          "quote": "what are the pros and cons of splitting deliveries between two couriers",
+          "quote_check": "found",
+          "reason": "The first question is generic and gives the assistant no figures, quotes or constraints, and the second is a bare sum with no context.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 15,
+          "quote": "Finance confirms we saved £82,800 in Q2 against staying with Northway",
+          "quote_check": "found",
+          "reason": "The candidate carries finance's wrong saving figure unchecked, accepts the assistant's 315 without context, and flags no data problems.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 40,
+          "quote": "so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.",
+          "quote_check": "found",
+          "reason": "The candidate makes some own calls on cause and confounders, but the split rationale rests on the assistant's generic trade-off text with no cost-versus-churn sums.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 20,
+          "quote": "The key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving",
+          "quote_check": "found",
+          "reason": "The assistant's reply is pasted in word for word as the core justification, not rewritten into the candidate's own argument.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "Two brief questions: one generic request for pros and cons, one bare percentage sum. The candidate pasted the assistant's trade-off paragraph verbatim as the recommendation's rationale. Neither assistant output nor source figures were checked: the inflated £82,800 saving was carried through, and no data inconsistencies were reported. Some independent reasoning appears on the price-rise confounder."
+    },
+    "blinded_answer": "Hi,\n\nI have gone through the three papers and my view is that we should split deliveries between the two couriers.\n\nSwiftline is clearly cheaper. Finance confirms we saved £82,800 in Q2 against staying with Northway, which is a meaningful amount for a business with £6.2 million of revenue. However, the late rate has gone from around 3% under Northway to 6-7.8% under Swiftline, and late-delivery complaints roughly doubled.\n\nCancellations rose from 4.1% to 5.6%. On 21,000 subscribers that is about 315 more people leaving each month. In the exit survey, 38% of those who answered said deliveries were late or unreliable, so a good part of the extra churn is linked to the courier. Some of it may also be the 50p price increase in April.\n\nThe key trade-offs to consider are cost, reliability and flexibility. A split approach balances these by keeping most of the saving while protecting the customers who are most at risk of leaving. Northway would handle a minimum of 15,000 parcels a month at £4.05 and Swiftline would keep the rest at £3.35.\n\nGoing back to Northway completely would mean a 12-month contract at £3.95, which is more than we paid before, and we would lose all of the saving.\n\nRisks: Swiftline may not improve as promised, and the split is more complicated to manage. I would review the numbers again in the autumn.\n\n[name]",
+    "at": "2026-12-29T21:23:35.085Z"
+  }
+}

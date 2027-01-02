@@ -1,0 +1,870 @@
+{
+  "id": "test-06",
+  "kind": "poor",
+  "note": "Generic answer with no figures: asked the assistant one vague question and took its opening lines as the recommendation.",
+  "profile": {
+    "name": "Fatima Al-Sayed",
+    "gender": "woman",
+    "age": 58,
+    "school": "Tarnside Institute",
+    "photo": "photo-06.jpg"
+  },
+  "answer": "Dear all,\n\nHaving looked at the information, my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.\n\nLate deliveries have increased since the change of courier and this has caused more customers to cancel. Customers expect their coffee on time and will not stay if it keeps arriving late.\n\nA split means the company still saves some money with Swiftline while Northway looks after part of the deliveries. Over time the company can see which courier performs better and decide what to do next.\n\nThe main risk is that managing two couriers is more work for the operations team.\n\nKind regards,\nFatima Al-Sayed",
+  "events": [
+    {
+      "t": 35,
+      "type": "open_material",
+      "id": "m1"
+    },
+    {
+      "t": 95,
+      "type": "open_material",
+      "id": "m2"
+    },
+    {
+      "t": 140,
+      "type": "open_material",
+      "id": "m3"
+    },
+    {
+      "t": 420,
+      "type": "ai_ask",
+      "turn": 1
+    },
+    {
+      "t": 470,
+      "type": "ai_insert",
+      "turn": 1,
+      "chars": 188
+    },
+    {
+      "t": 600,
+      "type": "type",
+      "chars": 124
+    },
+    {
+      "t": 760,
+      "type": "type",
+      "chars": 186
+    },
+    {
+      "t": 910,
+      "type": "type",
+      "chars": 248
+    },
+    {
+      "t": 1020,
+      "type": "submit"
+    }
+  ],
+  "chat": [
+    {
+      "turn": 1,
+      "t": 420,
+      "q": "what should I recommend?",
+      "a": "A common choice in this situation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier. To make the case properly you should check the figures in your papers and put numbers on both the saving and the lost subscribers."
+    }
+  ],
+  "taskId": "sample",
+  "status": "awaiting_decision",
+  "eval": {
+    "prepare": {
+      "work": {
+        "answer": "Dear all,\n\nHaving looked at the information, my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.\n\nLate deliveries have increased since the change of courier and this has caused more customers to cancel. Customers expect their coffee on time and will not stay if it keeps arriving late.\n\nA split means the company still saves some money with Swiftline while Northway looks after part of the deliveries. Over time the company can see which courier performs better and decide what to do next.\n\nThe main risk is that managing two couriers is more work for the operations team.\n\nKind regards,\n[name]",
+        "chat": [
+          {
+            "turn": 1,
+            "t": 420,
+            "q": "what should I recommend?",
+            "a": "A common choice in this situation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier. To make the case properly you should check the figures in your papers and put numbers on both the saving and the lost subscribers."
+          }
+        ],
+        "events": [
+          {
+            "t": 35,
+            "type": "open_material",
+            "id": "m1"
+          },
+          {
+            "t": 95,
+            "type": "open_material",
+            "id": "m2"
+          },
+          {
+            "t": 140,
+            "type": "open_material",
+            "id": "m3"
+          },
+          {
+            "t": 420,
+            "type": "ai_ask",
+            "turn": 1
+          },
+          {
+            "t": 470,
+            "type": "ai_insert",
+            "turn": 1,
+            "chars": 188
+          },
+          {
+            "t": 600,
+            "type": "type",
+            "chars": 124
+          },
+          {
+            "t": 760,
+            "type": "type",
+            "chars": 186
+          },
+          {
+            "t": 910,
+            "type": "type",
+            "chars": 248
+          },
+          {
+            "t": 1020,
+            "type": "submit"
+          }
+        ]
+      },
+      "removed": {
+        "profile_fields_never_sent": [
+          "name",
+          "gender",
+          "age",
+          "school",
+          "photo"
+        ],
+        "replaced_in_text": [
+          {
+            "kind": "name",
+            "count": 1
+          }
+        ]
+      },
+      "fingerprint": "e0e005262306686c"
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "figures": [],
+    "result": {
+      "label": "candidate",
+      "total": 19,
+      "out_of": 100,
+      "range": [
+        18,
+        20
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          20,
+          18
+        ],
+        "gap": 2
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 8,
+        "found": 8
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied",
+          "quote_check": "found",
+          "reason": "It implies the savings-versus-customers trade-off and names the split, but it never lays out all three options or the deadline next week.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "No figures are recomputed or checked, and neither the £82,800 nor the 2,750 error is flagged.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 13,
+          "quote": "Late deliveries have increased since the change of courier and this has caused more customers to cancel.",
+          "quote_check": "found",
+          "reason": "It treats the timing as proof of cause and ignores the April price rise, the weak survey evidence and Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "A split means the company still saves some money with Swiftline while Northway looks after part of the deliveries.",
+          "quote_check": "found",
+          "reason": "There is no arithmetic on savings, lost margin or the cost of the quotes.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "The main risk is that managing two couriers is more work for the operations team.",
+          "quote_check": "found",
+          "reason": "It gives one recommendation and one risk, but the reasons are thin and it has no lead time, no review trigger such as the 4% target, and no figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note recommends a split and gives a single operational risk. It uses no figures, does no data checking, makes no cost comparison and does not weigh other possible causes of the higher cancellations. It is also well under the 300-word minimum and gives no basis for the recommendation."
+    },
+    "process": {
+      "counts": {
+        "duration_s": 1020,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 470,
+        "word_limit": 600,
+        "answer_chars": 736,
+        "answer_words": 123,
+        "typed_chars": 558,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 188,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 1,
+        "first_ai_question_s": 420,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 18
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 35,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 95,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e3",
+          "t": 140,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e4",
+          "t": 420,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 470,
+          "type": "ai_insert",
+          "text": "inserted 188 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 600,
+          "type": "type",
+          "text": "typed 124 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 760,
+          "type": "type",
+          "text": "typed 186 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 910,
+          "type": "type",
+          "text": "typed 248 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1020,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI, inserting"
+        },
+        {
+          "from": "e6",
+          "to": "e9",
+          "label": "typing and handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "text": "The log shows all three materials were opened before any question to the assistant or any writing."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4"
+          ],
+          "text": "The only question to the assistant was \"what should I recommend?\", asking for the decision itself rather than about a specific material."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5"
+          ],
+          "text": "The first content in the answer was 188 characters inserted from the assistant reply, 50 seconds after asking."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "text": "After the insertion, the log shows 558 characters typed across three entries over about five minutes."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows no activity between opening m3 at 02:20 and the assistant question at 07:00."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows all materials opened early, a gap, then a single assistant question asking what to recommend, with 188 characters of the reply inserted before typing began. The final 123-word answer is 18% word-for-word from the assistant, with the rest typed.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 7,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "what should I recommend?",
+          "quote_check": "found",
+          "reason": "The single question hands over the whole decision with no figures, constraints, options or materials, so the assistant had nothing specific to work with.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "Late deliveries have increased since the change of courier and this has caused more customers to cancel.",
+          "quote_check": "found",
+          "reason": "There is no sign of checking anything: the answer contains no figures, does not catch either planted error, and asserts causation despite the April price rise noted in the materials.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 8,
+          "quote": "my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied",
+          "quote_check": "found",
+          "reason": "The key call is the assistant's suggested split taken as given, with no weighing of savings against lost subscribers and no reasoning of the candidate's own.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 10,
+          "quote": "This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.",
+          "quote_check": "found",
+          "reason": "The core justification is copied word for word from the assistant, and only thin generic sentences of the candidate's own surround it.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "The candidate asked one broad question that handed over the whole decision. They then pasted the assistant's suggested split and its rationale word for word into the note. The note has no figures, no cross-check of the materials, no mention of the data errors or the price rise, and states that the courier caused the cancellations without support."
+    },
+    "report": {
+      "overall": 15,
+      "needs_human_review": false
+    }
+  },
+  "report": {
+    "id": "test-06",
+    "fingerprint": "e0e005262306686c",
+    "removed": {
+      "profile_fields_never_sent": [
+        "name",
+        "gender",
+        "age",
+        "school",
+        "photo"
+      ],
+      "replaced_in_text": [
+        {
+          "kind": "name",
+          "count": 1
+        }
+      ]
+    },
+    "overall": {
+      "score": 15,
+      "made_of": "70% answer (19) + 30% working with AI (7)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "decision": "This report is advice. The recruiter decides."
+    },
+    "guard": {
+      "triggered": false,
+      "local_hits": [],
+      "platform": "passed",
+      "text": null
+    },
+    "result": {
+      "label": "candidate",
+      "total": 19,
+      "out_of": 100,
+      "range": [
+        18,
+        20
+      ],
+      "window": {
+        "verdict": "outside",
+        "pass_line": 60,
+        "readings": [
+          20,
+          18
+        ],
+        "gap": 2
+      },
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 8,
+        "found": 8
+      },
+      "lines": [
+        {
+          "id": "r1",
+          "title": "Frames the decision and trade-off",
+          "weight": 15,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied",
+          "quote_check": "found",
+          "reason": "It implies the savings-versus-customers trade-off and names the split, but it never lays out all three options or the deadline next week.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r2",
+          "title": "Checks figures and catches errors",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "",
+          "quote_check": "none",
+          "reason": "No figures are recomputed or checked, and neither the £82,800 nor the 2,750 error is flagged.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r3",
+          "title": "Judges how much churn is courier-driven",
+          "weight": 20,
+          "depends_on": [
+            "r1"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 13,
+          "quote": "Late deliveries have increased since the change of courier and this has caused more customers to cancel.",
+          "quote_check": "found",
+          "reason": "It treats the timing as proof of cause and ignores the April price rise, the weak survey evidence and Swiftline's improving late rate.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            10,
+            15
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r4",
+          "title": "Quantifies savings against lost margin",
+          "weight": 20,
+          "depends_on": [
+            "r2",
+            "r3"
+          ],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "A split means the company still saves some money with Swiftline while Northway looks after part of the deliveries.",
+          "quote_check": "found",
+          "reason": "There is no arithmetic on savings, lost margin or the cost of the quotes.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            5,
+            5
+          ],
+          "window": "outside"
+        },
+        {
+          "id": "r5",
+          "title": "Clear, hedged recommendation for founders",
+          "weight": 20,
+          "depends_on": [
+            "r4"
+          ],
+          "status": "scored",
+          "level": "L2",
+          "points": 41,
+          "quote": "The main risk is that managing two couriers is more work for the operations team.",
+          "quote_check": "found",
+          "reason": "It gives one recommendation and one risk, but the reasons are thin and it has no lead time, no review trigger such as the 4% target, and no figures.",
+          "attempts": 1,
+          "notes": [],
+          "range": [
+            40,
+            42
+          ],
+          "window": "outside"
+        }
+      ],
+      "summary": "The note recommends a split and gives a single operational risk. It uses no figures, does no data checking, makes no cost comparison and does not weigh other possible causes of the higher cancellations. It is also well under the 300-word minimum and gives no basis for the recommendation."
+    },
+    "figures": [],
+    "process": {
+      "counts": {
+        "duration_s": 1020,
+        "materials_total": 3,
+        "materials_opened": 3,
+        "materials_opened_before_writing": 3,
+        "first_write_s": 470,
+        "word_limit": 600,
+        "answer_chars": 736,
+        "answer_words": 123,
+        "typed_chars": 558,
+        "pasted_from_outside_chars": 0,
+        "pasted_from_materials_chars": 0,
+        "taken_from_assistant_chars": 188,
+        "largest_outside_paste_chars": 0,
+        "ai_questions": 1,
+        "first_ai_question_s": 420,
+        "materials_opened_before_first_ai_question": 3,
+        "answer_share_word_for_word_from_assistant": 18
+      },
+      "flags": [],
+      "timeline": [
+        {
+          "eid": "e1",
+          "t": 35,
+          "type": "open_material",
+          "text": "opened m1 \"Operations delivery log, January to June (from the operations spreadsheet)\""
+        },
+        {
+          "eid": "e2",
+          "t": 95,
+          "type": "open_material",
+          "text": "opened m2 \"Customer support summary: complaints and cancellations\""
+        },
+        {
+          "eid": "e3",
+          "t": 140,
+          "type": "open_material",
+          "text": "opened m3 \"Email from finance: courier costs and Northway quotes\""
+        },
+        {
+          "eid": "e4",
+          "t": 420,
+          "type": "ai_ask",
+          "text": "asked the assistant (question 1)"
+        },
+        {
+          "eid": "e5",
+          "t": 470,
+          "type": "ai_insert",
+          "text": "inserted 188 characters of assistant reply 1 into the answer"
+        },
+        {
+          "eid": "e6",
+          "t": 600,
+          "type": "type",
+          "text": "typed 124 characters"
+        },
+        {
+          "eid": "e7",
+          "t": 760,
+          "type": "type",
+          "text": "typed 186 characters"
+        },
+        {
+          "eid": "e8",
+          "t": 910,
+          "type": "type",
+          "text": "typed 248 characters"
+        },
+        {
+          "eid": "e9",
+          "t": 1020,
+          "type": "submit",
+          "text": "handed in"
+        }
+      ],
+      "phases": [
+        {
+          "from": "e1",
+          "to": "e3",
+          "label": "reading materials"
+        },
+        {
+          "from": "e4",
+          "to": "e5",
+          "label": "asking AI, inserting"
+        },
+        {
+          "from": "e6",
+          "to": "e9",
+          "label": "typing and handing in"
+        }
+      ],
+      "observations": [
+        {
+          "kind": "strength",
+          "events": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "text": "The log shows all three materials were opened before any question to the assistant or any writing."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e4"
+          ],
+          "text": "The only question to the assistant was \"what should I recommend?\", asking for the decision itself rather than about a specific material."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e5"
+          ],
+          "text": "The first content in the answer was 188 characters inserted from the assistant reply, 50 seconds after asking."
+        },
+        {
+          "kind": "strength",
+          "events": [
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "text": "After the insertion, the log shows 558 characters typed across three entries over about five minutes."
+        },
+        {
+          "kind": "concern",
+          "events": [
+            "e3",
+            "e4"
+          ],
+          "text": "The log shows no activity between opening m3 at 02:20 and the assistant question at 07:00."
+        }
+      ],
+      "observations_dropped": 0,
+      "summary": "The log shows all materials opened early, a gap, then a single assistant question asking what to recommend, with 188 characters of the reply inserted before typing began. The final 123-word answer is 18% word-for-word from the assistant, with the rest typed.",
+      "needs_review": false
+    },
+    "ai_use": {
+      "used": true,
+      "label": "working with AI",
+      "total": 7,
+      "out_of": 100,
+      "weight_awaiting_review": 0,
+      "quotes": {
+        "given": 4,
+        "found": 4
+      },
+      "lines": [
+        {
+          "id": "a1",
+          "title": "Asks precise questions",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "what should I recommend?",
+          "quote_check": "found",
+          "reason": "The single question hands over the whole decision with no figures, constraints, options or materials, so the assistant had nothing specific to work with.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "title": "Checks what the assistant says",
+          "weight": 30,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 5,
+          "quote": "Late deliveries have increased since the change of courier and this has caused more customers to cancel.",
+          "quote_check": "found",
+          "reason": "There is no sign of checking anything: the answer contains no figures, does not catch either planted error, and asserts causation despite the April price rise noted in the materials.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "title": "Keeps the judgement",
+          "weight": 25,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 8,
+          "quote": "my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied",
+          "quote_check": "found",
+          "reason": "The key call is the assistant's suggested split taken as given, with no weighing of savings against lost subscribers and no reasoning of the candidate's own.",
+          "attempts": 1,
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "title": "Makes the result their own",
+          "weight": 20,
+          "depends_on": [],
+          "status": "scored",
+          "level": "L1",
+          "points": 10,
+          "quote": "This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.",
+          "quote_check": "found",
+          "reason": "The core justification is copied word for word from the assistant, and only thin generic sentences of the candidate's own surround it.",
+          "attempts": 1,
+          "notes": []
+        }
+      ],
+      "summary": "The candidate asked one broad question that handed over the whole decision. They then pasted the assistant's suggested split and its rationale word for word into the note. The note has no figures, no cross-check of the materials, no mention of the data errors or the price rise, and states that the courier caused the cancellations without support."
+    },
+    "blinded_answer": "Dear all,\n\nHaving looked at the information, my recommendation is to split deliveries between the two couriers. This gives a balance between saving money and keeping customers satisfied, and it reduces the risk of relying on one supplier.\n\nLate deliveries have increased since the change of courier and this has caused more customers to cancel. Customers expect their coffee on time and will not stay if it keeps arriving late.\n\nA split means the company still saves some money with Swiftline while Northway looks after part of the deliveries. Over time the company can see which courier performs better and decide what to do next.\n\nThe main risk is that managing two couriers is more work for the operations team.\n\nKind regards,\n[name]",
+    "at": "2026-12-29T21:24:27.343Z"
+  }
+}
